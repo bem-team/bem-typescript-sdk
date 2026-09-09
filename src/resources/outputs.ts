@@ -1335,6 +1335,12 @@ export namespace Event {
        * The presigned S3 URL of the file that was joined.
        */
       s3URL?: string;
+
+      /**
+       * Caller-supplied label for this document (max 1000 characters), echoed back from
+       * the request.
+       */
+      tag?: string;
     }
 
     export interface Metadata {

@@ -158,6 +158,7 @@ describe('resource workflows', () => {
               inputContent: 'inputContent',
               inputType: 'csv',
               itemReferenceID: 'itemReferenceID',
+              tag: 'tag',
             },
           ],
         },

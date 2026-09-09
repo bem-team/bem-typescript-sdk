@@ -180,7 +180,8 @@ export class Workflows extends APIResource {
    *
    * - **Multipart form** (`multipart/form-data`): attach the file directly via the
    *   `file` or `files` fields. Set `wait` in the form body to control synchronous
-   *   behaviour.
+   *   behaviour. For `files`, an optional `tags` field labels each file, aligned
+   *   positionally by index.
    * - **JSON** (`application/json`): base64-encode the file content and set it in
    *   `input.singleFile.inputContent` or `input.batchFiles.inputs[*].inputContent`.
    *   Pass `wait=true` as a query parameter to control synchronous behaviour.
@@ -951,6 +952,13 @@ export namespace WorkflowCallParams {
         inputType: OutputsAPI.InputType;
 
         itemReferenceID?: string;
+
+        /**
+         * Caller-supplied label for this document (e.g. "invoice", "purchase_order"),
+         * shown to the model to help it tell inputs apart. Currently used by Join
+         * functions.
+         */
+        tag?: string;
       }
     }
   }

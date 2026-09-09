@@ -252,6 +252,12 @@ export namespace Call {
          * Presigned S3 URL for the file
          */
         s3URL?: string;
+
+        /**
+         * Caller-supplied label for this document (max 1000 characters), echoed back from
+         * the request.
+         */
+        tag?: string;
       }
     }
 
