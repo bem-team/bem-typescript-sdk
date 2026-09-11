@@ -26,6 +26,11 @@ describe('resource eval', () => {
   test.skip('triggerEvaluation: required and optional params', async () => {
     const response = await client.eval.triggerEvaluation({
       transformationIDs: ['tr_01HXAB...', 'tr_01HXCD...'],
+      evaluationFunctionVersion: {
+        id: 'id',
+        name: 'name',
+        versionNum: 0,
+      },
       evaluationVersion: '0.1.0-gemini',
     });
   });

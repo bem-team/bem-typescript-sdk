@@ -12,6 +12,7 @@ import {
   ScoreCreateParams,
   ScoreCreateResponse,
 } from './score';
+import * as WorkflowsAPI from '../workflows/workflows';
 import { APIPromise } from '../../core/api-promise';
 import { RequestOptions } from '../../internal/request-options';
 
@@ -122,8 +123,16 @@ export interface EvalTriggerEvaluationParams {
   transformationIDs: Array<string>;
 
   /**
+   * Optional reference to a versioned Evaluation function whose configured
+   * evaluation version should be used instead of `evaluationVersion`. Mutually
+   * exclusive with `evaluationVersion`.
+   */
+  evaluationFunctionVersion?: WorkflowsAPI.FunctionVersionIdentifier;
+
+  /**
    * Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the server's
-   * default evaluation version is used.
+   * default evaluation version is used. Mutually exclusive with
+   * `evaluationFunctionVersion`.
    */
   evaluationVersion?: string;
 }

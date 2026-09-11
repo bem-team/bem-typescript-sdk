@@ -349,7 +349,8 @@ export type CreateFunction =
   | CreateFunction.PayloadShapingFunction
   | CreateFunction.EnrichFunction
   | CreateFunction.ParseFunction
-  | CreateFunction.RenderFunction;
+  | CreateFunction.RenderFunction
+  | CreateFunction.EvaluationFunction;
 
 export namespace CreateFunction {
   export interface ExtractFunction {
@@ -705,6 +706,31 @@ export namespace CreateFunction {
     renderConfig: FunctionsAPI.RenderConfigInput;
 
     type: 'render';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
+
+  export interface EvaluationFunction {
+    /**
+     * Evaluation version to run (e.g. `0.1.0-gemini`). Required at create time. Update
+     * bodies may omit this to leave the current version in place.
+     */
+    evaluationVersion: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'evaluation';
 
     /**
      * Display name of function. Human-readable name to help you identify the function.
@@ -1127,7 +1153,8 @@ export type Function =
   | Function.PayloadShapingFunction
   | Function.EnrichFunction
   | Function.ParseFunction
-  | Function.RenderFunction;
+  | Function.RenderFunction
+  | Function.EvaluationFunction;
 
 export namespace Function {
   export interface TransformFunction {
@@ -1822,6 +1849,56 @@ export namespace Function {
      */
     usedInWorkflows?: Array<FunctionsAPI.WorkflowUsageInfo>;
   }
+
+  /**
+   * A function that grades another function's output against schema-defined ground
+   * truth signals (confidence, hallucination detection, relevance). Evaluation
+   * functions are never a workflow entry point — they are invoked by referencing a
+   * transformation to grade, not by processing a file input.
+   */
+  export interface EvaluationFunction {
+    /**
+     * Evaluation version to run (e.g. `0.1.0-gemini`).
+     */
+    evaluationVersion: string;
+
+    /**
+     * Unique identifier of function.
+     */
+    functionID: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'evaluation';
+
+    /**
+     * Version number of function.
+     */
+    versionNum: number;
+
+    /**
+     * Audit trail information for the function.
+     */
+    audit?: FunctionsAPI.FunctionAudit;
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+
+    /**
+     * List of workflows that use this function.
+     */
+    usedInWorkflows?: Array<FunctionsAPI.WorkflowUsageInfo>;
+  }
 }
 
 export interface FunctionAudit {
@@ -2280,7 +2357,8 @@ export type UpdateFunction =
   | UpdateFunction.PayloadShapingFunction
   | UpdateFunction.UpsertEnrichFunction
   | UpdateFunction.ParseFunction
-  | UpdateFunction.RenderFunction;
+  | UpdateFunction.RenderFunction
+  | UpdateFunction.EvaluationFunction;
 
 export namespace UpdateFunction {
   export interface ExtractFunction {
@@ -2651,6 +2729,34 @@ export namespace UpdateFunction {
      */
     tags?: Array<string>;
   }
+
+  /**
+   * A function that grades another function's output against schema-defined ground
+   * truth signals (confidence, hallucination detection, relevance).
+   */
+  export interface EvaluationFunction {
+    type: 'evaluation';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Evaluation version to run (e.g. `0.1.0-gemini`).
+     */
+    evaluationVersion?: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
 }
 
 export interface UserActionSummary {
@@ -2983,7 +3089,8 @@ export type FunctionCreateParams =
   | FunctionCreateParams.CreatePayloadShapingFunction
   | FunctionCreateParams.CreateEnrichFunction
   | FunctionCreateParams.CreateParseFunction
-  | FunctionCreateParams.CreateRenderFunction;
+  | FunctionCreateParams.CreateRenderFunction
+  | FunctionCreateParams.CreateEvaluationFunction;
 
 export declare namespace FunctionCreateParams {
   export interface CreateExtractFunction {
@@ -3347,6 +3454,31 @@ export declare namespace FunctionCreateParams {
      */
     tags?: Array<string>;
   }
+
+  export interface CreateEvaluationFunction {
+    /**
+     * Evaluation version to run (e.g. `0.1.0-gemini`). Required at create time. Update
+     * bodies may omit this to leave the current version in place.
+     */
+    evaluationVersion: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'evaluation';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
 }
 
 export interface FunctionRetrieveParams {
@@ -3366,7 +3498,8 @@ export type FunctionUpdateParams =
   | FunctionUpdateParams.UpsertPayloadShapingFunction
   | FunctionUpdateParams.UpsertEnrichFunction
   | FunctionUpdateParams.UpsertParseFunction
-  | FunctionUpdateParams.UpsertRenderFunction;
+  | FunctionUpdateParams.UpsertRenderFunction
+  | FunctionUpdateParams.UpsertEvaluationFunction;
 
 export declare namespace FunctionUpdateParams {
   export interface UpsertExtractFunction {
@@ -3709,6 +3842,30 @@ export declare namespace FunctionUpdateParams {
      * returns the derived contract.
      */
     renderConfig?: RenderConfigInput;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
+
+  export interface UpsertEvaluationFunction {
+    type: 'evaluation';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Evaluation version to run (e.g. `0.1.0-gemini`).
+     */
+    evaluationVersion?: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName?: string;
 
     /**
      * Array of tags to categorize and organize functions.

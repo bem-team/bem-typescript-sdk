@@ -86,7 +86,8 @@ export type FunctionVersion =
   | FunctionVersion.EnrichFunctionVersion
   | FunctionVersion.PayloadShapingFunctionVersion
   | FunctionVersion.ParseFunctionVersion
-  | FunctionVersion.RenderFunctionVersion;
+  | FunctionVersion.RenderFunctionVersion
+  | FunctionVersion.EvaluationFunctionVersion;
 
 export namespace FunctionVersion {
   export interface TransformFunctionVersion {
@@ -795,6 +796,59 @@ export namespace FunctionVersion {
      * rides this surface.
      */
     renderConfig?: FunctionsAPI.RenderConfig;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+
+    /**
+     * List of workflows that use this function.
+     */
+    usedInWorkflows?: Array<FunctionsAPI.WorkflowUsageInfo>;
+  }
+
+  /**
+   * A version of an evaluation function that grades another function's output
+   * against schema-defined ground truth signals.
+   */
+  export interface EvaluationFunctionVersion {
+    /**
+     * Evaluation version to run (e.g. `0.1.0-gemini`).
+     */
+    evaluationVersion: string;
+
+    /**
+     * Unique identifier of function.
+     */
+    functionID: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'evaluation';
+
+    /**
+     * Version number of function.
+     */
+    versionNum: number;
+
+    /**
+     * Audit trail information for the function version.
+     */
+    audit?: FunctionsAPI.FunctionAudit;
+
+    /**
+     * The date and time the function version was created.
+     */
+    createdAt?: string;
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
 
     /**
      * Array of tags to categorize and organize functions.
