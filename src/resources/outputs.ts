@@ -1571,11 +1571,6 @@ export namespace Event {
     status: 'success' | 'failed';
 
     /**
-     * Unique ID of the transformation that was evaluated.
-     */
-    transformId: string;
-
-    /**
      * Unique identifier of workflow call that this event is associated with.
      */
     callID?: string;
@@ -1613,6 +1608,26 @@ export namespace Event {
     inboundEmail?: ErrorsAPI.InboundEmailEvent;
 
     metadata?: EvaluationEvent.Metadata;
+
+    /**
+     * Event ID of the graded event. Populated for evaluations triggered by a wired
+     * workflow Evaluation node, regardless of source type. Absent for evaluations
+     * triggered via `POST /v3/eval` or the account-wide auto-evaluation setting,
+     * neither of which track it today.
+     */
+    sourceEventID?: string;
+
+    /**
+     * Unique ID of the transformation that was evaluated. Populated only for an
+     * evaluation with no `sourceEventID` — i.e. one triggered via `POST /v3/eval` or
+     * the account-wide auto-evaluation setting, the two paths that still identify by
+     * transform ID alone. Mutually exclusive with `sourceEventID`: a
+     * workflow-triggered evaluation of Extract/ Transform/Analyze/Join has a real
+     * transformation too, but reports it as `sourceEventID` instead, since
+     * `GET /v3/eval/results?eventIDs=...` already resolves an event ID to its
+     * transform ID for that case.
+     */
+    transformId?: string;
 
     /**
      * Unique identifier of workflow that this event is associated with.
