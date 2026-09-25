@@ -3962,9 +3962,9 @@ export interface FunctionEstimateReviewRequirementsParams {
 
   /**
    * Optional evaluation version to filter evaluations by. Must be one of the
-   * supported versions. If not provided, defaults to "0.1.0-gemini".
+   * supported versions. If not provided, defaults to "0.2.0".
    */
-  evaluationVersion?: '0.1.0-gemini';
+  evaluationVersion?: '0.1.0-gemini' | '0.2.0';
 
   /**
    * Optional function version number to analyze. If not provided, uses the

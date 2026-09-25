@@ -130,8 +130,8 @@ export interface EvalTriggerEvaluationParams {
   evaluationFunctionVersion?: WorkflowsAPI.FunctionVersionIdentifier;
 
   /**
-   * Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the server's
-   * default evaluation version is used. Mutually exclusive with
+   * Optional evaluation version (`0.1.0-gemini` or `0.2.0`). When omitted the
+   * server's default evaluation version is used. Mutually exclusive with
    * `evaluationFunctionVersion`.
    */
   evaluationVersion?: string;
