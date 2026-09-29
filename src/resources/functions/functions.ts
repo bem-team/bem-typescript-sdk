@@ -392,6 +392,15 @@ export namespace CreateFunction {
     preCount?: boolean;
 
     /**
+     * Whether super extract is enabled. When true, a PDF of five or more pages is
+     * extracted in page chunks, and each chunk runs with context read from the whole
+     * document. A PDF too short to split, an output schema with no top-level array
+     * field, any other file type, and a function with `enableBoundingBoxes` set all
+     * extract on the standard path instead.
+     */
+    superExtract?: boolean;
+
+    /**
      * Whether tabular chunking is enabled. When true, tables in CSV/Excel files are
      * processed in row batches rather than all at once.
      */
@@ -1257,6 +1266,15 @@ export namespace Function {
      * Increases total latency.
      */
     preCount: boolean;
+
+    /**
+     * Whether super extract is enabled. When true, a PDF of five or more pages is
+     * extracted in page chunks, and each chunk runs with context read from the whole
+     * document. A PDF too short to split, an output schema with no top-level array
+     * field, any other file type, and a function with `enableBoundingBoxes` set all
+     * extract on the standard path instead.
+     */
+    superExtract: boolean;
 
     type: 'extract';
 
@@ -2400,6 +2418,15 @@ export namespace UpdateFunction {
     preCount?: boolean;
 
     /**
+     * Whether super extract is enabled. When true, a PDF of five or more pages is
+     * extracted in page chunks, and each chunk runs with context read from the whole
+     * document. A PDF too short to split, an output schema with no top-level array
+     * field, any other file type, and a function with `enableBoundingBoxes` set all
+     * extract on the standard path instead.
+     */
+    superExtract?: boolean;
+
+    /**
      * Whether tabular chunking is enabled. When true, tables in CSV/Excel files are
      * processed in row batches rather than all at once.
      */
@@ -3132,6 +3159,15 @@ export declare namespace FunctionCreateParams {
     preCount?: boolean;
 
     /**
+     * Whether super extract is enabled. When true, a PDF of five or more pages is
+     * extracted in page chunks, and each chunk runs with context read from the whole
+     * document. A PDF too short to split, an output schema with no top-level array
+     * field, any other file type, and a function with `enableBoundingBoxes` set all
+     * extract on the standard path instead.
+     */
+    superExtract?: boolean;
+
+    /**
      * Whether tabular chunking is enabled. When true, tables in CSV/Excel files are
      * processed in row batches rather than all at once.
      */
@@ -3539,6 +3575,15 @@ export declare namespace FunctionUpdateParams {
      * Increases total latency. Compatible with `enableBoundingBoxes`.
      */
     preCount?: boolean;
+
+    /**
+     * Whether super extract is enabled. When true, a PDF of five or more pages is
+     * extracted in page chunks, and each chunk runs with context read from the whole
+     * document. A PDF too short to split, an output schema with no top-level array
+     * field, any other file type, and a function with `enableBoundingBoxes` set all
+     * extract on the standard path instead.
+     */
+    superExtract?: boolean;
 
     /**
      * Whether tabular chunking is enabled. When true, tables in CSV/Excel files are

@@ -30,6 +30,7 @@ describe('resource functions', () => {
       outputSchema: {},
       outputSchemaName: 'outputSchemaName',
       preCount: true,
+      superExtract: true,
       tabularChunkingEnabled: true,
       tags: ['string'],
     });
@@ -81,6 +82,7 @@ describe('resource functions', () => {
       outputSchema: {},
       outputSchemaName: 'outputSchemaName',
       preCount: true,
+      superExtract: true,
       tabularChunkingEnabled: true,
       tags: ['string'],
     });
