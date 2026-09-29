@@ -186,12 +186,6 @@ export namespace FunctionVersion {
     outputSchemaName: string;
 
     /**
-     * Reducing the risk of the model stopping early on long documents. Trade-off:
-     * Increases total latency.
-     */
-    preCount: boolean;
-
-    /**
      * Whether super extract is enabled. When true, a PDF of five or more pages is
      * extracted in page chunks, and each chunk runs with context read from the whole
      * document. A PDF too short to split, an output schema with no top-level array
@@ -266,12 +260,6 @@ export namespace FunctionVersion {
      * Name of output schema object.
      */
     outputSchemaName: string;
-
-    /**
-     * Reducing the risk of the model stopping early on long documents. Trade-off:
-     * Increases total latency.
-     */
-    preCount: boolean;
 
     type: 'analyze';
 
