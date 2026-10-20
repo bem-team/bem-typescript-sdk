@@ -1103,6 +1103,17 @@ export namespace Event {
 
     export namespace SemanticPageOutput {
       export interface Item {
+        /**
+         * Confidence in this item as a whole, its class and its page range together, in
+         * the range [0, 1]. It is the lowest of the model's probability for `itemClass`
+         * averaged over the item's pages, and its probabilities that the item starts on
+         * `pageStart` and ends on `pageEnd`.
+         *
+         * Present only when the split model reports it. Omitted otherwise: for models that
+         * do not report confidence, or a fallback to another model.
+         */
+        confidence?: number;
+
         itemClass?: string;
 
         itemClassCount?: number;
@@ -1116,6 +1127,16 @@ export namespace Event {
         pageEnd?: number;
 
         pageStart?: number;
+
+        /**
+         * The model's probability for each item class, keyed by item class name, with
+         * values in the range [0, 1], averaged over the item's pages. The values can sum
+         * to less than 1: the rest is the model's probability that a page matches none of
+         * the item classes.
+         *
+         * Present and absent under the same conditions as `confidence`.
+         */
+        probabilities?: { [key: string]: number };
 
         s3URL?: string;
       }
@@ -1222,6 +1243,17 @@ export namespace Event {
     export interface SemanticPageOutput {
       collectionReferenceID?: string;
 
+      /**
+       * Confidence in this item as a whole, its class and its page range together, in
+       * the range [0, 1]. It is the lowest of the model's probability for `itemClass`
+       * averaged over the item's pages, and its probabilities that the item starts on
+       * `pageStart` and ends on `pageEnd`.
+       *
+       * Present only when the split model reports it. Omitted otherwise: for models that
+       * do not report confidence, or a fallback to another model.
+       */
+      confidence?: number;
+
       itemClass?: string;
 
       itemClassCount?: number;
@@ -1237,6 +1269,16 @@ export namespace Event {
       pageEnd?: number;
 
       pageStart?: number;
+
+      /**
+       * The model's probability for each item class, keyed by item class name, with
+       * values in the range [0, 1], averaged over the item's pages. The values can sum
+       * to less than 1: the rest is the model's probability that a page matches none of
+       * the item classes.
+       *
+       * Present and absent under the same conditions as `confidence`.
+       */
+      probabilities?: { [key: string]: number };
 
       s3URL?: string;
     }
