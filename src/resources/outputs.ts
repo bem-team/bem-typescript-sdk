@@ -915,10 +915,10 @@ export namespace Event {
      * after the regex and email prefilters, so it is not comparable across calls that
      * offered the model a different number of classifications.
      *
-     * Present only when the classification model reports it. Omitted otherwise: for
-     * models that do not report confidence, a fallback to another model, a single
-     * remaining candidate, or a document with no extractable text classified from the
-     * file directly.
+     * Present only when the classification model reports it, whether the model read
+     * the document's text or its page images. Omitted otherwise: for models that do
+     * not report confidence, a fallback to another model, or a single remaining
+     * candidate.
      *
      * Distinct from the Evaluation `confidenceScore`, which an evaluator assigns per
      * field.
@@ -969,7 +969,7 @@ export namespace Event {
      *
      * Present and absent under the same conditions as `confidence`.
      */
-    probabilities?: unknown;
+    probabilities?: { [key: string]: number };
 
     /**
      * The presigned S3 URL of the file that was classified.
