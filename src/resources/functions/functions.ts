@@ -723,12 +723,6 @@ export namespace CreateFunction {
 
   export interface EvaluationFunction {
     /**
-     * Evaluation version to run (e.g. `0.1.0-gemini`). Required at create time. Update
-     * bodies may omit this to leave the current version in place.
-     */
-    evaluationVersion: string;
-
-    /**
      * Name of function. Must be UNIQUE on a per-environment basis.
      */
     functionName: string;
@@ -739,6 +733,11 @@ export namespace CreateFunction {
      * Display name of function. Human-readable name to help you identify the function.
      */
     displayName?: string;
+
+    /**
+     * @deprecated Deprecated. Accepted and ignored.
+     */
+    evaluationVersion?: string;
 
     /**
      * Array of tags to categorize and organize functions.
@@ -1858,7 +1857,7 @@ export namespace Function {
    */
   export interface EvaluationFunction {
     /**
-     * Evaluation version to run (e.g. `0.1.0-gemini`).
+     * Label of the evaluator that grades this function's output. Always `0.2.0`.
      */
     evaluationVersion: string;
 
@@ -2746,7 +2745,7 @@ export namespace UpdateFunction {
     displayName?: string;
 
     /**
-     * Evaluation version to run (e.g. `0.1.0-gemini`).
+     * @deprecated Deprecated. Accepted and ignored.
      */
     evaluationVersion?: string;
 
@@ -3463,12 +3462,6 @@ export declare namespace FunctionCreateParams {
 
   export interface CreateEvaluationFunction {
     /**
-     * Evaluation version to run (e.g. `0.1.0-gemini`). Required at create time. Update
-     * bodies may omit this to leave the current version in place.
-     */
-    evaluationVersion: string;
-
-    /**
      * Name of function. Must be UNIQUE on a per-environment basis.
      */
     functionName: string;
@@ -3479,6 +3472,11 @@ export declare namespace FunctionCreateParams {
      * Display name of function. Human-readable name to help you identify the function.
      */
     displayName?: string;
+
+    /**
+     * @deprecated Deprecated. Accepted and ignored.
+     */
+    evaluationVersion?: string;
 
     /**
      * Array of tags to categorize and organize functions.
@@ -3867,7 +3865,7 @@ export declare namespace FunctionUpdateParams {
     displayName?: string;
 
     /**
-     * Evaluation version to run (e.g. `0.1.0-gemini`).
+     * @deprecated Deprecated. Accepted and ignored.
      */
     evaluationVersion?: string;
 
@@ -3970,10 +3968,9 @@ export interface FunctionEstimateReviewRequirementsParams {
   confidenceMethod?: 'wald' | 'wilson';
 
   /**
-   * Optional evaluation version to filter evaluations by. Must be one of the
-   * supported versions. If not provided, defaults to "0.2.0".
+   * @deprecated Deprecated. Accepted and ignored.
    */
-  evaluationVersion?: '0.1.0-gemini' | '0.2.0';
+  evaluationVersion?: string;
 
   /**
    * Optional function version number to analyze. If not provided, uses the

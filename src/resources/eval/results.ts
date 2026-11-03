@@ -147,7 +147,7 @@ export namespace EvaluationResults {
 
 export interface ResultRetrieveResultsParams {
   /**
-   * Optional evaluation version filter.
+   * Deprecated. Accepted and ignored.
    */
   evaluationVersion?: string;
 

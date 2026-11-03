@@ -811,7 +811,7 @@ export namespace FunctionVersion {
    */
   export interface EvaluationFunctionVersion {
     /**
-     * Evaluation version to run (e.g. `0.1.0-gemini`).
+     * Label of the evaluator that grades this function's output. Always `0.2.0`.
      */
     evaluationVersion: string;
 
