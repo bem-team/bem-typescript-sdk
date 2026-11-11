@@ -811,11 +811,6 @@ export namespace FunctionVersion {
    */
   export interface EvaluationFunctionVersion {
     /**
-     * Label of the evaluator that grades this function's output. Always `0.2.0`.
-     */
-    evaluationVersion: string;
-
-    /**
      * Unique identifier of function.
      */
     functionID: string;

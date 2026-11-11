@@ -147,11 +147,6 @@ export namespace EvaluationResults {
 
 export interface ResultRetrieveResultsParams {
   /**
-   * Deprecated. Accepted and ignored.
-   */
-  evaluationVersion?: string;
-
-  /**
    * Comma-separated list of event KSUIDs to fetch results for. Between 1 and 100 IDs
    * per request. Mutually exclusive with `transformationIDs`.
    */

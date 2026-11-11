@@ -25,11 +25,7 @@ describe('resource results', () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
       client.eval.results.retrieveResults(
-        {
-          evaluationVersion: 'evaluationVersion',
-          eventIDs: 'eventIDs',
-          transformationIDs: 'transformationIDs',
-        },
+        { eventIDs: 'eventIDs', transformationIDs: 'transformationIDs' },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Bem.NotFoundError);

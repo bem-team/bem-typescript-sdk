@@ -81,7 +81,6 @@ export class Eval extends APIResource {
    * ```ts
    * const response = await client.eval.triggerEvaluation({
    *   transformationIDs: ['tr_01HXAB...', 'tr_01HXCD...'],
-   *   evaluationVersion: '0.2.0',
    * });
    * ```
    */
@@ -127,11 +126,6 @@ export interface EvalTriggerEvaluationParams {
    * of type `evaluation`.
    */
   evaluationFunctionVersion?: WorkflowsAPI.FunctionVersionIdentifier;
-
-  /**
-   * @deprecated Deprecated. Accepted and ignored.
-   */
-  evaluationVersion?: string;
 }
 
 Eval.Results = Results;

@@ -31,7 +31,6 @@ describe('resource eval', () => {
         name: 'name',
         versionNum: 0,
       },
-      evaluationVersion: '0.2.0',
     });
   });
 });

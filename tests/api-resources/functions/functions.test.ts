@@ -178,7 +178,6 @@ describe('resource functions', () => {
       functionName: 'invoice-extractor',
       confidenceLevels: [0],
       confidenceMethod: 'wald',
-      evaluationVersion: 'evaluationVersion',
       functionVersionNum: 2,
       isRegression: true,
       marginOfError: 0.05,

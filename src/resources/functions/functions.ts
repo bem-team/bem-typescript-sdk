@@ -735,11 +735,6 @@ export namespace CreateFunction {
     displayName?: string;
 
     /**
-     * @deprecated Deprecated. Accepted and ignored.
-     */
-    evaluationVersion?: string;
-
-    /**
      * Array of tags to categorize and organize functions.
      */
     tags?: Array<string>;
@@ -1857,11 +1852,6 @@ export namespace Function {
    */
   export interface EvaluationFunction {
     /**
-     * Label of the evaluator that grades this function's output. Always `0.2.0`.
-     */
-    evaluationVersion: string;
-
-    /**
      * Unique identifier of function.
      */
     functionID: string;
@@ -2745,11 +2735,6 @@ export namespace UpdateFunction {
     displayName?: string;
 
     /**
-     * @deprecated Deprecated. Accepted and ignored.
-     */
-    evaluationVersion?: string;
-
-    /**
      * Name of function. Must be UNIQUE on a per-environment basis.
      */
     functionName?: string;
@@ -3474,11 +3459,6 @@ export declare namespace FunctionCreateParams {
     displayName?: string;
 
     /**
-     * @deprecated Deprecated. Accepted and ignored.
-     */
-    evaluationVersion?: string;
-
-    /**
      * Array of tags to categorize and organize functions.
      */
     tags?: Array<string>;
@@ -3865,11 +3845,6 @@ export declare namespace FunctionUpdateParams {
     displayName?: string;
 
     /**
-     * @deprecated Deprecated. Accepted and ignored.
-     */
-    evaluationVersion?: string;
-
-    /**
      * Name of function. Must be UNIQUE on a per-environment basis.
      */
     functionName?: string;
@@ -3966,11 +3941,6 @@ export interface FunctionEstimateReviewRequirementsParams {
    * - "wilson": Wilson score interval (more robust for extreme rates)
    */
   confidenceMethod?: 'wald' | 'wilson';
-
-  /**
-   * @deprecated Deprecated. Accepted and ignored.
-   */
-  evaluationVersion?: string;
 
   /**
    * Optional function version number to analyze. If not provided, uses the
