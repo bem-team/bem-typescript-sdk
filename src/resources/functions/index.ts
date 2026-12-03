@@ -26,6 +26,7 @@ export {
   type UpdateFunction,
   type UserActionSummary,
   type WorkflowUsageInfo,
+  type WriteMemoryConfig,
   type FunctionCompareMetricsResponse,
   type FunctionEstimateReviewRequirementsResponse,
   type FunctionGetMetricsResponse,

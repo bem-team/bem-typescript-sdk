@@ -350,7 +350,9 @@ export type CreateFunction =
   | CreateFunction.EnrichFunction
   | CreateFunction.ParseFunction
   | CreateFunction.RenderFunction
-  | CreateFunction.EvaluationFunction;
+  | CreateFunction.EvaluationFunction
+  | CreateFunction.ReadMemoryFunction
+  | CreateFunction.WriteMemoryFunction;
 
 export namespace CreateFunction {
   export interface ExtractFunction {
@@ -728,6 +730,57 @@ export namespace CreateFunction {
     functionName: string;
 
     type: 'evaluation';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
+
+  /**
+   * A function that reads Structured Memory into a workflow. It has no
+   * configuration.
+   */
+  export interface ReadMemoryFunction {
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'read_memory';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
+
+  /**
+   * A function that saves an Extract output as a Structured Memory entry.
+   */
+  export interface WriteMemoryFunction {
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'write_memory';
+
+    /**
+     * The kind and kind version the function saves entries under. Required at create
+     * time.
+     */
+    writeMemoryConfig: FunctionsAPI.WriteMemoryConfig;
 
     /**
      * Display name of function. Human-readable name to help you identify the function.
@@ -1151,7 +1204,9 @@ export type Function =
   | Function.EnrichFunction
   | Function.ParseFunction
   | Function.RenderFunction
-  | Function.EvaluationFunction;
+  | Function.EvaluationFunction
+  | Function.ReadMemoryFunction
+  | Function.WriteMemoryFunction;
 
 export namespace Function {
   export interface TransformFunction {
@@ -1888,6 +1943,110 @@ export namespace Function {
      */
     usedInWorkflows?: Array<FunctionsAPI.WorkflowUsageInfo>;
   }
+
+  /**
+   * A function that reads Structured Memory into a workflow. A Read Memory node has
+   * no input of its own: its only connection is a context connection into an Extract
+   * node, which receives the entries the call selects in `memory.read`. A workflow
+   * has at most one Read Memory node.
+   *
+   * A Read Memory function runs only inside a workflow; calling it directly returns
+   * `400`.
+   */
+  export interface ReadMemoryFunction {
+    /**
+     * Unique identifier of function.
+     */
+    functionID: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'read_memory';
+
+    /**
+     * Version number of function.
+     */
+    versionNum: number;
+
+    /**
+     * Audit trail information for the function.
+     */
+    audit?: FunctionsAPI.FunctionAudit;
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+
+    /**
+     * List of workflows that use this function.
+     */
+    usedInWorkflows?: Array<FunctionsAPI.WorkflowUsageInfo>;
+  }
+
+  /**
+   * A function that saves an Extract output as a Structured Memory entry. The
+   * entry's attributes are the Extract output, and they must match the configured
+   * kind version's schema. The call names the bucket and entry key in
+   * `memory.write`; a call has one write destination. A Write Memory node follows an
+   * Extract node, and only a Send node can follow it. No Write Memory node can
+   * follow a Split node.
+   *
+   * A successful save produces a `write_memory` event. A Write Memory function runs
+   * only inside a workflow; calling it directly returns `400`.
+   */
+  export interface WriteMemoryFunction {
+    /**
+     * Unique identifier of function.
+     */
+    functionID: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'write_memory';
+
+    /**
+     * Version number of function.
+     */
+    versionNum: number;
+
+    /**
+     * Audit trail information for the function.
+     */
+    audit?: FunctionsAPI.FunctionAudit;
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+
+    /**
+     * List of workflows that use this function.
+     */
+    usedInWorkflows?: Array<FunctionsAPI.WorkflowUsageInfo>;
+
+    /**
+     * The kind and kind version the function saves entries under. Omitted when bem
+     * cannot resolve the stored kind version.
+     */
+    writeMemoryConfig?: FunctionsAPI.WriteMemoryConfig;
+  }
 }
 
 export interface FunctionAudit {
@@ -1936,7 +2095,9 @@ export type FunctionType =
   | 'payload_shaping'
   | 'enrich'
   | 'parse'
-  | 'render';
+  | 'render'
+  | 'read_memory'
+  | 'write_memory';
 
 export interface ListFunctionsResponse {
   functions?: Array<Function>;
@@ -2347,7 +2508,9 @@ export type UpdateFunction =
   | UpdateFunction.UpsertEnrichFunction
   | UpdateFunction.ParseFunction
   | UpdateFunction.RenderFunction
-  | UpdateFunction.EvaluationFunction;
+  | UpdateFunction.EvaluationFunction
+  | UpdateFunction.ReadMemoryFunction
+  | UpdateFunction.WriteMemoryFunction;
 
 export namespace UpdateFunction {
   export interface ExtractFunction {
@@ -2744,6 +2907,57 @@ export namespace UpdateFunction {
      */
     tags?: Array<string>;
   }
+
+  /**
+   * A function that reads Structured Memory into a workflow. It has no
+   * configuration.
+   */
+  export interface ReadMemoryFunction {
+    type: 'read_memory';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
+
+  /**
+   * A function that saves an Extract output as a Structured Memory entry.
+   */
+  export interface WriteMemoryFunction {
+    type: 'write_memory';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+
+    /**
+     * The kind and kind version the function saves entries under. Omit it to keep the
+     * current ones.
+     */
+    writeMemoryConfig?: FunctionsAPI.WriteMemoryConfig;
+  }
 }
 
 export interface UserActionSummary {
@@ -2800,6 +3014,25 @@ export interface WorkflowUsageInfo {
    * Name of workflow.
    */
   workflowName: string;
+}
+
+/**
+ * The kind and kind version that a Write Memory function saves entries under. The
+ * kind version must have no file rule, because a Write Memory function saves no
+ * file; a kind version with a file rule returns `400` with
+ * `MEMORY_KIND_REQUIRES_FILE`.
+ */
+export interface WriteMemoryConfig {
+  /**
+   * Name of the kind. An unknown kind returns `400` with `MEMORY_KIND_NOT_FOUND`.
+   */
+  kindName: string;
+
+  /**
+   * Number of the kind version, 1 or greater. An unknown version returns `400` with
+   * `MEMORY_KIND_VERSION_NOT_FOUND`.
+   */
+  kindVersionNum: number;
 }
 
 /**
@@ -3077,7 +3310,9 @@ export type FunctionCreateParams =
   | FunctionCreateParams.CreateEnrichFunction
   | FunctionCreateParams.CreateParseFunction
   | FunctionCreateParams.CreateRenderFunction
-  | FunctionCreateParams.CreateEvaluationFunction;
+  | FunctionCreateParams.CreateEvaluationFunction
+  | FunctionCreateParams.CreateReadMemoryFunction
+  | FunctionCreateParams.CreateWriteMemoryFunction;
 
 export declare namespace FunctionCreateParams {
   export interface CreateExtractFunction {
@@ -3463,6 +3698,50 @@ export declare namespace FunctionCreateParams {
      */
     tags?: Array<string>;
   }
+
+  export interface CreateReadMemoryFunction {
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'read_memory';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
+
+  export interface CreateWriteMemoryFunction {
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'write_memory';
+
+    /**
+     * The kind and kind version the function saves entries under. Required at create
+     * time.
+     */
+    writeMemoryConfig: WriteMemoryConfig;
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
 }
 
 export interface FunctionRetrieveParams {
@@ -3483,7 +3762,9 @@ export type FunctionUpdateParams =
   | FunctionUpdateParams.UpsertEnrichFunction
   | FunctionUpdateParams.UpsertParseFunction
   | FunctionUpdateParams.UpsertRenderFunction
-  | FunctionUpdateParams.UpsertEvaluationFunction;
+  | FunctionUpdateParams.UpsertEvaluationFunction
+  | FunctionUpdateParams.UpsertReadMemoryFunction
+  | FunctionUpdateParams.UpsertWriteMemoryFunction;
 
 export declare namespace FunctionUpdateParams {
   export interface UpsertExtractFunction {
@@ -3854,6 +4135,50 @@ export declare namespace FunctionUpdateParams {
      */
     tags?: Array<string>;
   }
+
+  export interface UpsertReadMemoryFunction {
+    type: 'read_memory';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+  }
+
+  export interface UpsertWriteMemoryFunction {
+    type: 'write_memory';
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+
+    /**
+     * The kind and kind version the function saves entries under. Omit it to keep the
+     * current ones.
+     */
+    writeMemoryConfig?: WriteMemoryConfig;
+  }
 }
 
 export interface FunctionListParams extends FunctionsPageParams {
@@ -4061,6 +4386,7 @@ export declare namespace Functions {
     type UpdateFunction as UpdateFunction,
     type UserActionSummary as UserActionSummary,
     type WorkflowUsageInfo as WorkflowUsageInfo,
+    type WriteMemoryConfig as WriteMemoryConfig,
     type FunctionCompareMetricsResponse as FunctionCompareMetricsResponse,
     type FunctionEstimateReviewRequirementsResponse as FunctionEstimateReviewRequirementsResponse,
     type FunctionGetMetricsResponse as FunctionGetMetricsResponse,

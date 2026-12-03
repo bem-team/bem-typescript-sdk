@@ -1,9 +1,11 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../core/resource';
+import * as CallsAPI from './calls';
 import * as ErrorsAPI from './errors';
 import * as OutputsAPI from './outputs';
 import * as FunctionsAPI from './functions/functions';
+import * as StructuredMemoryAPI from './structured-memory/structured-memory';
 import { APIPromise } from '../core/api-promise';
 import { CallsPage, type CallsPageParams, PagePromise } from '../core/pagination';
 import { RequestOptions } from '../internal/request-options';
@@ -302,6 +304,28 @@ export interface CallGetResponse {
 }
 
 /**
+ * What a workflow call read from memory: its selectors and the entries they
+ * resolved to when bem accepted the call. Present only on calls of a workflow with
+ * a Read Memory node.
+ *
+ * The Extract that the Read Memory node feeds receives these entries as context.
+ * An evaluation of that Extract's output runs without the Read Capture.
+ */
+export interface CallReadCapture {
+  /**
+   * The entries the selectors resolved to: at most 20.
+   */
+  entries: Array<StructuredMemoryAPI.MemoryEntrySnapshot>;
+
+  /**
+   * The call's selectors in normalized form, for example
+   * `bem://memory/buckets/supplier-1042?kind=invoice`. They can differ in form from
+   * the strings the call sent.
+   */
+  selectors: Array<string>;
+}
+
+/**
  * Response from `GET /v3/calls/{callID}/trace`.
  *
  * Contains the full execution DAG as flat arrays of function calls and events.
@@ -337,6 +361,12 @@ export namespace CallRetrieveTraceResponse {
      * All function calls executed within this call.
      */
     functionCalls: Array<Trace.FunctionCall>;
+
+    /**
+     * What the call read from Structured Memory. Present only for a call of a workflow
+     * with a Read Memory node.
+     */
+    readCapture?: CallsAPI.CallReadCapture;
   }
 
   export namespace Trace {
@@ -505,6 +535,7 @@ export declare namespace Calls {
   export {
     type Call as Call,
     type CallGetResponse as CallGetResponse,
+    type CallReadCapture as CallReadCapture,
     type CallRetrieveTraceResponse as CallRetrieveTraceResponse,
     type CallsCallsPage as CallsCallsPage,
     type CallListParams as CallListParams,

@@ -644,6 +644,171 @@ export class BucketsPage<Item extends { bucketID: string }>
   }
 }
 
+export interface MemoryBucketsPageResponse<Item> {
+  buckets: Array<Item>;
+}
+
+export interface MemoryBucketsPageParams {
+  startingAfter?: string;
+
+  endingBefore?: string;
+
+  limit?: number;
+}
+
+export class MemoryBucketsPage<Item extends { key: string }>
+  extends AbstractPage<Item>
+  implements MemoryBucketsPageResponse<Item>
+{
+  buckets: Array<Item>;
+
+  constructor(
+    client: Bem,
+    response: Response,
+    body: MemoryBucketsPageResponse<Item>,
+    options: FinalRequestOptions,
+  ) {
+    super(client, response, body, options);
+
+    this.buckets = body.buckets || [];
+  }
+
+  getPaginatedItems(): Item[] {
+    return this.buckets ?? [];
+  }
+
+  nextPageRequestOptions(): PageRequestOptions | null {
+    const buckets = this.getPaginatedItems();
+
+    const isForwards = !(
+      typeof this.options.query === 'object' && 'endingBefore' in (this.options.query || {})
+    );
+    if (isForwards) {
+      const key = buckets[buckets.length - 1]?.key;
+      if (!key) {
+        return null;
+      }
+
+      return {
+        ...this.options,
+        query: {
+          ...maybeObj(this.options.query),
+          startingAfter: key,
+        },
+      };
+    }
+
+    const key = buckets[0]?.key;
+    if (!key) {
+      return null;
+    }
+
+    return {
+      ...this.options,
+      query: {
+        ...maybeObj(this.options.query),
+        endingBefore: key,
+      },
+    };
+  }
+}
+
+export interface MemoryKindsPageResponse<Item> {
+  kinds: Array<Item>;
+}
+
+export interface MemoryKindsPageParams {
+  startingAfter?: string;
+
+  limit?: number;
+}
+
+export class MemoryKindsPage<Item extends { name: string }>
+  extends AbstractPage<Item>
+  implements MemoryKindsPageResponse<Item>
+{
+  kinds: Array<Item>;
+
+  constructor(
+    client: Bem,
+    response: Response,
+    body: MemoryKindsPageResponse<Item>,
+    options: FinalRequestOptions,
+  ) {
+    super(client, response, body, options);
+
+    this.kinds = body.kinds || [];
+  }
+
+  getPaginatedItems(): Item[] {
+    return this.kinds ?? [];
+  }
+
+  nextPageRequestOptions(): PageRequestOptions | null {
+    const kinds = this.getPaginatedItems();
+    const name = kinds[kinds.length - 1]?.name;
+    if (!name) {
+      return null;
+    }
+
+    return {
+      ...this.options,
+      query: {
+        ...maybeObj(this.options.query),
+        startingAfter: name,
+      },
+    };
+  }
+}
+
+export interface MemoryEntriesPageResponse<Item> {
+  entries: Array<Item>;
+}
+
+export interface MemoryEntriesPageParams {
+  startingAfter?: string;
+
+  limit?: number;
+}
+
+export class MemoryEntriesPage<Item extends { key: string }>
+  extends AbstractPage<Item>
+  implements MemoryEntriesPageResponse<Item>
+{
+  entries: Array<Item>;
+
+  constructor(
+    client: Bem,
+    response: Response,
+    body: MemoryEntriesPageResponse<Item>,
+    options: FinalRequestOptions,
+  ) {
+    super(client, response, body, options);
+
+    this.entries = body.entries || [];
+  }
+
+  getPaginatedItems(): Item[] {
+    return this.entries ?? [];
+  }
+
+  nextPageRequestOptions(): PageRequestOptions | null {
+    const entries = this.getPaginatedItems();
+    const key = entries[entries.length - 1]?.key;
+    if (!key) {
+      return null;
+    }
+
+    return {
+      ...this.options,
+      query: {
+        ...maybeObj(this.options.query),
+        startingAfter: key,
+      },
+    };
+  }
+}
+
 export interface CollectionsPageResponse<Item> {
   collections: Array<Item>;
 

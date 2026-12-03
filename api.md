@@ -25,6 +25,7 @@ Types:
 - <code><a href="./src/resources/functions/functions.ts">UpdateFunction</a></code>
 - <code><a href="./src/resources/functions/functions.ts">UserActionSummary</a></code>
 - <code><a href="./src/resources/functions/functions.ts">WorkflowUsageInfo</a></code>
+- <code><a href="./src/resources/functions/functions.ts">WriteMemoryConfig</a></code>
 - <code><a href="./src/resources/functions/functions.ts">FunctionCompareMetricsResponse</a></code>
 - <code><a href="./src/resources/functions/functions.ts">FunctionEstimateReviewRequirementsResponse</a></code>
 - <code><a href="./src/resources/functions/functions.ts">FunctionGetMetricsResponse</a></code>
@@ -81,6 +82,7 @@ Types:
 
 - <code><a href="./src/resources/calls.ts">Call</a></code>
 - <code><a href="./src/resources/calls.ts">CallGetResponse</a></code>
+- <code><a href="./src/resources/calls.ts">CallReadCapture</a></code>
 - <code><a href="./src/resources/calls.ts">CallRetrieveTraceResponse</a></code>
 
 Methods:
@@ -219,6 +221,7 @@ Types:
 - <code><a href="./src/resources/webhooks.ts">EnrichWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">PayloadShapingWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">SendWebhookEvent</a></code>
+- <code><a href="./src/resources/webhooks.ts">WriteMemoryWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">EvaluationWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">CollectionProcessingWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">UnwrapWebhookEvent</a></code>
@@ -406,3 +409,60 @@ Types:
 Methods:
 
 - <code title="get /v3/knowledge-graph">client.knowledgeGraph.<a href="./src/resources/knowledge-graph.ts">retrieve</a>({ ...params }) -> KnowledgeGraphRetrieveResponse</code>
+
+# StructuredMemory
+
+Types:
+
+- <code><a href="./src/resources/structured-memory/structured-memory.ts">MemoryEntryFile</a></code>
+- <code><a href="./src/resources/structured-memory/structured-memory.ts">MemoryEntryFileType</a></code>
+- <code><a href="./src/resources/structured-memory/structured-memory.ts">MemoryEntrySnapshot</a></code>
+
+## Buckets
+
+Types:
+
+- <code><a href="./src/resources/structured-memory/buckets.ts">MemoryBucket</a></code>
+
+Methods:
+
+- <code title="post /v3/structured-memory/buckets">client.structuredMemory.buckets.<a href="./src/resources/structured-memory/buckets.ts">create</a>({ ...params }) -> MemoryBucket</code>
+- <code title="get /v3/structured-memory/buckets/{bucketKey}">client.structuredMemory.buckets.<a href="./src/resources/structured-memory/buckets.ts">retrieve</a>(bucketKey) -> MemoryBucket</code>
+- <code title="get /v3/structured-memory/buckets">client.structuredMemory.buckets.<a href="./src/resources/structured-memory/buckets.ts">list</a>({ ...params }) -> MemoryBucketsMemoryBucketsPage</code>
+- <code title="delete /v3/structured-memory/buckets/{bucketKey}">client.structuredMemory.buckets.<a href="./src/resources/structured-memory/buckets.ts">delete</a>(bucketKey) -> void</code>
+
+## Kinds
+
+Types:
+
+- <code><a href="./src/resources/structured-memory/kinds/kinds.ts">MemoryKind</a></code>
+- <code><a href="./src/resources/structured-memory/kinds/kinds.ts">MemoryKindFileRule</a></code>
+
+Methods:
+
+- <code title="post /v3/structured-memory/kinds">client.structuredMemory.kinds.<a href="./src/resources/structured-memory/kinds/kinds.ts">create</a>({ ...params }) -> MemoryKind</code>
+- <code title="get /v3/structured-memory/kinds">client.structuredMemory.kinds.<a href="./src/resources/structured-memory/kinds/kinds.ts">list</a>({ ...params }) -> MemoryKindsMemoryKindsPage</code>
+
+### Versions
+
+Types:
+
+- <code><a href="./src/resources/structured-memory/kinds/versions.ts">MemoryKindVersion</a></code>
+
+Methods:
+
+- <code title="post /v3/structured-memory/kinds/{kindName}/versions">client.structuredMemory.kinds.versions.<a href="./src/resources/structured-memory/kinds/versions.ts">create</a>(kindName, { ...params }) -> MemoryKindVersion</code>
+- <code title="get /v3/structured-memory/kinds/{kindName}/versions/{versionNum}">client.structuredMemory.kinds.versions.<a href="./src/resources/structured-memory/kinds/versions.ts">retrieve</a>(versionNum, { ...params }) -> MemoryKindVersion</code>
+
+## Entries
+
+Types:
+
+- <code><a href="./src/resources/structured-memory/entries.ts">MemoryEntry</a></code>
+
+Methods:
+
+- <code title="post /v3/structured-memory/buckets/{bucketKey}/entries">client.structuredMemory.entries.<a href="./src/resources/structured-memory/entries.ts">create</a>(bucketKey, { ...params }) -> MemoryEntry</code>
+- <code title="get /v3/structured-memory/buckets/{bucketKey}/kinds/{kindName}/entries/{entryKey}">client.structuredMemory.entries.<a href="./src/resources/structured-memory/entries.ts">retrieve</a>(entryKey, { ...params }) -> MemoryEntry</code>
+- <code title="get /v3/structured-memory/buckets/{bucketKey}/kinds/{kindName}/entries">client.structuredMemory.entries.<a href="./src/resources/structured-memory/entries.ts">list</a>(kindName, { ...params }) -> MemoryEntriesMemoryEntriesPage</code>
+- <code title="delete /v3/structured-memory/buckets/{bucketKey}/kinds/{kindName}/entries/{entryKey}">client.structuredMemory.entries.<a href="./src/resources/structured-memory/entries.ts">delete</a>(entryKey, { ...params }) -> void</code>

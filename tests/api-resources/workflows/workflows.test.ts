@@ -167,6 +167,7 @@ describe('resource workflows', () => {
       wait: true,
       bucket: 'bucket',
       callReferenceID: 'callReferenceID',
+      memory: { read: ['string'], write: 'write' },
       metadata: {},
     });
   });

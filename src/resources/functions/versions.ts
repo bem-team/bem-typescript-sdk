@@ -87,7 +87,9 @@ export type FunctionVersion =
   | FunctionVersion.PayloadShapingFunctionVersion
   | FunctionVersion.ParseFunctionVersion
   | FunctionVersion.RenderFunctionVersion
-  | FunctionVersion.EvaluationFunctionVersion;
+  | FunctionVersion.EvaluationFunctionVersion
+  | FunctionVersion.ReadMemoryFunctionVersion
+  | FunctionVersion.WriteMemoryFunctionVersion;
 
 export namespace FunctionVersion {
   export interface TransformFunctionVersion {
@@ -851,6 +853,106 @@ export namespace FunctionVersion {
      * List of workflows that use this function.
      */
     usedInWorkflows?: Array<FunctionsAPI.WorkflowUsageInfo>;
+  }
+
+  /**
+   * A version of a Read Memory function.
+   */
+  export interface ReadMemoryFunctionVersion {
+    /**
+     * Unique identifier of function.
+     */
+    functionID: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'read_memory';
+
+    /**
+     * Version number of function.
+     */
+    versionNum: number;
+
+    /**
+     * Audit trail information for the function version.
+     */
+    audit?: FunctionsAPI.FunctionAudit;
+
+    /**
+     * The date and time the function version was created.
+     */
+    createdAt?: string;
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+
+    /**
+     * List of workflows that use this function.
+     */
+    usedInWorkflows?: Array<FunctionsAPI.WorkflowUsageInfo>;
+  }
+
+  /**
+   * A version of a Write Memory function.
+   */
+  export interface WriteMemoryFunctionVersion {
+    /**
+     * Unique identifier of function.
+     */
+    functionID: string;
+
+    /**
+     * Name of function. Must be UNIQUE on a per-environment basis.
+     */
+    functionName: string;
+
+    type: 'write_memory';
+
+    /**
+     * Version number of function.
+     */
+    versionNum: number;
+
+    /**
+     * Audit trail information for the function version.
+     */
+    audit?: FunctionsAPI.FunctionAudit;
+
+    /**
+     * The date and time the function version was created.
+     */
+    createdAt?: string;
+
+    /**
+     * Display name of function. Human-readable name to help you identify the function.
+     */
+    displayName?: string;
+
+    /**
+     * Array of tags to categorize and organize functions.
+     */
+    tags?: Array<string>;
+
+    /**
+     * List of workflows that use this function.
+     */
+    usedInWorkflows?: Array<FunctionsAPI.WorkflowUsageInfo>;
+
+    /**
+     * The kind and kind version this function version saves entries under. Omitted
+     * when bem cannot resolve the stored kind version.
+     */
+    writeMemoryConfig?: FunctionsAPI.WriteMemoryConfig;
   }
 }
 

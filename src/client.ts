@@ -27,6 +27,12 @@ import {
   ErrorsPageResponse,
   type FunctionsPageParams,
   FunctionsPageResponse,
+  type MemoryBucketsPageParams,
+  MemoryBucketsPageResponse,
+  type MemoryEntriesPageParams,
+  MemoryEntriesPageResponse,
+  type MemoryKindsPageParams,
+  MemoryKindsPageResponse,
   type OutputsPageParams,
   OutputsPageResponse,
   type ViewsPageParams,
@@ -52,6 +58,7 @@ import {
   Call,
   CallGetResponse,
   CallListParams,
+  CallReadCapture,
   CallRetrieveTraceResponse,
   Calls,
   CallsCallsPage,
@@ -137,6 +144,7 @@ import {
   SplitItemWebhookEvent,
   UnwrapWebhookEvent,
   Webhooks,
+  WriteMemoryWebhookEvent,
 } from './resources/webhooks';
 import {
   Collection,
@@ -201,7 +209,14 @@ import {
   UpdateFunction,
   UserActionSummary,
   WorkflowUsageInfo,
+  WriteMemoryConfig,
 } from './resources/functions/functions';
+import {
+  MemoryEntryFile,
+  MemoryEntryFileType,
+  MemoryEntrySnapshot,
+  StructuredMemory,
+} from './resources/structured-memory/structured-memory';
 import {
   FunctionVersionIdentifier,
   Workflow,
@@ -1092,6 +1107,7 @@ export class Bem {
    * | `enrich` | [Enrich event](/api/v3/webhooks/events/enrich) | `EnrichEvent` |
    * | `payload_shaping` | [Payload shaping event](/api/v3/webhooks/events/payload-shaping) | `PayloadShapingEvent` |
    * | `send` | [Send event](/api/v3/webhooks/events/send) | `SendEvent` |
+   * | `write_memory` | [Write memory event](/api/v3/webhooks/events/write-memory) | `WriteMemoryEvent` |
    * | `evaluation` | [Evaluation event](/api/v3/webhooks/events/evaluation) | `EvaluationEvent` |
    * | `collection_processing` | [Collection processing event](/api/v3/webhooks/events/collection-processing) | `collectionProcessingEvent` |
    * | `error` | [Error event](/api/v3/webhooks/events/error) | `ErrorEvent` |
@@ -1336,6 +1352,7 @@ export class Bem {
    * a single bucket; omit it for the unscoped account+environment view.
    */
   knowledgeGraph: API.KnowledgeGraph = new API.KnowledgeGraph(this);
+  structuredMemory: API.StructuredMemory = new API.StructuredMemory(this);
 }
 
 Bem.Functions = Functions;
@@ -1357,6 +1374,7 @@ Bem.Buckets = Buckets;
 Bem.Entities = Entities;
 Bem.EntityTypes = EntityTypes;
 Bem.KnowledgeGraph = KnowledgeGraph;
+Bem.StructuredMemory = StructuredMemory;
 
 export declare namespace Bem {
   export type RequestOptions = Opts.RequestOptions;
@@ -1394,6 +1412,24 @@ export declare namespace Bem {
   export import BucketsPage = Pagination.BucketsPage;
   export { type BucketsPageParams as BucketsPageParams, type BucketsPageResponse as BucketsPageResponse };
 
+  export import MemoryBucketsPage = Pagination.MemoryBucketsPage;
+  export {
+    type MemoryBucketsPageParams as MemoryBucketsPageParams,
+    type MemoryBucketsPageResponse as MemoryBucketsPageResponse,
+  };
+
+  export import MemoryKindsPage = Pagination.MemoryKindsPage;
+  export {
+    type MemoryKindsPageParams as MemoryKindsPageParams,
+    type MemoryKindsPageResponse as MemoryKindsPageResponse,
+  };
+
+  export import MemoryEntriesPage = Pagination.MemoryEntriesPage;
+  export {
+    type MemoryEntriesPageParams as MemoryEntriesPageParams,
+    type MemoryEntriesPageResponse as MemoryEntriesPageResponse,
+  };
+
   export import CollectionsPage = Pagination.CollectionsPage;
   export {
     type CollectionsPageParams as CollectionsPageParams,
@@ -1425,6 +1461,7 @@ export declare namespace Bem {
     type UpdateFunction as UpdateFunction,
     type UserActionSummary as UserActionSummary,
     type WorkflowUsageInfo as WorkflowUsageInfo,
+    type WriteMemoryConfig as WriteMemoryConfig,
     type FunctionCompareMetricsResponse as FunctionCompareMetricsResponse,
     type FunctionEstimateReviewRequirementsResponse as FunctionEstimateReviewRequirementsResponse,
     type FunctionGetMetricsResponse as FunctionGetMetricsResponse,
@@ -1442,6 +1479,7 @@ export declare namespace Bem {
     Calls as Calls,
     type Call as Call,
     type CallGetResponse as CallGetResponse,
+    type CallReadCapture as CallReadCapture,
     type CallRetrieveTraceResponse as CallRetrieveTraceResponse,
     type CallsCallsPage as CallsCallsPage,
     type CallListParams as CallListParams,
@@ -1526,6 +1564,7 @@ export declare namespace Bem {
     type EnrichWebhookEvent as EnrichWebhookEvent,
     type PayloadShapingWebhookEvent as PayloadShapingWebhookEvent,
     type SendWebhookEvent as SendWebhookEvent,
+    type WriteMemoryWebhookEvent as WriteMemoryWebhookEvent,
     type EvaluationWebhookEvent as EvaluationWebhookEvent,
     type CollectionProcessingWebhookEvent as CollectionProcessingWebhookEvent,
     type UnwrapWebhookEvent as UnwrapWebhookEvent,
@@ -1620,5 +1659,12 @@ export declare namespace Bem {
     KnowledgeGraph as KnowledgeGraph,
     type KnowledgeGraphRetrieveResponse as KnowledgeGraphRetrieveResponse,
     type KnowledgeGraphRetrieveParams as KnowledgeGraphRetrieveParams,
+  };
+
+  export {
+    StructuredMemory as StructuredMemory,
+    type MemoryEntryFile as MemoryEntryFile,
+    type MemoryEntryFileType as MemoryEntryFileType,
+    type MemoryEntrySnapshot as MemoryEntrySnapshot,
   };
 }

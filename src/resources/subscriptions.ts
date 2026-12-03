@@ -95,7 +95,8 @@ export interface SubscriptionV3 {
   subscriptionID: string;
 
   /**
-   * Type of subscription.
+   * Type of subscription. A `write_memory` subscription must target a Write Memory
+   * function, and it receives that function's `write_memory` events.
    */
   type:
     | 'transform'
@@ -108,7 +109,8 @@ export interface SubscriptionV3 {
     | 'error'
     | 'payload_shaping'
     | 'enrich'
-    | 'collection_processing';
+    | 'collection_processing'
+    | 'write_memory';
 
   /**
    * Unique identifier of collection this subscription listens to.
@@ -165,7 +167,8 @@ export interface SubscriptionCreateParams {
   name: string;
 
   /**
-   * Type of subscription.
+   * Type of subscription. A `write_memory` subscription must target a Write Memory
+   * function, and it receives that function's `write_memory` events.
    */
   type:
     | 'transform'
@@ -178,7 +181,8 @@ export interface SubscriptionCreateParams {
     | 'error'
     | 'payload_shaping'
     | 'enrich'
-    | 'collection_processing';
+    | 'collection_processing'
+    | 'write_memory';
 
   /**
    * Unique identifier of collection this subscription listens to (alternative to
@@ -262,7 +266,8 @@ export interface SubscriptionUpdateParams {
   s3FilePath?: string;
 
   /**
-   * Type of subscription.
+   * Type of subscription. A `write_memory` subscription must target a Write Memory
+   * function, and it receives that function's `write_memory` events.
    */
   type?:
     | 'transform'
@@ -275,7 +280,8 @@ export interface SubscriptionUpdateParams {
     | 'error'
     | 'payload_shaping'
     | 'enrich'
-    | 'collection_processing';
+    | 'collection_processing'
+    | 'write_memory';
 
   /**
    * URL bem will send webhook requests to.

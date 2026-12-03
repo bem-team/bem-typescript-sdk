@@ -491,6 +491,78 @@ export const sdkMethods: SdkMethod[] = [
     httpMethod: 'get',
     httpPath: '/v3/knowledge-graph',
   },
+  {
+    clientCallName: 'client.structuredMemory.buckets.create',
+    fullyQualifiedName: 'structuredMemory.buckets.create',
+    httpMethod: 'post',
+    httpPath: '/v3/structured-memory/buckets',
+  },
+  {
+    clientCallName: 'client.structuredMemory.buckets.retrieve',
+    fullyQualifiedName: 'structuredMemory.buckets.retrieve',
+    httpMethod: 'get',
+    httpPath: '/v3/structured-memory/buckets/{bucketKey}',
+  },
+  {
+    clientCallName: 'client.structuredMemory.buckets.list',
+    fullyQualifiedName: 'structuredMemory.buckets.list',
+    httpMethod: 'get',
+    httpPath: '/v3/structured-memory/buckets',
+  },
+  {
+    clientCallName: 'client.structuredMemory.buckets.delete',
+    fullyQualifiedName: 'structuredMemory.buckets.delete',
+    httpMethod: 'delete',
+    httpPath: '/v3/structured-memory/buckets/{bucketKey}',
+  },
+  {
+    clientCallName: 'client.structuredMemory.kinds.create',
+    fullyQualifiedName: 'structuredMemory.kinds.create',
+    httpMethod: 'post',
+    httpPath: '/v3/structured-memory/kinds',
+  },
+  {
+    clientCallName: 'client.structuredMemory.kinds.list',
+    fullyQualifiedName: 'structuredMemory.kinds.list',
+    httpMethod: 'get',
+    httpPath: '/v3/structured-memory/kinds',
+  },
+  {
+    clientCallName: 'client.structuredMemory.kinds.versions.create',
+    fullyQualifiedName: 'structuredMemory.kinds.versions.create',
+    httpMethod: 'post',
+    httpPath: '/v3/structured-memory/kinds/{kindName}/versions',
+  },
+  {
+    clientCallName: 'client.structuredMemory.kinds.versions.retrieve',
+    fullyQualifiedName: 'structuredMemory.kinds.versions.retrieve',
+    httpMethod: 'get',
+    httpPath: '/v3/structured-memory/kinds/{kindName}/versions/{versionNum}',
+  },
+  {
+    clientCallName: 'client.structuredMemory.entries.create',
+    fullyQualifiedName: 'structuredMemory.entries.create',
+    httpMethod: 'post',
+    httpPath: '/v3/structured-memory/buckets/{bucketKey}/entries',
+  },
+  {
+    clientCallName: 'client.structuredMemory.entries.retrieve',
+    fullyQualifiedName: 'structuredMemory.entries.retrieve',
+    httpMethod: 'get',
+    httpPath: '/v3/structured-memory/buckets/{bucketKey}/kinds/{kindName}/entries/{entryKey}',
+  },
+  {
+    clientCallName: 'client.structuredMemory.entries.list',
+    fullyQualifiedName: 'structuredMemory.entries.list',
+    httpMethod: 'get',
+    httpPath: '/v3/structured-memory/buckets/{bucketKey}/kinds/{kindName}/entries',
+  },
+  {
+    clientCallName: 'client.structuredMemory.entries.delete',
+    fullyQualifiedName: 'structuredMemory.entries.delete',
+    httpMethod: 'delete',
+    httpPath: '/v3/structured-memory/buckets/{bucketKey}/kinds/{kindName}/entries/{entryKey}',
+  },
 ];
 
 function allowedMethodsForCodeTool(options: McpOptions | undefined): SdkMethod[] | undefined {

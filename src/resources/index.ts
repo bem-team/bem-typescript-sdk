@@ -13,6 +13,7 @@ export {
   Calls,
   type Call,
   type CallGetResponse,
+  type CallReadCapture,
   type CallRetrieveTraceResponse,
   type CallListParams,
   type CallsCallsPage,
@@ -94,6 +95,7 @@ export {
   type UpdateFunction,
   type UserActionSummary,
   type WorkflowUsageInfo,
+  type WriteMemoryConfig,
   type FunctionCompareMetricsResponse,
   type FunctionEstimateReviewRequirementsResponse,
   type FunctionGetMetricsResponse,
@@ -121,6 +123,12 @@ export {
   type OutputListParams,
   type EventsOutputsPage,
 } from './outputs';
+export {
+  StructuredMemory,
+  type MemoryEntryFile,
+  type MemoryEntryFileType,
+  type MemoryEntrySnapshot,
+} from './structured-memory/structured-memory';
 export {
   Subscriptions,
   type SubscriptionV3,
@@ -159,6 +167,7 @@ export {
   type EnrichWebhookEvent,
   type PayloadShapingWebhookEvent,
   type SendWebhookEvent,
+  type WriteMemoryWebhookEvent,
   type EvaluationWebhookEvent,
   type CollectionProcessingWebhookEvent,
   type UnwrapWebhookEvent,
