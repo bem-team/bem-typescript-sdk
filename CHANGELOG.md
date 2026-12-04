@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.35.0](https://github.com/bem-team/bem-typescript-sdk/compare/v0.34.0...v0.35.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **functions:** remove preCount
+
+### Features
+
+* a super extract toggle on extract functions ([99b94ae](https://github.com/bem-team/bem-typescript-sdk/commit/99b94ae44b621657f76145e837f3aefba8195ca3))
+* **classify:** classify PDFs and images on Jev natively, without OCR ([a407352](https://github.com/bem-team/bem-typescript-sdk/commit/a407352df48d062c843081cfdf0fb074432fae8f))
+* **eval:** add sequence-aware array matching ([14d6f62](https://github.com/bem-team/bem-typescript-sdk/commit/14d6f62dfbc00b110f78c4ef19ffdfc69c4cf658))
+* **eval:** collapse evaluation to the 0.2.0 grader ([1d1e91a](https://github.com/bem-team/bem-typescript-sdk/commit/1d1e91aafdb92e43cae0f062cbc1cddbf90ada2d))
+* **functions:** remove preCount ([fcc13cf](https://github.com/bem-team/bem-typescript-sdk/commit/fcc13cfc0e745859a779fc9ae63deacbe03b0761))
+* **split:** split PDFs on Jev, with confidence and probabilities per item ([a42724d](https://github.com/bem-team/bem-typescript-sdk/commit/a42724d38c74068782c2175901b4669104df8b18))
+* **stlc:** complete the cli target, fix Go-module CI auth, and build all six targets ([edc3e2c](https://github.com/bem-team/bem-typescript-sdk/commit/edc3e2c91973c8ed09ee3c55b55901e848be5603))
+
+
+### Bug Fixes
+
+* **sdk:** send the memory entry create as JSON in every SDK ([218dd6a](https://github.com/bem-team/bem-typescript-sdk/commit/218dd6a77d1c79059f00eaac6c1596f84f1c0034))
+* **workflows:** send the v3 workflow call as JSON in every SDK ([ed54724](https://github.com/bem-team/bem-typescript-sdk/commit/ed54724d5e5e1f48ab00884770a41f4b6fd0482c))
+
+
+### Documentation
+
+* add the Structured Memory guide and reference ([279db16](https://github.com/bem-team/bem-typescript-sdk/commit/279db16b44da8d2d684f20d443d4ceaf218f6c94))
+
 ## [0.34.0](https://github.com/bem-team/bem-typescript-sdk/compare/v0.33.0...v0.34.0) (2026-08-19)
 
 
