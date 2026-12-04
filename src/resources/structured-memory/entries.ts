@@ -6,7 +6,6 @@ import { APIPromise } from '../../core/api-promise';
 import { MemoryEntriesPage, type MemoryEntriesPageParams, PagePromise } from '../../core/pagination';
 import { buildHeaders } from '../../internal/headers';
 import { RequestOptions } from '../../internal/request-options';
-import { maybeMultipartFormRequestOptions } from '../../internal/uploads';
 import { path } from '../../internal/utils/path';
 
 /**
@@ -41,9 +40,8 @@ export class Entries extends APIResource {
    * version named in the body, and the kind version's file rule decides whether the
    * entry holds a file.
    *
-   * Send the body as JSON, with the file base64-encoded in `file.inputContent`, or
-   * as multipart form data, with the file in the `file` part. An entry is
-   * write-once: no request changes it after it is saved.
+   * Send the body as JSON, with the file base64-encoded in `file.inputContent`. An
+   * entry is write-once: no request changes it after it is saved.
    *
    * @example
    * ```ts
@@ -63,10 +61,7 @@ export class Entries extends APIResource {
    * ```
    */
   create(bucketKey: string, body: EntryCreateParams, options?: RequestOptions): APIPromise<MemoryEntry> {
-    return this._client.post(
-      path`/v3/structured-memory/buckets/${bucketKey}/entries`,
-      maybeMultipartFormRequestOptions({ body, ...options }, this._client),
-    );
+    return this._client.post(path`/v3/structured-memory/buckets/${bucketKey}/entries`, { body, ...options });
   }
 
   /**
