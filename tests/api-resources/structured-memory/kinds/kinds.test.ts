@@ -63,7 +63,11 @@ describe('resource kinds', () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
       client.structuredMemory.kinds.list(
-        { limit: 0, startingAfter: 'startingAfter' },
+        {
+          endingBefore: 'endingBefore',
+          limit: 0,
+          startingAfter: 'startingAfter',
+        },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Bem.NotFoundError);

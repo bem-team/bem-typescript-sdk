@@ -79,6 +79,7 @@ describe('resource entries', () => {
   test.skip('list: required and optional params', async () => {
     const response = await client.structuredMemory.entries.list('kindName', {
       bucketKey: 'bucketKey',
+      endingBefore: 'endingBefore',
       limit: 0,
       startingAfter: 'startingAfter',
     });

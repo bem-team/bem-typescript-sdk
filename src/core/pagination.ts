@@ -720,6 +720,8 @@ export interface MemoryKindsPageResponse<Item> {
 export interface MemoryKindsPageParams {
   startingAfter?: string;
 
+  endingBefore?: string;
+
   limit?: number;
 }
 
@@ -746,7 +748,26 @@ export class MemoryKindsPage<Item extends { name: string }>
 
   nextPageRequestOptions(): PageRequestOptions | null {
     const kinds = this.getPaginatedItems();
-    const name = kinds[kinds.length - 1]?.name;
+
+    const isForwards = !(
+      typeof this.options.query === 'object' && 'endingBefore' in (this.options.query || {})
+    );
+    if (isForwards) {
+      const name = kinds[kinds.length - 1]?.name;
+      if (!name) {
+        return null;
+      }
+
+      return {
+        ...this.options,
+        query: {
+          ...maybeObj(this.options.query),
+          startingAfter: name,
+        },
+      };
+    }
+
+    const name = kinds[0]?.name;
     if (!name) {
       return null;
     }
@@ -755,7 +776,7 @@ export class MemoryKindsPage<Item extends { name: string }>
       ...this.options,
       query: {
         ...maybeObj(this.options.query),
-        startingAfter: name,
+        endingBefore: name,
       },
     };
   }
@@ -767,6 +788,8 @@ export interface MemoryEntriesPageResponse<Item> {
 
 export interface MemoryEntriesPageParams {
   startingAfter?: string;
+
+  endingBefore?: string;
 
   limit?: number;
 }
@@ -794,7 +817,26 @@ export class MemoryEntriesPage<Item extends { key: string }>
 
   nextPageRequestOptions(): PageRequestOptions | null {
     const entries = this.getPaginatedItems();
-    const key = entries[entries.length - 1]?.key;
+
+    const isForwards = !(
+      typeof this.options.query === 'object' && 'endingBefore' in (this.options.query || {})
+    );
+    if (isForwards) {
+      const key = entries[entries.length - 1]?.key;
+      if (!key) {
+        return null;
+      }
+
+      return {
+        ...this.options,
+        query: {
+          ...maybeObj(this.options.query),
+          startingAfter: key,
+        },
+      };
+    }
+
+    const key = entries[0]?.key;
     if (!key) {
       return null;
     }
@@ -803,7 +845,7 @@ export class MemoryEntriesPage<Item extends { key: string }>
       ...this.options,
       query: {
         ...maybeObj(this.options.query),
-        startingAfter: key,
+        endingBefore: key,
       },
     };
   }
