@@ -75,6 +75,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'FunctionCreateParams parameters = new()\n{\n    CreateFunction = new Extract()\n    {\n        FunctionName = "functionName",\n        DisplayName = "displayName",\n        EnableBoundingBoxes = true,\n        OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),\n        OutputSchemaName = "outputSchemaName",\n        SuperExtract = true,\n        TabularChunkingEnabled = true,\n        Tags =\n        [\n            "string"\n        ],\n    },\n};\n\nvar functionResponse = await client.Functions.Create(parameters);\n\nConsole.WriteLine(functionResponse);',
       },
+      cli: {
+        method: 'functions create',
+        example:
+          "bem functions create \\\n  --api-key 'My API Key' \\\n  --function-name functionName \\\n  --type extract \\\n  --render-config '{template: {base64: base64}}' \\\n  --write-memory-config '{kindName: kindName, kindVersionNum: 0}'",
+      },
       python: {
         method: 'functions.create',
         example:
@@ -88,11 +93,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "functionName": "functionName",\n          "type": "extract"\n        }\'',
-      },
-      cli: {
-        method: 'functions create',
-        example:
-          "bem functions create \\\n  --api-key 'My API Key' \\\n  --function-name functionName \\\n  --type extract \\\n  --render-config '{template: {base64: base64}}' \\\n  --write-memory-config '{kindName: kindName, kindVersionNum: 0}'",
       },
     },
   },
@@ -136,6 +136,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'FunctionListParams parameters = new();\n\nvar page = await client.Functions.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'functions list',
+        example: "bem functions list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'functions.list',
         example:
@@ -148,10 +152,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/functions \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'functions list',
-        example: "bem functions list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -178,6 +178,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'FunctionDeleteParams parameters = new() { FunctionName = "functionName" };\n\nawait client.Functions.Delete(parameters);',
       },
+      cli: {
+        method: 'functions delete',
+        example: "bem functions delete \\\n  --api-key 'My API Key' \\\n  --function-name functionName",
+      },
       python: {
         method: 'functions.delete',
         example:
@@ -191,10 +195,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions/$FUNCTION_NAME \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'functions delete',
-        example: "bem functions delete \\\n  --api-key 'My API Key' \\\n  --function-name functionName",
       },
     },
   },
@@ -223,6 +223,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'FunctionRetrieveParams parameters = new() { FunctionName = "functionName" };\n\nvar functionResponse = await client.Functions.Retrieve(parameters);\n\nConsole.WriteLine(functionResponse);',
       },
+      cli: {
+        method: 'functions retrieve',
+        example: "bem functions retrieve \\\n  --api-key 'My API Key' \\\n  --function-name functionName",
+      },
       python: {
         method: 'functions.retrieve',
         example:
@@ -235,10 +239,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/functions/$FUNCTION_NAME \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'functions retrieve',
-        example: "bem functions retrieve \\\n  --api-key 'My API Key' \\\n  --function-name functionName",
       },
     },
   },
@@ -268,6 +268,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'FunctionUpdateParams parameters = new()\n{\n    PathFunctionName = "functionName",\n    UpdateFunction = new Extract()\n    {\n        DisplayName = "displayName",\n        EnableBoundingBoxes = true,\n        FunctionName = "functionName",\n        OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),\n        OutputSchemaName = "outputSchemaName",\n        SuperExtract = true,\n        TabularChunkingEnabled = true,\n        Tags =\n        [\n            "string"\n        ],\n    },\n};\n\nvar functionResponse = await client.Functions.Update(parameters);\n\nConsole.WriteLine(functionResponse);',
       },
+      cli: {
+        method: 'functions update',
+        example:
+          "bem functions update \\\n  --api-key 'My API Key' \\\n  --path-function-name functionName \\\n  --type extract",
+      },
       python: {
         method: 'functions.update',
         example:
@@ -281,11 +286,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions/$PATH_FUNCTION_NAME \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "type": "extract"\n        }\'',
-      },
-      cli: {
-        method: 'functions update',
-        example:
-          "bem functions update \\\n  --api-key 'My API Key' \\\n  --path-function-name functionName \\\n  --type extract",
       },
     },
   },
@@ -319,6 +319,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'FunctionCompareMetricsParams parameters = new()\n{\n    FunctionName = "invoice-extractor"\n};\n\nvar response = await client.Functions.CompareMetrics(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'functions compare_metrics',
+        example:
+          "bem functions compare-metrics \\\n  --api-key 'My API Key' \\\n  --function-name invoice-extractor",
+      },
       python: {
         method: 'functions.compare_metrics',
         example:
@@ -332,11 +337,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions/compare \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "functionName": "invoice-extractor",\n          "baselineVersionNum": 2,\n          "comparisonVersionNum": 3,\n          "isRegression": true\n        }\'',
-      },
-      cli: {
-        method: 'functions compare_metrics',
-        example:
-          "bem functions compare-metrics \\\n  --api-key 'My API Key' \\\n  --function-name invoice-extractor",
       },
     },
   },
@@ -379,6 +379,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'FunctionGetMetricsParams parameters = new();\n\nvar response = await client.Functions.GetMetrics(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'functions get_metrics',
+        example: "bem functions get-metrics \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'functions.get_metrics',
         example:
@@ -391,10 +395,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/functions/metrics \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'functions get_metrics',
-        example: "bem functions get-metrics \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -433,6 +433,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'FunctionEstimateReviewRequirementsParams parameters = new()\n{\n    FunctionName = "invoice-extractor"\n};\n\nvar response = await client.Functions.EstimateReviewRequirements(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'functions estimate_review_requirements',
+        example:
+          "bem functions estimate-review-requirements \\\n  --api-key 'My API Key' \\\n  --function-name invoice-extractor",
+      },
       python: {
         method: 'functions.estimate_review_requirements',
         example:
@@ -446,11 +451,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions/review \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "functionName": "invoice-extractor",\n          "functionVersionNum": 2,\n          "isRegression": true,\n          "marginOfError": 0.05\n        }\'',
-      },
-      cli: {
-        method: 'functions estimate_review_requirements',
-        example:
-          "bem functions estimate-review-requirements \\\n  --api-key 'My API Key' \\\n  --function-name invoice-extractor",
       },
     },
   },
@@ -485,6 +485,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'CopyCreateParams parameters = new()\n{\n    SourceFunctionName = "sourceFunctionName",\n    TargetFunctionName = "targetFunctionName",\n};\n\nvar functionResponse = await client.Functions.Copy.Create(parameters);\n\nConsole.WriteLine(functionResponse);',
       },
+      cli: {
+        method: 'copy create',
+        example:
+          "bem functions:copy create \\\n  --api-key 'My API Key' \\\n  --source-function-name sourceFunctionName \\\n  --target-function-name targetFunctionName",
+      },
       python: {
         method: 'functions.copy.create',
         example:
@@ -498,11 +503,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions/copy \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "sourceFunctionName": "sourceFunctionName",\n          "targetFunctionName": "targetFunctionName"\n        }\'',
-      },
-      cli: {
-        method: 'copy create',
-        example:
-          "bem functions:copy create \\\n  --api-key 'My API Key' \\\n  --source-function-name sourceFunctionName \\\n  --target-function-name targetFunctionName",
       },
     },
   },
@@ -537,6 +537,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'VersionListParams parameters = new() { FunctionName = "functionName" };\n\nvar listFunctionVersionsResponse = await client.Functions.Versions.List(parameters);\n\nConsole.WriteLine(listFunctionVersionsResponse);',
       },
+      cli: {
+        method: 'versions list',
+        example:
+          "bem functions:versions list \\\n  --api-key 'My API Key' \\\n  --function-name functionName",
+      },
       python: {
         method: 'functions.versions.list',
         example:
@@ -550,11 +555,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions/$FUNCTION_NAME/versions \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'versions list',
-        example:
-          "bem functions:versions list \\\n  --api-key 'My API Key' \\\n  --function-name functionName",
       },
     },
   },
@@ -583,6 +583,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'VersionRetrieveParams parameters = new()\n{\n    FunctionName = "functionName",\n    VersionNum = 0,\n};\n\nvar version = await client.Functions.Versions.Retrieve(parameters);\n\nConsole.WriteLine(version);',
       },
+      cli: {
+        method: 'versions retrieve',
+        example:
+          "bem functions:versions retrieve \\\n  --api-key 'My API Key' \\\n  --function-name functionName \\\n  --version-num 0",
+      },
       python: {
         method: 'functions.versions.retrieve',
         example:
@@ -596,11 +601,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions/$FUNCTION_NAME/versions/$VERSION_NUM \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'versions retrieve',
-        example:
-          "bem functions:versions retrieve \\\n  --api-key 'My API Key' \\\n  --function-name functionName \\\n  --version-num 0",
       },
     },
   },
@@ -635,6 +635,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'RegressionRunParams parameters = new() { FunctionName = "invoice-extractor" };\n\nvar response = await client.Functions.Regression.Run(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'regression run',
+        example:
+          "bem functions:regression run \\\n  --api-key 'My API Key' \\\n  --function-name invoice-extractor",
+      },
       python: {
         method: 'functions.regression.run',
         example:
@@ -648,11 +653,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions/regression \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "functionName": "invoice-extractor",\n          "baselineVersionNum": 3,\n          "comparisonVersionNum": 5,\n          "onlyCorrectedData": true,\n          "sampleSize": 100\n        }\'',
-      },
-      cli: {
-        method: 'regression run',
-        example:
-          "bem functions:regression run \\\n  --api-key 'My API Key' \\\n  --function-name invoice-extractor",
       },
     },
   },
@@ -680,6 +680,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'RegressionApplyCorrectionsParams parameters = new()\n{\n    BaselineVersionNum = 3,\n    ComparisonVersionNum = 4,\n    FunctionName = "invoice-extractor",\n};\n\nvar response = await client.Functions.Regression.ApplyCorrections(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'regression apply_corrections',
+        example:
+          "bem functions:regression apply-corrections \\\n  --api-key 'My API Key' \\\n  --baseline-version-num 3 \\\n  --comparison-version-num 4 \\\n  --function-name invoice-extractor",
+      },
       python: {
         method: 'functions.regression.apply_corrections',
         example:
@@ -693,11 +698,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/functions/regression/corrections \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "baselineVersionNum": 3,\n          "comparisonVersionNum": 4,\n          "functionName": "invoice-extractor"\n        }\'',
-      },
-      cli: {
-        method: 'regression apply_corrections',
-        example:
-          "bem functions:regression apply-corrections \\\n  --api-key 'My API Key' \\\n  --baseline-version-num 3 \\\n  --comparison-version-num 4 \\\n  --function-name invoice-extractor",
       },
     },
   },
@@ -740,6 +740,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'CallListParams parameters = new();\n\nvar page = await client.Calls.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'calls list',
+        example: "bem calls list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'calls.list',
         example:
@@ -752,10 +756,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/calls \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'calls list',
-        example: "bem calls list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -784,6 +784,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'CallRetrieveParams parameters = new() { CallID = "callID" };\n\nvar callGetResponse = await client.Calls.Retrieve(parameters);\n\nConsole.WriteLine(callGetResponse);',
       },
+      cli: {
+        method: 'calls retrieve',
+        example: "bem calls retrieve \\\n  --api-key 'My API Key' \\\n  --call-id callID",
+      },
       python: {
         method: 'calls.retrieve',
         example:
@@ -796,10 +800,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/calls/$CALL_ID \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'calls retrieve',
-        example: "bem calls retrieve \\\n  --api-key 'My API Key' \\\n  --call-id callID",
       },
     },
   },
@@ -828,6 +828,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'CallRetrieveTraceParams parameters = new() { CallID = "callID" };\n\nvar response = await client.Calls.RetrieveTrace(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'calls retrieve_trace',
+        example: "bem calls retrieve-trace \\\n  --api-key 'My API Key' \\\n  --call-id callID",
+      },
       python: {
         method: 'calls.retrieve_trace',
         example:
@@ -840,10 +844,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/calls/$CALL_ID/trace \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'calls retrieve_trace',
-        example: "bem calls retrieve-trace \\\n  --api-key 'My API Key' \\\n  --call-id callID",
       },
     },
   },
@@ -884,6 +884,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ErrorListParams parameters = new();\n\nvar page = await client.Errors.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'errors list',
+        example: "bem errors list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'errors.list',
         example:
@@ -896,10 +900,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/errors \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'errors list',
-        example: "bem errors list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -928,6 +928,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ErrorRetrieveParams parameters = new() { EventID = "eventID" };\n\nvar error = await client.Errors.Retrieve(parameters);\n\nConsole.WriteLine(error);',
       },
+      cli: {
+        method: 'errors retrieve',
+        example: "bem errors retrieve \\\n  --api-key 'My API Key' \\\n  --event-id eventID",
+      },
       python: {
         method: 'errors.retrieve',
         example:
@@ -940,10 +944,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/errors/$EVENT_ID \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'errors retrieve',
-        example: "bem errors retrieve \\\n  --api-key 'My API Key' \\\n  --event-id eventID",
       },
     },
   },
@@ -991,6 +991,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'OutputListParams parameters = new();\n\nvar page = await client.Outputs.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'outputs list',
+        example: "bem outputs list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'outputs.list',
         example:
@@ -1003,10 +1007,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/outputs \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'outputs list',
-        example: "bem outputs list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -1035,6 +1035,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'OutputRetrieveParams parameters = new() { EventID = "eventID" };\n\nvar output = await client.Outputs.Retrieve(parameters);\n\nConsole.WriteLine(output);',
       },
+      cli: {
+        method: 'outputs retrieve',
+        example: "bem outputs retrieve \\\n  --api-key 'My API Key' \\\n  --event-id eventID",
+      },
       python: {
         method: 'outputs.retrieve',
         example:
@@ -1047,10 +1051,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/outputs/$EVENT_ID \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'outputs retrieve',
-        example: "bem outputs retrieve \\\n  --api-key 'My API Key' \\\n  --event-id eventID",
       },
     },
   },
@@ -1092,6 +1092,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'WorkflowListParams parameters = new();\n\nvar page = await client.Workflows.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'workflows list',
+        example: "bem workflows list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'workflows.list',
         example:
@@ -1104,10 +1108,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/workflows \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'workflows list',
-        example: "bem workflows list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -1144,6 +1144,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'WorkflowCreateParams parameters = new()\n{\n    MainNodeName = "mainNodeName",\n    Name = "name",\n    Nodes =\n    [\n        new()\n        {\n            Function = new()\n            {\n                ID = "id",\n                Name = "name",\n                VersionNum = 0,\n            },\n            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),\n            Name = "name",\n        },\n    ],\n};\n\nvar workflow = await client.Workflows.Create(parameters);\n\nConsole.WriteLine(workflow);',
       },
+      cli: {
+        method: 'workflows create',
+        example:
+          "bem workflows create \\\n  --api-key 'My API Key' \\\n  --main-node-name mainNodeName \\\n  --name name \\\n  --node '{function: {}}'",
+      },
       python: {
         method: 'workflows.create',
         example:
@@ -1157,11 +1162,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/workflows \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "mainNodeName": "mainNodeName",\n          "name": "name",\n          "nodes": [\n            {\n              "function": {}\n            }\n          ]\n        }\'',
-      },
-      cli: {
-        method: 'workflows create',
-        example:
-          "bem workflows create \\\n  --api-key 'My API Key' \\\n  --main-node-name mainNodeName \\\n  --name name \\\n  --node '{function: {}}'",
       },
     },
   },
@@ -1197,6 +1197,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'WorkflowCopyParams parameters = new()\n{\n    SourceWorkflowName = "sourceWorkflowName",\n    TargetWorkflowName = "targetWorkflowName",\n};\n\nvar response = await client.Workflows.Copy(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'workflows copy',
+        example:
+          "bem workflows copy \\\n  --api-key 'My API Key' \\\n  --source-workflow-name sourceWorkflowName \\\n  --target-workflow-name targetWorkflowName",
+      },
       python: {
         method: 'workflows.copy',
         example:
@@ -1210,11 +1215,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/workflows/copy \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "sourceWorkflowName": "sourceWorkflowName",\n          "targetWorkflowName": "targetWorkflowName"\n        }\'',
-      },
-      cli: {
-        method: 'workflows copy',
-        example:
-          "bem workflows copy \\\n  --api-key 'My API Key' \\\n  --source-workflow-name sourceWorkflowName \\\n  --target-workflow-name targetWorkflowName",
       },
     },
   },
@@ -1243,6 +1243,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'WorkflowDeleteParams parameters = new() { WorkflowName = "workflowName" };\n\nvar workflow = await client.Workflows.Delete(parameters);\n\nConsole.WriteLine(workflow);',
       },
+      cli: {
+        method: 'workflows delete',
+        example: "bem workflows delete \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName",
+      },
       python: {
         method: 'workflows.delete',
         example:
@@ -1256,10 +1260,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/workflows/$WORKFLOW_NAME \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'workflows delete',
-        example: "bem workflows delete \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName",
       },
     },
   },
@@ -1288,6 +1288,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'WorkflowRetrieveParams parameters = new() { WorkflowName = "workflowName" };\n\nvar workflow = await client.Workflows.Retrieve(parameters);\n\nConsole.WriteLine(workflow);',
       },
+      cli: {
+        method: 'workflows retrieve',
+        example: "bem workflows retrieve \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName",
+      },
       python: {
         method: 'workflows.retrieve',
         example:
@@ -1300,10 +1304,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/workflows/$WORKFLOW_NAME \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'workflows retrieve',
-        example: "bem workflows retrieve \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName",
       },
     },
   },
@@ -1341,6 +1341,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'WorkflowUpdateParams parameters = new() { WorkflowName = "workflowName" };\n\nvar workflow = await client.Workflows.Update(parameters);\n\nConsole.WriteLine(workflow);',
       },
+      cli: {
+        method: 'workflows update',
+        example: "bem workflows update \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName",
+      },
       python: {
         method: 'workflows.update',
         example:
@@ -1354,10 +1358,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           "curl https://api.bem.ai/v3/workflows/$WORKFLOW_NAME \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"x-api-key: $BEM_API_KEY\" \\\n    -d '{}'",
-      },
-      cli: {
-        method: 'workflows update',
-        example: "bem workflows update \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName",
       },
     },
   },
@@ -1382,7 +1382,7 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     response:
       "{ call?: { callID: string; callType: 'workflow' | 'direct_function' | 'adhoc_function'; createdAt: string; errors: error_event[]; outputs: event[]; traceUrl: string; url: string; callReferenceID?: string; finishedAt?: string; functionID?: string; functionName?: string; functionType?: function_type; functionVersionNum?: number; input?: object; status?: 'pending' | 'running' | 'completed' | 'failed'; workflowID?: string; workflowName?: string; workflowVersionNum?: number; }; error?: string; }",
     markdown:
-      "## call\n\n`client.workflows.call(workflowName: string, input: { batchFiles?: { inputs?: object[]; }; singleFile?: object; }, wait?: boolean, bucket?: string, callReferenceID?: string, memory?: { read?: string[]; write?: string; }, metadata?: object): { call?: call; error?: string; }`\n\n**post** `/v3/workflows/{workflowName}/call`\n\n**Invoke a workflow.**\n\nSubmit the input file as either a multipart form request or a JSON request with\nbase64-encoded file content. The workflow name is derived from the URL path.\n\n## Input Formats\n\n- **Multipart form** (`multipart/form-data`): attach the file directly via the `file`\nor `files` fields. Set `wait` in the form body to control synchronous behaviour. For\n`files`, an optional `tags` field labels each file, aligned positionally by index.\n- **JSON** (`application/json`): base64-encode the file content and set it in\n`input.singleFile.inputContent` or `input.batchFiles.inputs[*].inputContent`.\nPass `wait=true` as a query parameter to control synchronous behaviour.\n\n## Synchronous vs Asynchronous\n\nBy default the call is created asynchronously and this endpoint returns `202 Accepted`\nimmediately with a `pending` call object. Set `wait` to `true` to block until\nthe call completes (up to 30 seconds):\n\n- On success: returns `200 OK` with the completed call, `outputs` populated\n- On failure: returns `500 Internal Server Error` with the call and an `error` message\n- On timeout: returns `202 Accepted` with the still-running call\n\n## Tracking\n\nPoll `GET /v3/calls/{callID}` to check status, or configure a webhook subscription\nto receive events when the call finishes.\n\n## CLI Usage\n\nUse `@path/to/file` inside JSON string values to embed file contents automatically.\nBinary files (PDF, images, audio) are base64-encoded; text files are embedded as strings.\n\nSingle file (synchronous):\n```bash\nbem workflows call \\\n  --workflow-name my-workflow \\\n  --input.single-file '{\"inputContent\": \"@invoice.pdf\", \"inputType\": \"pdf\"}' \\\n  --wait\n```\n\nSingle file (asynchronous, returns callID immediately):\n```bash\nbem workflows call \\\n  --workflow-name my-workflow \\\n  --input.single-file '{\"inputContent\": \"@invoice.pdf\", \"inputType\": \"pdf\"}'\n```\n\nBatch files:\n```bash\nbem workflows call \\\n  --workflow-name my-workflow \\\n  --input.batch-files '{\"inputs\": [{\"inputContent\": \"@a.pdf\", \"inputType\": \"pdf\"}, {\"inputContent\": \"@b.png\", \"inputType\": \"png\"}]}'\n```\n\nAlternative: pass the full `--input` flag as JSON:\n```bash\nbem workflows call \\\n  --workflow-name my-workflow \\\n  --input '{\"singleFile\": {\"inputContent\": \"@invoice.pdf\", \"inputType\": \"pdf\"}}' \\\n  --wait\n```\n\n**Important:** `--wait` is a boolean flag. Use `--wait` or `--wait=true`.\nDo **not** use `--wait true` (with a space) — the `true` will be parsed as an\nunexpected positional argument.\n\nSupported `inputType` values: csv, docx, email, heic, heif, html, jfif, jpeg,\njson, m4a, mp3, mov, mp4, pdf, png, pptx, text, wav, webp, xls, xlsx, xml.\n`jfif` (and `jpg`) are normalized to `jpeg`.\n\n### Parameters\n\n- `workflowName: string`\n\n- `input: { batchFiles?: { inputs?: { inputContent: string; inputType: string; itemReferenceID?: string; tag?: string; }[]; }; singleFile?: { inputContent: string; inputType: string; }; }`\n  Input file(s) for a call. Provide exactly one of `singleFile` or `batchFiles`.\n\nIn the CLI, use the nested flags `--input.single-file` or `--input.batch-files`\nwith `@path/to/file` for automatic file embedding:\n`--input.single-file '{\"inputContent\": \"@invoice.pdf\", \"inputType\": \"pdf\"}' --wait`\n  - `batchFiles?: { inputs?: { inputContent: string; inputType: string; itemReferenceID?: string; tag?: string; }[]; }`\n    Multiple files to process in one call. Each item in the `inputs` array has its own `inputContent` and `inputType`.\n  - `singleFile?: { inputContent: string; inputType: string; }`\n    A single file input with base64-encoded content.\n\nWhen using the Bem CLI, use `@path/to/file` in the `inputContent` field to\nautomatically read and base64-encode the file:\n`--input.single-file '{\"inputContent\": \"@file.pdf\", \"inputType\": \"pdf\"}' --wait`\n\n- `wait?: boolean`\n  Block until the call completes (up to 30 seconds) and return the finished\ncall object. Default: `false`. This is a boolean flag — use `--wait` or\n`--wait=true`, not `--wait true`.\n\n- `bucket?: string`\n  Optional bucket NAME that entities extracted by the workflow's parse\nfunction(s) land in. Resolution precedence: this call-level bucket >\nthe parse function's configured `defaultBucket` > the account+environment\ndefault bucket. A non-existent bucket name returns 400, but only when the\nworkflow contains a parse function; on a parse-free workflow it is ignored.\n\n- `callReferenceID?: string`\n  Your reference ID for tracking this call.\n\n- `memory?: { read?: string[]; write?: string; }`\n  Structured Memory input: the selectors the workflow's Read Memory node\nreads (`read`) and the entry its Write Memory node saves (`write`).\nRequired when the workflow has either node, and refused when it has\nneither.\n  - `read?: string[]`\n    1 to 10 selectors. Together they must resolve to at most 20 entries, or\nthe call returns `400` with `MEMORY_READ_LIMIT_EXCEEDED`. Every bucket and\nkind they name must exist.\n\nA call with a Read Memory node refuses video and `xlsx` input. When a\nselected entry holds a file, the call input must be one PDF or one image.\n  - `write?: string`\n    The one entry the call's Write Memory node saves. The bucket must exist\nwhen the call is made. The save fails if a live entry of the function's\nkind already has the key in the bucket.\n\n- `metadata?: object`\n  Arbitrary JSON object attached to this call. Stored on the call record and injected\ninto `transformedContent` under the reserved `_metadata` key (alongside `referenceID`).\nMust be a JSON object. Maximum size: 4 KB.\n\n### Returns\n\n- `{ call?: { callID: string; callType: 'workflow' | 'direct_function' | 'adhoc_function'; createdAt: string; errors: error_event[]; outputs: event[]; traceUrl: string; url: string; callReferenceID?: string; finishedAt?: string; functionID?: string; functionName?: string; functionType?: function_type; functionVersionNum?: number; input?: object; status?: 'pending' | 'running' | 'completed' | 'failed'; workflowID?: string; workflowName?: string; workflowVersionNum?: number; }; error?: string; }`\n\n  - `call?: { callID: string; callType: 'workflow' | 'direct_function' | 'adhoc_function'; createdAt: string; errors: { eventID: string; functionID: string; functionName: string; message: string; referenceID: string; callID?: string; createdAt?: string; eventType?: 'error'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; kind?: string; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; }[]; outputs: { eventID: string; functionID: string; functionName: string; itemCount: number; itemOffset: number; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; correctedContent?: object | object | object[] | string | number | boolean; createdAt?: string; eventType?: 'transform'; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; inputs?: object[]; inputType?: input_type; invalidProperties?: string[]; isRegression?: boolean; lastPublishErrorAt?: string; metadata?: object; metrics?: object; orderMatching?: boolean; pipelineID?: string; publishedAt?: string; s3URL?: string; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; itemCount: number; itemOffset: number; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; correctedContent?: object | object | object[] | string | number | boolean; createdAt?: string; eventType?: 'extract'; fieldBoundingBoxes?: object; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; inputs?: object[]; inputType?: input_type; invalidProperties?: string[]; metadata?: object; s3URL?: string; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; itemCount: number; itemOffset: number; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; correctedContent?: object | object | object[] | string | number | boolean; createdAt?: string; eventType?: 'parse'; fieldBoundingBoxes?: object; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; inputs?: object[]; inputType?: input_type; invalidProperties?: string[]; metadata?: object; s3URL?: string; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; invalidProperties: string[]; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; createdAt?: string; eventType?: 'analyze'; fieldBoundingBoxes?: object; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; s3URL?: string; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { choice: string; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; correctedChoice?: string; createdAt?: string; eventType?: 'route'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; s3URL?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { choice: string; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; confidence?: number; correctedChoice?: string; createdAt?: string; eventType?: 'classify'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; probabilities?: object; s3URL?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; outputType: 'print_page' | 'semantic_page'; printPageOutput: object; referenceID: string; semanticPageOutput: object; callID?: string; createdAt?: string; eventType?: 'split_collection'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; outputType: 'print_page' | 'semantic_page'; referenceID: string; callID?: string; createdAt?: string; eventType?: 'split_item'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; printPageOutput?: object; semanticPageOutput?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | object | { eventID: string; functionID: string; functionName: string; invalidProperties: string[]; items: object[]; joinType: 'standard'; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; createdAt?: string; eventType?: 'join'; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { enrichedContent: object; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; createdAt?: string; eventType?: 'enrich'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; groundTruth?: object; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; referenceID: string; transformedContent: object; callID?: string; createdAt?: string; eventType?: 'payload_shaping'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; referenceID: string; result: object; status: 'success' | 'failed'; callID?: string; createdAt?: string; errorMessage?: string; eventType?: 'evaluation'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; sourceEventID?: string; transformId?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { collectionID: string; collectionName: string; eventID: string; operation: 'add' | 'update'; processedCount: number; referenceID: string; status: 'success' | 'failed'; collectionItemIDs?: string[]; createdAt?: string; errorMessage?: string; eventType?: 'collection_processing'; functionCallTryNumber?: number; inboundEmail?: inbound_email_event; metadata?: object; } | { deliveryStatus: 'success' | 'skip'; destinationType: send_destination_type; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; createdAt?: string; deliveredContent?: object; eventType?: 'send'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; googleDriveOutput?: object; inboundEmail?: inbound_email_event; metadata?: object; s3Output?: object; webhookOutput?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { docxRenderSeconds: number; eventID: string; functionID: string; functionName: string; outputDownloadURL: string; referenceID: string; validationSeconds: number; callID?: string; createdAt?: string; eventType?: 'render'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { entry: memory_entry_snapshot; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; createdAt?: string; eventType?: 'write_memory'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; }[]; traceUrl: string; url: string; callReferenceID?: string; finishedAt?: string; functionID?: string; functionName?: string; functionType?: string; functionVersionNum?: number; input?: { batchFiles?: { inputs?: object[]; }; singleFile?: { inputType?: string; s3URL?: string; }; }; status?: 'pending' | 'running' | 'completed' | 'failed'; workflowID?: string; workflowName?: string; workflowVersionNum?: number; }`\n  - `error?: string`\n\n### Example\n\n```typescript\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem();\n\nconst callGetResponse = await client.workflows.call('workflowName', { input: {} });\n\nconsole.log(callGetResponse);\n```",
+      "## call\n\n`client.workflows.call(workflowName: string, input: { batchFiles?: { inputs?: object[]; }; singleFile?: object; }, wait?: boolean, bucket?: string, callReferenceID?: string, memory?: { read?: string[]; write?: string; }, metadata?: object): { call?: call; error?: string; }`\n\n**post** `/v3/workflows/{workflowName}/call`\n\n**Invoke a workflow.**\n\nSubmit the input file as either a multipart form request or a JSON request with\nbase64-encoded file content. The workflow name is derived from the URL path.\n\n## Input Formats\n\n- **Multipart form** (`multipart/form-data`): attach the file directly via the `file`\nor `files` fields. Set `wait` in the form body to control synchronous behaviour. For\n`files`, an optional `tags` field labels each file, aligned positionally by index.\n- **JSON** (`application/json`): base64-encode the file content and set it in\n`input.singleFile.inputContent` or `input.batchFiles.inputs[*].inputContent`.\nPass `wait=true` as a query parameter to control synchronous behaviour.\n\n## Synchronous vs Asynchronous\n\nBy default the call is created asynchronously and this endpoint returns `202 Accepted`\nimmediately with a `pending` call object. Set `wait` to `true` to block until\nthe call completes (up to 30 seconds):\n\n- On success: returns `200 OK` with the completed call, `outputs` populated\n- On failure: returns `500 Internal Server Error` with the call and an `error` message\n- On timeout: returns `202 Accepted` with the still-running call\n\n## Tracking\n\nPoll `GET /v3/calls/{callID}` to check status, or configure a webhook subscription\nto receive events when the call finishes.\n\n## CLI Usage\n\nUse `@path/to/file` inside JSON string values to embed file contents automatically.\nBinary files (PDF, images, audio) are base64-encoded; text files are embedded as strings.\n\nSingle file (synchronous):\n```bash\nbem workflows call \\\n  --workflow-name my-workflow \\\n  --input.single-file '{\"inputContent\": \"@invoice.pdf\", \"inputType\": \"pdf\"}' \\\n  --wait\n```\n\nSingle file (asynchronous, returns callID immediately):\n```bash\nbem workflows call \\\n  --workflow-name my-workflow \\\n  --input.single-file '{\"inputContent\": \"@invoice.pdf\", \"inputType\": \"pdf\"}'\n```\n\nBatch files:\n```bash\nbem workflows call \\\n  --workflow-name my-workflow \\\n  --input.batch-files '{\"inputs\": [{\"inputContent\": \"@a.pdf\", \"inputType\": \"pdf\"}, {\"inputContent\": \"@b.png\", \"inputType\": \"png\"}]}'\n```\n\nAlternative: pass the full `--input` flag as JSON:\n```bash\nbem workflows call \\\n  --workflow-name my-workflow \\\n  --input '{\"singleFile\": {\"inputContent\": \"@invoice.pdf\", \"inputType\": \"pdf\"}}' \\\n  --wait\n```\n\n**Important:** `--wait` is a boolean flag. Use `--wait` or `--wait=true`.\nDo **not** use `--wait true` (with a space) — the `true` will be parsed as an\nunexpected positional argument.\n\nSupported `inputType` values: csv, docx, email, heic, heif, html, jfif, jpeg,\njson, m4a, mp3, mov, mp4, pdf, png, pptx, text, wav, webp, xls, xlsx, xml.\n`jfif` (and `jpg`) are normalized to `jpeg`.\n\n### Parameters\n\n- `workflowName: string`\n\n- `input: { batchFiles?: { inputs?: { inputContent: string; inputType: string; itemReferenceID?: string; tag?: string; }[]; }; singleFile?: { inputContent: string; inputType: string; }; }`\n  Input file(s) for a call. Provide exactly one of `singleFile` or `batchFiles`.\n\nIn the CLI, use the nested flags `--input.single-file` or `--input.batch-files`\nwith `@path/to/file` for automatic file embedding:\n`--input.single-file '{\"inputContent\": \"@invoice.pdf\", \"inputType\": \"pdf\"}' --wait`\n  - `batchFiles?: { inputs?: { inputContent: string; inputType: string; itemReferenceID?: string; tag?: string; }[]; }`\n    Multiple files to process in one call. Each item in the `inputs` array has its own `inputContent` and `inputType`.\n  - `singleFile?: { inputContent: string; inputType: string; }`\n    A single file input with base64-encoded content.\n\nWhen using the Bem CLI, use `@path/to/file` in the `inputContent` field to\nautomatically read and base64-encode the file:\n`--input.single-file '{\"inputContent\": \"@file.pdf\", \"inputType\": \"pdf\"}' --wait`\n\n- `wait?: boolean`\n  Block until the call completes (up to 30 seconds) and return the finished\ncall object. Default: `false`. This is a boolean flag — use `--wait` or\n`--wait=true`, not `--wait true`.\n\n- `bucket?: string`\n  Optional bucket NAME that entities extracted by the workflow's parse\nfunction(s) land in. Resolution precedence: this call-level bucket >\nthe parse function's configured `defaultBucket` > the account+environment\ndefault bucket. A non-existent bucket name returns 400, but only when the\nworkflow contains a parse function; on a parse-free workflow it is ignored.\n\n- `callReferenceID?: string`\n  Your reference ID for tracking this call.\n\n- `memory?: { read?: string[]; write?: string; }`\n  Structured Memory input: the selectors the workflow's Read Memory node\nreads (`read`) and the entry its Write Memory node saves (`write`).\nRequired when the workflow has either node, and refused when it has\nneither.\n  - `read?: string[]`\n    1 to 10 selectors. Together they must resolve to at most 20 entries, and\nthe files of those entries must total at most 100 MB, or the call returns\n`400` with `MEMORY_READ_LIMIT_EXCEEDED`. Every bucket and kind they name\nmust exist.\n\nA call with a Read Memory node refuses video and `xlsx` input. When a\nselected entry holds a file, the call input must be one PDF or one image.\n  - `write?: string`\n    The one entry the call's Write Memory node saves. The bucket must exist\nwhen the call is made. The save fails if a live entry of the function's\nkind already has the key in the bucket.\n\n- `metadata?: object`\n  Arbitrary JSON object attached to this call. Stored on the call record and injected\ninto `transformedContent` under the reserved `_metadata` key (alongside `referenceID`).\nMust be a JSON object. Maximum size: 4 KB.\n\n### Returns\n\n- `{ call?: { callID: string; callType: 'workflow' | 'direct_function' | 'adhoc_function'; createdAt: string; errors: error_event[]; outputs: event[]; traceUrl: string; url: string; callReferenceID?: string; finishedAt?: string; functionID?: string; functionName?: string; functionType?: function_type; functionVersionNum?: number; input?: object; status?: 'pending' | 'running' | 'completed' | 'failed'; workflowID?: string; workflowName?: string; workflowVersionNum?: number; }; error?: string; }`\n\n  - `call?: { callID: string; callType: 'workflow' | 'direct_function' | 'adhoc_function'; createdAt: string; errors: { eventID: string; functionID: string; functionName: string; message: string; referenceID: string; callID?: string; createdAt?: string; eventType?: 'error'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; kind?: string; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; }[]; outputs: { eventID: string; functionID: string; functionName: string; itemCount: number; itemOffset: number; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; correctedContent?: object | object | object[] | string | number | boolean; createdAt?: string; eventType?: 'transform'; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; inputs?: object[]; inputType?: input_type; invalidProperties?: string[]; isRegression?: boolean; lastPublishErrorAt?: string; metadata?: object; metrics?: object; orderMatching?: boolean; pipelineID?: string; publishedAt?: string; s3URL?: string; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; itemCount: number; itemOffset: number; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; correctedContent?: object | object | object[] | string | number | boolean; createdAt?: string; eventType?: 'extract'; fieldBoundingBoxes?: object; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; inputs?: object[]; inputType?: input_type; invalidProperties?: string[]; metadata?: object; s3URL?: string; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; itemCount: number; itemOffset: number; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; correctedContent?: object | object | object[] | string | number | boolean; createdAt?: string; eventType?: 'parse'; fieldBoundingBoxes?: object; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; inputs?: object[]; inputType?: input_type; invalidProperties?: string[]; metadata?: object; s3URL?: string; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; invalidProperties: string[]; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; createdAt?: string; eventType?: 'analyze'; fieldBoundingBoxes?: object; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; s3URL?: string; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { choice: string; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; correctedChoice?: string; createdAt?: string; eventType?: 'route'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; s3URL?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { choice: string; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; confidence?: number; correctedChoice?: string; createdAt?: string; eventType?: 'classify'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; probabilities?: object; s3URL?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; outputType: 'print_page' | 'semantic_page'; printPageOutput: object; referenceID: string; semanticPageOutput: object; callID?: string; createdAt?: string; eventType?: 'split_collection'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; outputType: 'print_page' | 'semantic_page'; referenceID: string; callID?: string; createdAt?: string; eventType?: 'split_item'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; printPageOutput?: object; semanticPageOutput?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | object | { eventID: string; functionID: string; functionName: string; invalidProperties: string[]; items: object[]; joinType: 'standard'; referenceID: string; transformedContent: object; avgConfidence?: number; callID?: string; createdAt?: string; eventType?: 'join'; fieldConfidences?: object; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; transformationID?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { enrichedContent: object; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; createdAt?: string; eventType?: 'enrich'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; groundTruth?: object; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; referenceID: string; transformedContent: object; callID?: string; createdAt?: string; eventType?: 'payload_shaping'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { eventID: string; functionID: string; functionName: string; referenceID: string; result: object; status: 'success' | 'failed'; callID?: string; createdAt?: string; errorMessage?: string; eventType?: 'evaluation'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; sourceEventID?: string; transformId?: string; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { collectionID: string; collectionName: string; eventID: string; operation: 'add' | 'update'; processedCount: number; referenceID: string; status: 'success' | 'failed'; collectionItemIDs?: string[]; createdAt?: string; errorMessage?: string; eventType?: 'collection_processing'; functionCallTryNumber?: number; inboundEmail?: inbound_email_event; metadata?: object; } | { deliveryStatus: 'success' | 'skip'; destinationType: send_destination_type; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; createdAt?: string; deliveredContent?: object; eventType?: 'send'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; googleDriveOutput?: object; inboundEmail?: inbound_email_event; metadata?: object; s3Output?: object; webhookOutput?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { docxRenderSeconds: number; eventID: string; functionID: string; functionName: string; outputDownloadURL: string; referenceID: string; validationSeconds: number; callID?: string; createdAt?: string; eventType?: 'render'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; } | { entry: memory_entry_snapshot; eventID: string; functionID: string; functionName: string; referenceID: string; callID?: string; createdAt?: string; eventType?: 'write_memory'; functionCallID?: string; functionCallTryNumber?: number; functionVersionNum?: number; inboundEmail?: inbound_email_event; metadata?: object; workflowID?: string; workflowName?: string; workflowVersionNum?: number; }[]; traceUrl: string; url: string; callReferenceID?: string; finishedAt?: string; functionID?: string; functionName?: string; functionType?: string; functionVersionNum?: number; input?: { batchFiles?: { inputs?: object[]; }; singleFile?: { inputType?: string; s3URL?: string; }; }; status?: 'pending' | 'running' | 'completed' | 'failed'; workflowID?: string; workflowName?: string; workflowVersionNum?: number; }`\n  - `error?: string`\n\n### Example\n\n```typescript\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem();\n\nconst callGetResponse = await client.workflows.call('workflowName', { input: {} });\n\nconsole.log(callGetResponse);\n```",
     perLanguage: {
       go: {
         method: 'client.Workflows.Call',
@@ -1393,6 +1393,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'Workflows.Call',
         example:
           'WorkflowCallParams parameters = new()\n{\n    WorkflowName = "workflowName",\n    Input = new()\n    {\n        BatchFiles = new()\n        {\n            Inputs =\n            [\n                new()\n                {\n                    InputContent = "inputContent",\n                    InputType = InputType.Csv,\n                    ItemReferenceID = "itemReferenceID",\n                    Tag = "tag",\n                },\n            ],\n        },\n        SingleFile = new()\n        {\n            InputContent = "inputContent",\n            InputType = InputType.Csv,\n        },\n    },\n};\n\nvar callGetResponse = await client.Workflows.Call(parameters);\n\nConsole.WriteLine(callGetResponse);',
+      },
+      cli: {
+        method: 'workflows call',
+        example:
+          "bem workflows call \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName \\\n  --input '{}'",
       },
       python: {
         method: 'workflows.call',
@@ -1407,11 +1412,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/workflows/$WORKFLOW_NAME/call \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "input": {}\n        }\'',
-      },
-      cli: {
-        method: 'workflows call',
-        example:
-          "bem workflows call \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName \\\n  --input '{}'",
       },
     },
   },
@@ -1446,6 +1446,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'VersionListParams parameters = new() { WorkflowName = "workflowName" };\n\nvar page = await client.Workflows.Versions.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'versions list',
+        example:
+          "bem workflows:versions list \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName",
+      },
       python: {
         method: 'workflows.versions.list',
         example:
@@ -1459,11 +1464,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/workflows/$WORKFLOW_NAME/versions \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'versions list',
-        example:
-          "bem workflows:versions list \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName",
       },
     },
   },
@@ -1492,6 +1492,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'VersionRetrieveParams parameters = new()\n{\n    WorkflowName = "workflowName",\n    VersionNum = 0,\n};\n\nvar version = await client.Workflows.Versions.Retrieve(parameters);\n\nConsole.WriteLine(version);',
       },
+      cli: {
+        method: 'versions retrieve',
+        example:
+          "bem workflows:versions retrieve \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName \\\n  --version-num 0",
+      },
       python: {
         method: 'workflows.versions.retrieve',
         example:
@@ -1505,11 +1510,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/workflows/$WORKFLOW_NAME/versions/$VERSION_NUM \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'versions retrieve',
-        example:
-          "bem workflows:versions retrieve \\\n  --api-key 'My API Key' \\\n  --workflow-name workflowName \\\n  --version-num 0",
       },
     },
   },
@@ -1538,6 +1538,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'InferSchemaCreateParams parameters = new()\n{\n    File = JsonSerializer.Deserialize<JsonElement>("{}")\n};\n\nvar inferSchema = await client.InferSchema.Create(parameters);\n\nConsole.WriteLine(inferSchema);',
       },
+      cli: {
+        method: 'infer_schema create',
+        example: "bem infer-schema create \\\n  --api-key 'My API Key' \\\n  --file '{}'",
+      },
       python: {
         method: 'infer_schema.create',
         example:
@@ -1551,10 +1555,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           "curl https://api.bem.ai/v3/infer-schema \\\n    -H 'Content-Type: multipart/form-data' \\\n    -H \"x-api-key: $BEM_API_KEY\" \\\n    -F file='{}'",
-      },
-      cli: {
-        method: 'infer_schema create',
-        example: "bem infer-schema create \\\n  --api-key 'My API Key' \\\n  --file '{}'",
       },
     },
   },
@@ -1580,6 +1580,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'CollectionDeleteParams parameters = new() { CollectionName = "collectionName" };\n\nawait client.Collections.Delete(parameters);',
       },
+      cli: {
+        method: 'collections delete',
+        example: "bem collections delete \\\n  --api-key 'My API Key' \\\n  --collection-name collectionName",
+      },
       python: {
         method: 'collections.delete',
         example:
@@ -1593,10 +1597,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/collections \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'collections delete',
-        example: "bem collections delete \\\n  --api-key 'My API Key' \\\n  --collection-name collectionName",
       },
     },
   },
@@ -1629,6 +1629,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'CollectionListParams parameters = new();\n\nvar page = await client.Collections.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'collections list',
+        example: "bem collections list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'collections.list',
         example:
@@ -1641,10 +1645,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/collections \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'collections list',
-        example: "bem collections list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -1672,6 +1672,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'CollectionCreateParams parameters = new()\n{\n    CollectionName = "product_catalog"\n};\n\nvar collection = await client.Collections.Create(parameters);\n\nConsole.WriteLine(collection);',
       },
+      cli: {
+        method: 'collections create',
+        example:
+          "bem collections create \\\n  --api-key 'My API Key' \\\n  --collection-name product_catalog",
+      },
       python: {
         method: 'collections.create',
         example:
@@ -1685,11 +1690,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/collections \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "collectionName": "product_catalog"\n        }\'',
-      },
-      cli: {
-        method: 'collections create',
-        example:
-          "bem collections create \\\n  --api-key 'My API Key' \\\n  --collection-name product_catalog",
       },
     },
   },
@@ -1718,6 +1718,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'CollectionCountTokensParams parameters = new()\n{\n    Texts =\n    [\n        "string"\n    ],\n};\n\nvar response = await client.Collections.CountTokens(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'collections count_tokens',
+        example: "bem collections count-tokens \\\n  --api-key 'My API Key' \\\n  --text string",
+      },
       python: {
         method: 'collections.count_tokens',
         example:
@@ -1731,10 +1735,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/collections/token-count \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "texts": [\n            "string"\n          ]\n        }\'',
-      },
-      cli: {
-        method: 'collections count_tokens',
-        example: "bem collections count-tokens \\\n  --api-key 'My API Key' \\\n  --text string",
       },
     },
   },
@@ -1760,6 +1760,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ItemDeleteParams parameters = new()\n{\n    CollectionItemID = "collectionItemID",\n    CollectionName = "collectionName",\n};\n\nawait client.Collections.Items.Delete(parameters);',
       },
+      cli: {
+        method: 'items delete',
+        example:
+          "bem collections:items delete \\\n  --api-key 'My API Key' \\\n  --collection-item-id collectionItemID \\\n  --collection-name collectionName",
+      },
       python: {
         method: 'collections.items.delete',
         example:
@@ -1773,11 +1778,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/collections/items \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'items delete',
-        example:
-          "bem collections:items delete \\\n  --api-key 'My API Key' \\\n  --collection-item-id collectionItemID \\\n  --collection-name collectionName",
       },
     },
   },
@@ -1810,6 +1810,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ItemRetrieveParams parameters = new() { CollectionName = "collectionName" };\n\nvar collection = await client.Collections.Items.Retrieve(parameters);\n\nConsole.WriteLine(collection);',
       },
+      cli: {
+        method: 'items retrieve',
+        example:
+          "bem collections:items retrieve \\\n  --api-key 'My API Key' \\\n  --collection-name collectionName",
+      },
       python: {
         method: 'collections.items.retrieve',
         example:
@@ -1822,11 +1827,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/collections/items \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'items retrieve',
-        example:
-          "bem collections:items retrieve \\\n  --api-key 'My API Key' \\\n  --collection-name collectionName",
       },
     },
   },
@@ -1854,6 +1854,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ItemAddParams parameters = new()\n{\n    CollectionName = "product_catalog",\n    Items =\n    [\n        new(\n            new Data(\n                JsonSerializer.Deserialize<JsonElement>(\n                    """\n                    {\n                      "sku": "SKU-11111",\n                      "name": "Deluxe Component",\n                      "category": "Hardware",\n                      "price": 299.99\n                    }\n                    """\n                )\n            )\n        ),\n        new(\n            new Data(\n                JsonSerializer.Deserialize<JsonElement>(\n                    """\n                    {\n                      "sku": "SKU-22222",\n                      "name": "Standard Part",\n                      "category": "Tools",\n                      "price": 49.99\n                    }\n                    """\n                )\n            )\n        ),\n    ],\n};\n\nvar response = await client.Collections.Items.Add(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'items add',
+        example:
+          "bem collections:items add \\\n  --api-key 'My API Key' \\\n  --collection-name product_catalog \\\n  --item '{data: {sku: SKU-11111, name: Deluxe Component, category: Hardware, price: 299.99}}' \\\n  --item '{data: {sku: SKU-22222, name: Standard Part, category: Tools, price: 49.99}}'",
+      },
       python: {
         method: 'collections.items.add',
         example:
@@ -1867,11 +1872,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/collections/items \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "collectionName": "product_catalog",\n          "items": [\n            {\n              "data": {\n                "sku": "SKU-11111",\n                "name": "Deluxe Component",\n                "category": "Hardware",\n                "price": 299.99\n              }\n            },\n            {\n              "data": {\n                "sku": "SKU-22222",\n                "name": "Standard Part",\n                "category": "Tools",\n                "price": 49.99\n              }\n            }\n          ]\n        }\'',
-      },
-      cli: {
-        method: 'items add',
-        example:
-          "bem collections:items add \\\n  --api-key 'My API Key' \\\n  --collection-name product_catalog \\\n  --item '{data: {sku: SKU-11111, name: Deluxe Component, category: Hardware, price: 299.99}}' \\\n  --item '{data: {sku: SKU-22222, name: Standard Part, category: Tools, price: 49.99}}'",
       },
     },
   },
@@ -1899,6 +1899,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ItemUpdateParams parameters = new()\n{\n    CollectionName = "product_catalog",\n    Items =\n    [\n        new()\n        {\n            CollectionItemID = "clitm_2N6gH8ZKCmvb6BnFcGqhKJ98VzP",\n            Data = "SKU-12345: Updated Industrial Widget - Premium Edition",\n        },\n        new()\n        {\n            CollectionItemID = "clitm_3M7hI9ALDnwc7CoGdHriLK09WaQ",\n            Data = JsonSerializer.Deserialize<JsonElement>(\n                """\n                {\n                  "sku": "SKU-67890",\n                  "name": "Updated Premium Gear",\n                  "category": "Hardware",\n                  "price": 399.99\n                }\n                """\n            ),\n        },\n    ],\n};\n\nvar item = await client.Collections.Items.Update(parameters);\n\nConsole.WriteLine(item);',
       },
+      cli: {
+        method: 'items update',
+        example:
+          "bem collections:items update \\\n  --api-key 'My API Key' \\\n  --collection-name product_catalog \\\n  --item \"{collectionItemID: clitm_2N6gH8ZKCmvb6BnFcGqhKJ98VzP, data: 'SKU-12345: Updated Industrial Widget - Premium Edition'}\" \\\n  --item '{collectionItemID: clitm_3M7hI9ALDnwc7CoGdHriLK09WaQ, data: {sku: SKU-67890, name: Updated Premium Gear, category: Hardware, price: 399.99}}'",
+      },
       python: {
         method: 'collections.items.update',
         example:
@@ -1912,11 +1917,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/collections/items \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "collectionName": "product_catalog",\n          "items": [\n            {\n              "collectionItemID": "clitm_2N6gH8ZKCmvb6BnFcGqhKJ98VzP",\n              "data": "SKU-12345: Updated Industrial Widget - Premium Edition"\n            },\n            {\n              "collectionItemID": "clitm_3M7hI9ALDnwc7CoGdHriLK09WaQ",\n              "data": {\n                "sku": "SKU-67890",\n                "name": "Updated Premium Gear",\n                "category": "Hardware",\n                "price": 399.99\n              }\n            }\n          ]\n        }\'',
-      },
-      cli: {
-        method: 'items update',
-        example:
-          "bem collections:items update \\\n  --api-key 'My API Key' \\\n  --collection-name product_catalog \\\n  --item \"{collectionItemID: clitm_2N6gH8ZKCmvb6BnFcGqhKJ98VzP, data: 'SKU-12345: Updated Industrial Widget - Premium Edition'}\" \\\n  --item '{collectionItemID: clitm_3M7hI9ALDnwc7CoGdHriLK09WaQ, data: {sku: SKU-67890, name: Updated Premium Gear, category: Hardware, price: 399.99}}'",
       },
     },
   },
@@ -1945,6 +1945,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EventSubmitFeedbackParams parameters = new()\n{\n    EventID = "eventID",\n    Correction = JsonSerializer.Deserialize<JsonElement>("{}"),\n};\n\nvar response = await client.Events.SubmitFeedback(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'events submit_feedback',
+        example:
+          "bem events submit-feedback \\\n  --api-key 'My API Key' \\\n  --event-id eventID \\\n  --correction '{}'",
+      },
       python: {
         method: 'events.submit_feedback',
         example:
@@ -1958,11 +1963,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/events/$EVENT_ID/feedback \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "correction": {}\n        }\'',
-      },
-      cli: {
-        method: 'events submit_feedback',
-        example:
-          "bem events submit-feedback \\\n  --api-key 'My API Key' \\\n  --event-id eventID \\\n  --correction '{}'",
       },
     },
   },
@@ -1983,6 +1983,9 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       csharp: {
         example: 'WebhookUnwrapParams parameters = new();\n\nawait client.Webhooks.Unwrap(parameters);',
       },
+      cli: {
+        example: "bem webhooks unwrap \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'webhooks.unwrap',
         example:
@@ -1992,9 +1995,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.webhooks.unwrap',
         example:
           "import Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  apiKey: process.env['BEM_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.webhooks.unwrap();",
-      },
-      cli: {
-        example: "bem webhooks unwrap \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -2021,6 +2021,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'WebhookSecretRetrieveParams parameters = new();\n\nvar webhookSecret = await client.WebhookSecret.Retrieve(parameters);\n\nConsole.WriteLine(webhookSecret);',
       },
+      cli: {
+        method: 'webhook_secret retrieve',
+        example: "bem webhook-secret retrieve \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'webhook_secret.retrieve',
         example:
@@ -2033,10 +2037,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/webhook-secret \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'webhook_secret retrieve',
-        example: "bem webhook-secret retrieve \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -2063,6 +2063,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'WebhookSecretCreateParams parameters = new();\n\nvar webhookSecret = await client.WebhookSecret.Create(parameters);\n\nConsole.WriteLine(webhookSecret);',
       },
+      cli: {
+        method: 'webhook_secret create',
+        example: "bem webhook-secret create \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'webhook_secret.create',
         example:
@@ -2076,10 +2080,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/webhook-secret \\\n    -X POST \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'webhook_secret create',
-        example: "bem webhook-secret create \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -2105,6 +2105,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'WebhookSecretRevokeParams parameters = new();\n\nawait client.WebhookSecret.Revoke(parameters);',
       },
+      cli: {
+        method: 'webhook_secret revoke',
+        example: "bem webhook-secret revoke \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'webhook_secret.revoke',
         example:
@@ -2118,10 +2122,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/webhook-secret \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'webhook_secret revoke',
-        example: "bem webhook-secret revoke \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -2152,6 +2152,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EvalTriggerEvaluationParams parameters = new()\n{\n    TransformationIds =\n    [\n        "tr_01HXAB...", "tr_01HXCD..."\n    ],\n};\n\nvar response = await client.Eval.TriggerEvaluation(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'eval trigger_evaluation',
+        example:
+          "bem eval trigger-evaluation \\\n  --api-key 'My API Key' \\\n  --transformation-id tr_01HXAB... \\\n  --transformation-id tr_01HXCD...",
+      },
       python: {
         method: 'eval.trigger_evaluation',
         example:
@@ -2165,11 +2170,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/eval \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "transformationIDs": [\n            "tr_01HXAB...",\n            "tr_01HXCD..."\n          ]\n        }\'',
-      },
-      cli: {
-        method: 'eval trigger_evaluation',
-        example:
-          "bem eval trigger-evaluation \\\n  --api-key 'My API Key' \\\n  --transformation-id tr_01HXAB... \\\n  --transformation-id tr_01HXCD...",
       },
     },
   },
@@ -2198,6 +2198,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ResultRetrieveResultsParams parameters = new();\n\nvar evaluationResults = await client.Eval.Results.RetrieveResults(parameters);\n\nConsole.WriteLine(evaluationResults);',
       },
+      cli: {
+        method: 'results retrieve_results',
+        example: "bem eval:results retrieve-results \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'eval.results.retrieve_results',
         example:
@@ -2210,10 +2214,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/eval/results \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'results retrieve_results',
-        example: "bem eval:results retrieve-results \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -2247,6 +2247,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ScoreCreateParams parameters = new() { FunctionName = "functionName" };\n\nvar score = await client.Eval.Score.Create(parameters);\n\nConsole.WriteLine(score);',
       },
+      cli: {
+        method: 'score create',
+        example: "bem eval:score create \\\n  --api-key 'My API Key' \\\n  --function-name functionName",
+      },
       python: {
         method: 'eval.score.create',
         example:
@@ -2260,10 +2264,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/eval/score \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "functionName": "functionName"\n        }\'',
-      },
-      cli: {
-        method: 'score create',
-        example: "bem eval:score create \\\n  --api-key 'My API Key' \\\n  --function-name functionName",
       },
     },
   },
@@ -2292,6 +2292,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ScoreRetrieveParams parameters = new() { ScoreRunID = "scoreRunID" };\n\nvar evalScoreRun = await client.Eval.Score.Retrieve(parameters);\n\nConsole.WriteLine(evalScoreRun);',
       },
+      cli: {
+        method: 'score retrieve',
+        example: "bem eval:score retrieve \\\n  --api-key 'My API Key' \\\n  --score-run-id scoreRunID",
+      },
       python: {
         method: 'eval.score.retrieve',
         example:
@@ -2304,10 +2308,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/eval/score/$SCORE_RUN_ID \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'score retrieve',
-        example: "bem eval:score retrieve \\\n  --api-key 'My API Key' \\\n  --score-run-id scoreRunID",
       },
     },
   },
@@ -2336,6 +2336,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ScoreCancelParams parameters = new() { ScoreRunID = "scoreRunID" };\n\nvar evalScoreRun = await client.Eval.Score.Cancel(parameters);\n\nConsole.WriteLine(evalScoreRun);',
       },
+      cli: {
+        method: 'score cancel',
+        example: "bem eval:score cancel \\\n  --api-key 'My API Key' \\\n  --score-run-id scoreRunID",
+      },
       python: {
         method: 'eval.score.cancel',
         example:
@@ -2349,10 +2353,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/eval/score/$SCORE_RUN_ID/cancel \\\n    -X POST \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'score cancel',
-        example: "bem eval:score cancel \\\n  --api-key 'My API Key' \\\n  --score-run-id scoreRunID",
       },
     },
   },
@@ -2396,6 +2396,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'FNavigateParams parameters = new() { Op = FsOp.Ls };\n\nvar response = await client.Fs.Navigate(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'fs navigate',
+        example: "bem fs navigate \\\n  --api-key 'My API Key' \\\n  --op ls",
+      },
       python: {
         method: 'fs.navigate',
         example:
@@ -2409,10 +2413,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/fs \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "op": "ls"\n        }\'',
-      },
-      cli: {
-        method: 'fs navigate',
-        example: "bem fs navigate \\\n  --api-key 'My API Key' \\\n  --op ls",
       },
     },
   },
@@ -2451,6 +2451,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ConnectorCreateParams parameters = new()\n{\n    Name = "Box → Invoice workflow",\n    Type = ConnectorType.Paragon,\n};\n\nvar connector = await client.Connectors.Create(parameters);\n\nConsole.WriteLine(connector);',
       },
+      cli: {
+        method: 'connectors create',
+        example:
+          "bem connectors create \\\n  --api-key 'My API Key' \\\n  --name 'Box → Invoice workflow' \\\n  --type paragon",
+      },
       python: {
         method: 'connectors.create',
         example:
@@ -2464,11 +2469,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/connectors \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "name": "Box → Invoice workflow",\n          "type": "paragon",\n          "paragonConfiguration": {\n            "folderId": "YOUR_GOOGLE_DRIVE_FOLDER_ID"\n          },\n          "paragonIntegration": "googledrive",\n          "workflowID": "wf_2N6gH8ZKCmvb6BnFcGqhKJ98VzP"\n        }\'',
-      },
-      cli: {
-        method: 'connectors create',
-        example:
-          "bem connectors create \\\n  --api-key 'My API Key' \\\n  --name 'Box → Invoice workflow' \\\n  --type paragon",
       },
     },
   },
@@ -2496,6 +2496,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ConnectorListParams parameters = new();\n\nvar connectors = await client.Connectors.List(parameters);\n\nConsole.WriteLine(connectors);',
       },
+      cli: {
+        method: 'connectors list',
+        example: "bem connectors list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'connectors.list',
         example:
@@ -2508,10 +2512,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/connectors \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'connectors list',
-        example: "bem connectors list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -2538,6 +2538,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ConnectorDeleteParams parameters = new() { ConnectorID = "connectorID" };\n\nvar connector = await client.Connectors.Delete(parameters);\n\nConsole.WriteLine(connector);',
       },
+      cli: {
+        method: 'connectors delete',
+        example: "bem connectors delete \\\n  --api-key 'My API Key' \\\n  --connector-id connectorID",
+      },
       python: {
         method: 'connectors.delete',
         example:
@@ -2551,10 +2555,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/connectors/$CONNECTOR_ID \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'connectors delete',
-        example: "bem connectors delete \\\n  --api-key 'My API Key' \\\n  --connector-id connectorID",
       },
     },
   },
@@ -2587,6 +2587,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'SubscriptionListParams parameters = new();\n\nvar subscriptionV3s = await client.Subscriptions.List(parameters);\n\nConsole.WriteLine(subscriptionV3s);',
       },
+      cli: {
+        method: 'subscriptions list',
+        example: "bem subscriptions list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'subscriptions.list',
         example:
@@ -2599,10 +2603,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/subscriptions \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'subscriptions list',
-        example: "bem subscriptions list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -2642,6 +2642,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'SubscriptionCreateParams parameters = new()\n{\n    Name = "name",\n    Type = Type.Transform,\n};\n\nvar subscriptionV3 = await client.Subscriptions.Create(parameters);\n\nConsole.WriteLine(subscriptionV3);',
       },
+      cli: {
+        method: 'subscriptions create',
+        example:
+          "bem subscriptions create \\\n  --api-key 'My API Key' \\\n  --name name \\\n  --type transform",
+      },
       python: {
         method: 'subscriptions.create',
         example:
@@ -2655,11 +2660,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/subscriptions \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "name": "name",\n          "type": "transform"\n        }\'',
-      },
-      cli: {
-        method: 'subscriptions create',
-        example:
-          "bem subscriptions create \\\n  --api-key 'My API Key' \\\n  --name name \\\n  --type transform",
       },
     },
   },
@@ -2685,6 +2685,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'SubscriptionDeleteParams parameters = new()\n{\n    SubscriptionID = "subscriptionID"\n};\n\nawait client.Subscriptions.Delete(parameters);',
       },
+      cli: {
+        method: 'subscriptions delete',
+        example:
+          "bem subscriptions delete \\\n  --api-key 'My API Key' \\\n  --subscription-id subscriptionID",
+      },
       python: {
         method: 'subscriptions.delete',
         example:
@@ -2698,11 +2703,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/subscriptions/$SUBSCRIPTION_ID \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'subscriptions delete',
-        example:
-          "bem subscriptions delete \\\n  --api-key 'My API Key' \\\n  --subscription-id subscriptionID",
       },
     },
   },
@@ -2730,6 +2730,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'SubscriptionRetrieveParams parameters = new()\n{\n    SubscriptionID = "subscriptionID"\n};\n\nvar subscriptionV3 = await client.Subscriptions.Retrieve(parameters);\n\nConsole.WriteLine(subscriptionV3);',
       },
+      cli: {
+        method: 'subscriptions retrieve',
+        example:
+          "bem subscriptions retrieve \\\n  --api-key 'My API Key' \\\n  --subscription-id subscriptionID",
+      },
       python: {
         method: 'subscriptions.retrieve',
         example:
@@ -2743,11 +2748,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/subscriptions/$SUBSCRIPTION_ID \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'subscriptions retrieve',
-        example:
-          "bem subscriptions retrieve \\\n  --api-key 'My API Key' \\\n  --subscription-id subscriptionID",
       },
     },
   },
@@ -2786,6 +2786,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'SubscriptionUpdateParams parameters = new()\n{\n    SubscriptionID = "subscriptionID"\n};\n\nvar subscriptionV3 = await client.Subscriptions.Update(parameters);\n\nConsole.WriteLine(subscriptionV3);',
       },
+      cli: {
+        method: 'subscriptions update',
+        example:
+          "bem subscriptions update \\\n  --api-key 'My API Key' \\\n  --subscription-id subscriptionID",
+      },
       python: {
         method: 'subscriptions.update',
         example:
@@ -2799,11 +2804,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           "curl https://api.bem.ai/v3/subscriptions/$SUBSCRIPTION_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"x-api-key: $BEM_API_KEY\" \\\n    -d '{}'",
-      },
-      cli: {
-        method: 'subscriptions update',
-        example:
-          "bem subscriptions update \\\n  --api-key 'My API Key' \\\n  --subscription-id subscriptionID",
       },
     },
   },
@@ -2841,6 +2841,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ViewListParams parameters = new();\n\nvar page = await client.Views.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'views list',
+        example: "bem views list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'views.list',
         example:
@@ -2853,10 +2857,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/views \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'views list',
-        example: "bem views list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -2892,6 +2892,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ViewCreateParams parameters = new()\n{\n    Aggregations =\n    [\n        new()\n        {\n            Function = Function.Count,\n            Name = "name",\n            AggregateColumnName = "aggregateColumnName",\n            DisplayType = DisplayType.Table,\n            GroupByColumnName = "groupByColumnName",\n        },\n    ],\n    Columns =\n    [\n        new()\n        {\n            DisplayOrderIndex = 0,\n            Name = "name",\n            ValueSchemaPath =\n            [\n                "string"\n            ],\n        },\n    ],\n    Filters =\n    [\n        new()\n        {\n            ColumnName = "columnName",\n            FilterType = FilterType.EqualsString,\n            Number = 0,\n            String = "string",\n        },\n    ],\n    Functions =\n    [\n        new()\n        {\n            ID = "id",\n            Name = "name",\n        },\n    ],\n    Name = "name",\n};\n\nvar view = await client.Views.Create(parameters);\n\nConsole.WriteLine(view);',
       },
+      cli: {
+        method: 'views create',
+        example:
+          "bem views create \\\n  --api-key 'My API Key' \\\n  --aggregation '{function: count, name: name}' \\\n  --column '{displayOrderIndex: 0, name: name, valueSchemaPath: [string]}' \\\n  --filter '{columnName: columnName, filterType: equals_string}' \\\n  --function '{}' \\\n  --name name",
+      },
       python: {
         method: 'views.create',
         example:
@@ -2905,11 +2910,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/views \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "aggregations": [\n            {\n              "function": "count",\n              "name": "name"\n            }\n          ],\n          "columns": [\n            {\n              "displayOrderIndex": 0,\n              "name": "name",\n              "valueSchemaPath": [\n                "string"\n              ]\n            }\n          ],\n          "filters": [\n            {\n              "columnName": "columnName",\n              "filterType": "equals_string"\n            }\n          ],\n          "functions": [\n            {}\n          ],\n          "name": "name"\n        }\'',
-      },
-      cli: {
-        method: 'views create',
-        example:
-          "bem views create \\\n  --api-key 'My API Key' \\\n  --aggregation '{function: count, name: name}' \\\n  --column '{displayOrderIndex: 0, name: name, valueSchemaPath: [string]}' \\\n  --filter '{columnName: columnName, filterType: equals_string}' \\\n  --function '{}' \\\n  --name name",
       },
     },
   },
@@ -2945,6 +2945,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ViewGenerateAggregationDataParams parameters = new()\n{\n    Aggregations =\n    [\n        new()\n        {\n            Function = Function.Count,\n            Name = "name",\n            AggregateColumnName = "aggregateColumnName",\n            DisplayType = DisplayType.Table,\n            GroupByColumnName = "groupByColumnName",\n        },\n    ],\n    Columns =\n    [\n        new()\n        {\n            DisplayOrderIndex = 0,\n            Name = "name",\n            ValueSchemaPath =\n            [\n                "string"\n            ],\n        },\n    ],\n    Filters =\n    [\n        new()\n        {\n            ColumnName = "columnName",\n            FilterType = FilterType.EqualsString,\n            Number = 0,\n            String = "string",\n        },\n    ],\n    Functions =\n    [\n        new()\n        {\n            ID = "id",\n            Name = "name",\n        },\n    ],\n    Name = "name",\n    TimeWindow = new()\n    {\n        End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),\n        Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),\n    },\n};\n\nvar response = await client.Views.GenerateAggregationData(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'views generate_aggregation_data',
+        example:
+          "bem views generate-aggregation-data \\\n  --api-key 'My API Key' \\\n  --aggregation '{function: count, name: name}' \\\n  --column '{displayOrderIndex: 0, name: name, valueSchemaPath: [string]}' \\\n  --filter '{columnName: columnName, filterType: equals_string}' \\\n  --function '{}' \\\n  --name name \\\n  --time-window \"{end: '2019-12-27T18:11:19.117Z', start: '2019-12-27T18:11:19.117Z'}\"",
+      },
       python: {
         method: 'views.generate_aggregation_data',
         example:
@@ -2958,11 +2963,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/views/aggregation-data \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "aggregations": [\n            {\n              "function": "count",\n              "name": "name"\n            }\n          ],\n          "columns": [\n            {\n              "displayOrderIndex": 0,\n              "name": "name",\n              "valueSchemaPath": [\n                "string"\n              ]\n            }\n          ],\n          "filters": [\n            {\n              "columnName": "columnName",\n              "filterType": "equals_string"\n            }\n          ],\n          "functions": [\n            {}\n          ],\n          "name": "name",\n          "timeWindow": {\n            "end": "2019-12-27T18:11:19.117Z",\n            "start": "2019-12-27T18:11:19.117Z"\n          }\n        }\'',
-      },
-      cli: {
-        method: 'views generate_aggregation_data',
-        example:
-          "bem views generate-aggregation-data \\\n  --api-key 'My API Key' \\\n  --aggregation '{function: count, name: name}' \\\n  --column '{displayOrderIndex: 0, name: name, valueSchemaPath: [string]}' \\\n  --filter '{columnName: columnName, filterType: equals_string}' \\\n  --function '{}' \\\n  --name name \\\n  --time-window \"{end: '2019-12-27T18:11:19.117Z', start: '2019-12-27T18:11:19.117Z'}\"",
       },
     },
   },
@@ -3001,6 +3001,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ViewGenerateTableDataParams parameters = new()\n{\n    Aggregations =\n    [\n        new()\n        {\n            Function = Function.Count,\n            Name = "name",\n            AggregateColumnName = "aggregateColumnName",\n            DisplayType = DisplayType.Table,\n            GroupByColumnName = "groupByColumnName",\n        },\n    ],\n    Columns =\n    [\n        new()\n        {\n            DisplayOrderIndex = 0,\n            Name = "name",\n            ValueSchemaPath =\n            [\n                "string"\n            ],\n        },\n    ],\n    Filters =\n    [\n        new()\n        {\n            ColumnName = "columnName",\n            FilterType = FilterType.EqualsString,\n            Number = 0,\n            String = "string",\n        },\n    ],\n    Functions =\n    [\n        new()\n        {\n            ID = "id",\n            Name = "name",\n        },\n    ],\n    Name = "name",\n    TimeWindow = new()\n    {\n        End = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),\n        Start = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),\n    },\n};\n\nvar response = await client.Views.GenerateTableData(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'views generate_table_data',
+        example:
+          "bem views generate-table-data \\\n  --api-key 'My API Key' \\\n  --aggregation '{function: count, name: name}' \\\n  --column '{displayOrderIndex: 0, name: name, valueSchemaPath: [string]}' \\\n  --filter '{columnName: columnName, filterType: equals_string}' \\\n  --function '{}' \\\n  --name name \\\n  --time-window \"{end: '2019-12-27T18:11:19.117Z', start: '2019-12-27T18:11:19.117Z'}\"",
+      },
       python: {
         method: 'views.generate_table_data',
         example:
@@ -3014,11 +3019,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/views/table-data \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "aggregations": [\n            {\n              "function": "count",\n              "name": "name"\n            }\n          ],\n          "columns": [\n            {\n              "displayOrderIndex": 0,\n              "name": "name",\n              "valueSchemaPath": [\n                "string"\n              ]\n            }\n          ],\n          "filters": [\n            {\n              "columnName": "columnName",\n              "filterType": "equals_string"\n            }\n          ],\n          "functions": [\n            {}\n          ],\n          "name": "name",\n          "timeWindow": {\n            "end": "2019-12-27T18:11:19.117Z",\n            "start": "2019-12-27T18:11:19.117Z"\n          }\n        }\'',
-      },
-      cli: {
-        method: 'views generate_table_data',
-        example:
-          "bem views generate-table-data \\\n  --api-key 'My API Key' \\\n  --aggregation '{function: count, name: name}' \\\n  --column '{displayOrderIndex: 0, name: name, valueSchemaPath: [string]}' \\\n  --filter '{columnName: columnName, filterType: equals_string}' \\\n  --function '{}' \\\n  --name name \\\n  --time-window \"{end: '2019-12-27T18:11:19.117Z', start: '2019-12-27T18:11:19.117Z'}\"",
       },
     },
   },
@@ -3045,6 +3045,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ViewDeleteParams parameters = new() { ViewID = "view_id" };\n\nawait client.Views.Delete(parameters);',
       },
+      cli: {
+        method: 'views delete',
+        example: "bem views delete \\\n  --api-key 'My API Key' \\\n  --view-id view_id",
+      },
       python: {
         method: 'views.delete',
         example:
@@ -3058,10 +3062,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/views/$VIEW_ID \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'views delete',
-        example: "bem views delete \\\n  --api-key 'My API Key' \\\n  --view-id view_id",
       },
     },
   },
@@ -3090,6 +3090,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ViewRetrieveParams parameters = new() { ViewID = "view_id" };\n\nvar view = await client.Views.Retrieve(parameters);\n\nConsole.WriteLine(view);',
       },
+      cli: {
+        method: 'views retrieve',
+        example: "bem views retrieve \\\n  --api-key 'My API Key' \\\n  --view-id view_id",
+      },
       python: {
         method: 'views.retrieve',
         example:
@@ -3102,10 +3106,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/views/$VIEW_ID \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'views retrieve',
-        example: "bem views retrieve \\\n  --api-key 'My API Key' \\\n  --view-id view_id",
       },
     },
   },
@@ -3142,6 +3142,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'ViewUpdateParams parameters = new()\n{\n    ViewID = "view_id",\n    Aggregations =\n    [\n        new()\n        {\n            Function = Function.Count,\n            Name = "name",\n            AggregateColumnName = "aggregateColumnName",\n            DisplayType = DisplayType.Table,\n            GroupByColumnName = "groupByColumnName",\n        },\n    ],\n    Columns =\n    [\n        new()\n        {\n            DisplayOrderIndex = 0,\n            Name = "name",\n            ValueSchemaPath =\n            [\n                "string"\n            ],\n        },\n    ],\n    Filters =\n    [\n        new()\n        {\n            ColumnName = "columnName",\n            FilterType = FilterType.EqualsString,\n            Number = 0,\n            String = "string",\n        },\n    ],\n    Functions =\n    [\n        new()\n        {\n            ID = "id",\n            Name = "name",\n        },\n    ],\n    Name = "name",\n};\n\nvar view = await client.Views.Update(parameters);\n\nConsole.WriteLine(view);',
       },
+      cli: {
+        method: 'views update',
+        example:
+          "bem views update \\\n  --api-key 'My API Key' \\\n  --view-id view_id \\\n  --aggregation '{function: count, name: name}' \\\n  --column '{displayOrderIndex: 0, name: name, valueSchemaPath: [string]}' \\\n  --filter '{columnName: columnName, filterType: equals_string}' \\\n  --function '{}' \\\n  --name name",
+      },
       python: {
         method: 'views.update',
         example:
@@ -3155,11 +3160,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/views/$VIEW_ID \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "aggregations": [\n            {\n              "function": "count",\n              "name": "name"\n            }\n          ],\n          "columns": [\n            {\n              "displayOrderIndex": 0,\n              "name": "name",\n              "valueSchemaPath": [\n                "string"\n              ]\n            }\n          ],\n          "filters": [\n            {\n              "columnName": "columnName",\n              "filterType": "equals_string"\n            }\n          ],\n          "functions": [\n            {}\n          ],\n          "name": "name"\n        }\'',
-      },
-      cli: {
-        method: 'views update',
-        example:
-          "bem views update \\\n  --api-key 'My API Key' \\\n  --view-id view_id \\\n  --aggregation '{function: count, name: name}' \\\n  --column '{displayOrderIndex: 0, name: name, valueSchemaPath: [string]}' \\\n  --filter '{columnName: columnName, filterType: equals_string}' \\\n  --function '{}' \\\n  --name name",
       },
     },
   },
@@ -3187,6 +3187,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'BucketCreateParams parameters = new() { Name = "invoices" };\n\nvar bucketV3 = await client.Buckets.Create(parameters);\n\nConsole.WriteLine(bucketV3);',
       },
+      cli: {
+        method: 'buckets create',
+        example: "bem buckets create \\\n  --api-key 'My API Key' \\\n  --name invoices",
+      },
       python: {
         method: 'buckets.create',
         example:
@@ -3200,10 +3204,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/buckets \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "name": "invoices",\n          "description": "Knowledge graph for invoice documents"\n        }\'',
-      },
-      cli: {
-        method: 'buckets create',
-        example: "bem buckets create \\\n  --api-key 'My API Key' \\\n  --name invoices",
       },
     },
   },
@@ -3236,6 +3236,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'BucketListParams parameters = new();\n\nvar page = await client.Buckets.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'buckets list',
+        example: "bem buckets list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'buckets.list',
         example:
@@ -3248,10 +3252,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/buckets \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'buckets list',
-        example: "bem buckets list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -3279,6 +3279,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'BucketRetrieveParams parameters = new() { BucketID = "bucketID" };\n\nvar bucketV3 = await client.Buckets.Retrieve(parameters);\n\nConsole.WriteLine(bucketV3);',
       },
+      cli: {
+        method: 'buckets retrieve',
+        example: "bem buckets retrieve \\\n  --api-key 'My API Key' \\\n  --bucket-id bucketID",
+      },
       python: {
         method: 'buckets.retrieve',
         example:
@@ -3291,10 +3295,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/buckets/$BUCKET_ID \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'buckets retrieve',
-        example: "bem buckets retrieve \\\n  --api-key 'My API Key' \\\n  --bucket-id bucketID",
       },
     },
   },
@@ -3322,6 +3322,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'BucketUpdateParams parameters = new() { BucketID = "bucketID" };\n\nvar bucketV3 = await client.Buckets.Update(parameters);\n\nConsole.WriteLine(bucketV3);',
       },
+      cli: {
+        method: 'buckets update',
+        example: "bem buckets update \\\n  --api-key 'My API Key' \\\n  --bucket-id bucketID",
+      },
       python: {
         method: 'buckets.update',
         example:
@@ -3335,10 +3339,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           "curl https://api.bem.ai/v3/buckets/$BUCKET_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"x-api-key: $BEM_API_KEY\" \\\n    -d '{}'",
-      },
-      cli: {
-        method: 'buckets update',
-        example: "bem buckets update \\\n  --api-key 'My API Key' \\\n  --bucket-id bucketID",
       },
     },
   },
@@ -3364,6 +3364,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'BucketDeleteParams parameters = new() { BucketID = "bucketID" };\n\nawait client.Buckets.Delete(parameters);',
       },
+      cli: {
+        method: 'buckets delete',
+        example: "bem buckets delete \\\n  --api-key 'My API Key' \\\n  --bucket-id bucketID",
+      },
       python: {
         method: 'buckets.delete',
         example:
@@ -3377,10 +3381,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/buckets/$BUCKET_ID \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'buckets delete',
-        example: "bem buckets delete \\\n  --api-key 'My API Key' \\\n  --bucket-id bucketID",
       },
     },
   },
@@ -3412,6 +3412,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntityBulkCreateParams parameters = new()\n{\n    Entities =\n    [\n        new()\n        {\n            Canonical = "Acme Corporation",\n            Type = "organization",\n            Attributes = JsonSerializer.Deserialize<JsonElement>(\n                """\n                {\n                  "headquarters": "Springfield"\n                }\n                """\n            ),\n            Description = "Industrial conglomerate",\n            Synonyms =\n            [\n                "ACME", "Acme Corp"\n            ],\n        },\n    ],\n};\n\nvar response = await client.Entities.BulkCreate(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'entities bulk_create',
+        example:
+          "bem entities bulk-create \\\n  --api-key 'My API Key' \\\n  --entity '{canonical: Acme Corporation, type: organization}'",
+      },
       python: {
         method: 'entities.bulk_create',
         example:
@@ -3425,11 +3430,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/entities/bulk \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "entities": [\n            {\n              "canonical": "Acme Corporation",\n              "type": "organization",\n              "attributes": {\n                "headquarters": "Springfield"\n              },\n              "description": "Industrial conglomerate",\n              "synonyms": [\n                "ACME",\n                "Acme Corp"\n              ]\n            }\n          ],\n          "onConflict": "merge"\n        }\'',
-      },
-      cli: {
-        method: 'entities bulk_create',
-        example:
-          "bem entities bulk-create \\\n  --api-key 'My API Key' \\\n  --entity '{canonical: Acme Corporation, type: organization}'",
       },
     },
   },
@@ -3457,6 +3457,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntityBulkValidateParams parameters = new()\n{\n    EntityIds =\n    [\n        "ent_2abc", "ent_2def"\n    ],\n    Status = Status.Approved,\n};\n\nvar response = await client.Entities.BulkValidate(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'entities bulk_validate',
+        example:
+          "bem entities bulk-validate \\\n  --api-key 'My API Key' \\\n  --entity-id ent_2abc \\\n  --entity-id ent_2def \\\n  --status approved",
+      },
       python: {
         method: 'entities.bulk_validate',
         example:
@@ -3470,11 +3475,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/entities/bulk-validate \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "entityIDs": [\n            "ent_2abc",\n            "ent_2def"\n          ],\n          "status": "approved"\n        }\'',
-      },
-      cli: {
-        method: 'entities bulk_validate',
-        example:
-          "bem entities bulk-validate \\\n  --api-key 'My API Key' \\\n  --entity-id ent_2abc \\\n  --entity-id ent_2def \\\n  --status approved",
       },
     },
   },
@@ -3502,6 +3502,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntityRetrieveSeedStatusParams parameters = new() { ID = "id" };\n\nvar response = await client.Entities.RetrieveSeedStatus(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'entities retrieve_seed_status',
+        example: "bem entities retrieve-seed-status \\\n  --api-key 'My API Key' \\\n  --id id",
+      },
       python: {
         method: 'entities.retrieve_seed_status',
         example:
@@ -3514,10 +3518,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/entities/seed/$ID \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'entities retrieve_seed_status',
-        example: "bem entities retrieve-seed-status \\\n  --api-key 'My API Key' \\\n  --id id",
       },
     },
   },
@@ -3554,6 +3554,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntityUpdateParams parameters = new() { ID = "id" };\n\nvar entity = await client.Entities.Update(parameters);\n\nConsole.WriteLine(entity);',
       },
+      cli: {
+        method: 'entities update',
+        example: "bem entities update \\\n  --api-key 'My API Key' \\\n  --id id",
+      },
       python: {
         method: 'entities.update',
         example:
@@ -3567,10 +3571,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/entities/$ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "status": "approved"\n        }\'',
-      },
-      cli: {
-        method: 'entities update',
-        example: "bem entities update \\\n  --api-key 'My API Key' \\\n  --id id",
       },
     },
   },
@@ -3605,6 +3605,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntityRetrieveRelationsParams parameters = new() { ID = "id" };\n\nvar response = await client.Entities.RetrieveRelations(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'entities retrieve_relations',
+        example: "bem entities retrieve-relations \\\n  --api-key 'My API Key' \\\n  --id id",
+      },
       python: {
         method: 'entities.retrieve_relations',
         example:
@@ -3617,10 +3621,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/entities/$ID/relations \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'entities retrieve_relations',
-        example: "bem entities retrieve-relations \\\n  --api-key 'My API Key' \\\n  --id id",
       },
     },
   },
@@ -3648,6 +3648,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'SynonymAddParams parameters = new()\n{\n    ID = "id",\n    Text = "ACME Corporation",\n};\n\nvar response = await client.Entities.Synonyms.Add(parameters);\n\nConsole.WriteLine(response);',
       },
+      cli: {
+        method: 'synonyms add',
+        example:
+          "bem entities:synonyms add \\\n  --api-key 'My API Key' \\\n  --id id \\\n  --text 'ACME Corporation'",
+      },
       python: {
         method: 'entities.synonyms.add',
         example:
@@ -3661,11 +3666,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/entities/$ID/synonyms \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "text": "ACME Corporation",\n          "locale": "en-US"\n        }\'',
-      },
-      cli: {
-        method: 'synonyms add',
-        example:
-          "bem entities:synonyms add \\\n  --api-key 'My API Key' \\\n  --id id \\\n  --text 'ACME Corporation'",
       },
     },
   },
@@ -3691,6 +3691,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'SynonymRemoveParams parameters = new()\n{\n    ID = "id",\n    SynonymID = "synonymID",\n};\n\nawait client.Entities.Synonyms.Remove(parameters);',
       },
+      cli: {
+        method: 'synonyms remove',
+        example:
+          "bem entities:synonyms remove \\\n  --api-key 'My API Key' \\\n  --id id \\\n  --synonym-id synonymID",
+      },
       python: {
         method: 'entities.synonyms.remove',
         example:
@@ -3704,11 +3709,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/entities/$ID/synonyms/$SYNONYM_ID \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'synonyms remove',
-        example:
-          "bem entities:synonyms remove \\\n  --api-key 'My API Key' \\\n  --id id \\\n  --synonym-id synonymID",
       },
     },
   },
@@ -3736,6 +3736,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntityTypeCreateParams parameters = new() { Name = "Drug" };\n\nvar entityType = await client.EntityTypes.Create(parameters);\n\nConsole.WriteLine(entityType);',
       },
+      cli: {
+        method: 'entity_types create',
+        example: "bem entity-types create \\\n  --api-key 'My API Key' \\\n  --name Drug",
+      },
       python: {
         method: 'entity_types.create',
         example:
@@ -3749,10 +3753,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/entity-types \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "name": "Drug",\n          "description": "A pharmaceutical compound"\n        }\'',
-      },
-      cli: {
-        method: 'entity_types create',
-        example: "bem entity-types create \\\n  --api-key 'My API Key' \\\n  --name Drug",
       },
     },
   },
@@ -3780,6 +3780,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntityTypeRetrieveParams parameters = new() { TypeID = "typeID" };\n\nvar entityType = await client.EntityTypes.Retrieve(parameters);\n\nConsole.WriteLine(entityType);',
       },
+      cli: {
+        method: 'entity_types retrieve',
+        example: "bem entity-types retrieve \\\n  --api-key 'My API Key' \\\n  --type-id typeID",
+      },
       python: {
         method: 'entity_types.retrieve',
         example:
@@ -3792,10 +3796,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/entity-types/$TYPE_ID \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'entity_types retrieve',
-        example: "bem entity-types retrieve \\\n  --api-key 'My API Key' \\\n  --type-id typeID",
       },
     },
   },
@@ -3828,6 +3828,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntityTypeUpdateParams parameters = new() { TypeID = "typeID" };\n\nvar entityType = await client.EntityTypes.Update(parameters);\n\nConsole.WriteLine(entityType);',
       },
+      cli: {
+        method: 'entity_types update',
+        example: "bem entity-types update \\\n  --api-key 'My API Key' \\\n  --type-id typeID",
+      },
       python: {
         method: 'entity_types.update',
         example:
@@ -3841,10 +3845,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           "curl https://api.bem.ai/v3/entity-types/$TYPE_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"x-api-key: $BEM_API_KEY\" \\\n    -d '{}'",
-      },
-      cli: {
-        method: 'entity_types update',
-        example: "bem entity-types update \\\n  --api-key 'My API Key' \\\n  --type-id typeID",
       },
     },
   },
@@ -3870,6 +3870,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntityTypeDeleteParams parameters = new() { TypeID = "typeID" };\n\nawait client.EntityTypes.Delete(parameters);',
       },
+      cli: {
+        method: 'entity_types delete',
+        example: "bem entity-types delete \\\n  --api-key 'My API Key' \\\n  --type-id typeID",
+      },
       python: {
         method: 'entity_types.delete',
         example:
@@ -3883,10 +3887,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/entity-types/$TYPE_ID \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'entity_types delete',
-        example: "bem entity-types delete \\\n  --api-key 'My API Key' \\\n  --type-id typeID",
       },
     },
   },
@@ -3923,6 +3923,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'KnowledgeGraphRetrieveParams parameters = new();\n\nvar knowledgeGraph = await client.KnowledgeGraph.Retrieve(parameters);\n\nConsole.WriteLine(knowledgeGraph);',
       },
+      cli: {
+        method: 'knowledge_graph retrieve',
+        example: "bem knowledge-graph retrieve \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'knowledge_graph.retrieve',
         example:
@@ -3935,10 +3939,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/knowledge-graph \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'knowledge_graph retrieve',
-        example: "bem knowledge-graph retrieve \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -3965,6 +3965,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'BucketCreateParams parameters = new() { Key = "supplier-1042" };\n\nvar memoryBucket = await client.StructuredMemory.Buckets.Create(parameters);\n\nConsole.WriteLine(memoryBucket);',
       },
+      cli: {
+        method: 'buckets create',
+        example:
+          "bem structured-memory:buckets create \\\n  --api-key 'My API Key' \\\n  --key supplier-1042",
+      },
       python: {
         method: 'structured_memory.buckets.create',
         example:
@@ -3978,11 +3983,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/buckets \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "key": "supplier-1042",\n          "displayName": "Supplier 1042"\n        }\'',
-      },
-      cli: {
-        method: 'buckets create',
-        example:
-          "bem structured-memory:buckets create \\\n  --api-key 'My API Key' \\\n  --key supplier-1042",
       },
     },
   },
@@ -4009,6 +4009,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'BucketListParams parameters = new();\n\nvar page = await client.StructuredMemory.Buckets.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'buckets list',
+        example: "bem structured-memory:buckets list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'structured_memory.buckets.list',
         example:
@@ -4021,10 +4025,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/structured-memory/buckets \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'buckets list',
-        example: "bem structured-memory:buckets list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -4051,6 +4051,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'BucketRetrieveParams parameters = new() { BucketKey = "bucketKey" };\n\nvar memoryBucket = await client.StructuredMemory.Buckets.Retrieve(parameters);\n\nConsole.WriteLine(memoryBucket);',
       },
+      cli: {
+        method: 'buckets retrieve',
+        example:
+          "bem structured-memory:buckets retrieve \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey",
+      },
       python: {
         method: 'structured_memory.buckets.retrieve',
         example:
@@ -4064,11 +4069,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/buckets/$BUCKET_KEY \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'buckets retrieve',
-        example:
-          "bem structured-memory:buckets retrieve \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey",
       },
     },
   },
@@ -4094,6 +4094,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'BucketDeleteParams parameters = new() { BucketKey = "bucketKey" };\n\nawait client.StructuredMemory.Buckets.Delete(parameters);',
       },
+      cli: {
+        method: 'buckets delete',
+        example:
+          "bem structured-memory:buckets delete \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey",
+      },
       python: {
         method: 'structured_memory.buckets.delete',
         example:
@@ -4107,11 +4112,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/buckets/$BUCKET_KEY \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'buckets delete',
-        example:
-          "bem structured-memory:buckets delete \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey",
       },
     },
   },
@@ -4142,6 +4142,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'KindCreateParams parameters = new()\n{\n    AttributesSchema = JsonSerializer.Deserialize<JsonElement>(\n        """\n        {\n          "type": "object",\n          "properties": {\n            "invoiceNumber": {\n              "type": "string"\n            },\n            "totalAmount": {\n              "type": "number"\n            }\n          },\n          "required": [\n            "invoiceNumber",\n            "totalAmount"\n          ]\n        }\n        """\n    ),\n    Name = "invoice",\n};\n\nvar memoryKind = await client.StructuredMemory.Kinds.Create(parameters);\n\nConsole.WriteLine(memoryKind);',
       },
+      cli: {
+        method: 'kinds create',
+        example:
+          "bem structured-memory:kinds create \\\n  --api-key 'My API Key' \\\n  --attributes-schema '{type: object, properties: {invoiceNumber: {type: string}, totalAmount: {type: number}}, required: [invoiceNumber, totalAmount]}' \\\n  --name invoice",
+      },
       python: {
         method: 'structured_memory.kinds.create',
         example:
@@ -4155,11 +4160,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/kinds \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "attributesSchema": {\n            "type": "object",\n            "properties": {\n              "invoiceNumber": {\n                "type": "string"\n              },\n              "totalAmount": {\n                "type": "number"\n              }\n            },\n            "required": [\n              "invoiceNumber",\n              "totalAmount"\n            ]\n          },\n          "name": "invoice"\n        }\'',
-      },
-      cli: {
-        method: 'kinds create',
-        example:
-          "bem structured-memory:kinds create \\\n  --api-key 'My API Key' \\\n  --attributes-schema '{type: object, properties: {invoiceNumber: {type: string}, totalAmount: {type: number}}, required: [invoiceNumber, totalAmount]}' \\\n  --name invoice",
       },
     },
   },
@@ -4186,6 +4186,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'KindListParams parameters = new();\n\nvar page = await client.StructuredMemory.Kinds.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'kinds list',
+        example: "bem structured-memory:kinds list \\\n  --api-key 'My API Key'",
+      },
       python: {
         method: 'structured_memory.kinds.list',
         example:
@@ -4198,10 +4202,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       },
       http: {
         example: 'curl https://api.bem.ai/v3/structured-memory/kinds \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'kinds list',
-        example: "bem structured-memory:kinds list \\\n  --api-key 'My API Key'",
       },
     },
   },
@@ -4234,6 +4234,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'VersionCreateParams parameters = new()\n{\n    KindName = "kindName",\n    AttributesSchema = JsonSerializer.Deserialize<JsonElement>("{}"),\n};\n\nvar memoryKindVersion = await client.StructuredMemory.Kinds.Versions.Create(parameters);\n\nConsole.WriteLine(memoryKindVersion);',
       },
+      cli: {
+        method: 'versions create',
+        example:
+          "bem structured-memory:kinds:versions create \\\n  --api-key 'My API Key' \\\n  --kind-name kindName \\\n  --attributes-schema '{}'",
+      },
       python: {
         method: 'structured_memory.kinds.versions.create',
         example:
@@ -4247,11 +4252,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/kinds/$KIND_NAME/versions \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "attributesSchema": {}\n        }\'',
-      },
-      cli: {
-        method: 'versions create',
-        example:
-          "bem structured-memory:kinds:versions create \\\n  --api-key 'My API Key' \\\n  --kind-name kindName \\\n  --attributes-schema '{}'",
       },
     },
   },
@@ -4279,6 +4279,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'VersionRetrieveParams parameters = new()\n{\n    KindName = "kindName",\n    VersionNum = 0,\n};\n\nvar memoryKindVersion = await client.StructuredMemory.Kinds.Versions.Retrieve(parameters);\n\nConsole.WriteLine(memoryKindVersion);',
       },
+      cli: {
+        method: 'versions retrieve',
+        example:
+          "bem structured-memory:kinds:versions retrieve \\\n  --api-key 'My API Key' \\\n  --kind-name kindName \\\n  --version-num 0",
+      },
       python: {
         method: 'structured_memory.kinds.versions.retrieve',
         example:
@@ -4292,11 +4297,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/kinds/$KIND_NAME/versions/$VERSION_NUM \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'versions retrieve',
-        example:
-          "bem structured-memory:kinds:versions retrieve \\\n  --api-key 'My API Key' \\\n  --kind-name kindName \\\n  --version-num 0",
       },
     },
   },
@@ -4332,6 +4332,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntryCreateParams parameters = new()\n{\n    BucketKey = "bucketKey",\n    Attributes = JsonSerializer.Deserialize<JsonElement>(\n        """\n        {\n          "invoiceNumber": "INV-2041",\n          "totalAmount": 1250.5\n        }\n        """\n    ),\n    Key = "INV-2041",\n    KindName = "invoice",\n    KindVersionNum = 1,\n};\n\nvar memoryEntry = await client.StructuredMemory.Entries.Create(parameters);\n\nConsole.WriteLine(memoryEntry);',
       },
+      cli: {
+        method: 'entries create',
+        example:
+          "bem structured-memory:entries create \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey \\\n  --attributes '{invoiceNumber: INV-2041, totalAmount: 1250.5}' \\\n  --key INV-2041 \\\n  --kind-name invoice \\\n  --kind-version-num 1",
+      },
       python: {
         method: 'structured_memory.entries.create',
         example:
@@ -4345,11 +4350,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/buckets/$BUCKET_KEY/entries \\\n    -H \'Content-Type: application/json\' \\\n    -H "x-api-key: $BEM_API_KEY" \\\n    -d \'{\n          "attributes": {\n            "invoiceNumber": "INV-2041",\n            "totalAmount": 1250.5\n          },\n          "key": "INV-2041",\n          "kindName": "invoice",\n          "kindVersionNum": 1\n        }\'',
-      },
-      cli: {
-        method: 'entries create',
-        example:
-          "bem structured-memory:entries create \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey \\\n  --attributes '{invoiceNumber: INV-2041, totalAmount: 1250.5}' \\\n  --key INV-2041 \\\n  --kind-name invoice \\\n  --kind-version-num 1",
       },
     },
   },
@@ -4383,6 +4383,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntryListParams parameters = new()\n{\n    BucketKey = "bucketKey",\n    KindName = "kindName",\n};\n\nvar page = await client.StructuredMemory.Entries.List(parameters);\nawait foreach (var item in page.Paginate())\n{\n    Console.WriteLine(item);\n}',
       },
+      cli: {
+        method: 'entries list',
+        example:
+          "bem structured-memory:entries list \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey \\\n  --kind-name kindName",
+      },
       python: {
         method: 'structured_memory.entries.list',
         example:
@@ -4396,11 +4401,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/buckets/$BUCKET_KEY/kinds/$KIND_NAME/entries \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'entries list',
-        example:
-          "bem structured-memory:entries list \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey \\\n  --kind-name kindName",
       },
     },
   },
@@ -4428,6 +4428,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntryRetrieveParams parameters = new()\n{\n    BucketKey = "bucketKey",\n    KindName = "kindName",\n    EntryKey = "entryKey",\n};\n\nvar memoryEntry = await client.StructuredMemory.Entries.Retrieve(parameters);\n\nConsole.WriteLine(memoryEntry);',
       },
+      cli: {
+        method: 'entries retrieve',
+        example:
+          "bem structured-memory:entries retrieve \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey \\\n  --kind-name kindName \\\n  --entry-key entryKey",
+      },
       python: {
         method: 'structured_memory.entries.retrieve',
         example:
@@ -4441,11 +4446,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/buckets/$BUCKET_KEY/kinds/$KIND_NAME/entries/$ENTRY_KEY \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'entries retrieve',
-        example:
-          "bem structured-memory:entries retrieve \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey \\\n  --kind-name kindName \\\n  --entry-key entryKey",
       },
     },
   },
@@ -4471,6 +4471,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'EntryDeleteParams parameters = new()\n{\n    BucketKey = "bucketKey",\n    KindName = "kindName",\n    EntryKey = "entryKey",\n};\n\nawait client.StructuredMemory.Entries.Delete(parameters);',
       },
+      cli: {
+        method: 'entries delete',
+        example:
+          "bem structured-memory:entries delete \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey \\\n  --kind-name kindName \\\n  --entry-key entryKey",
+      },
       python: {
         method: 'structured_memory.entries.delete',
         example:
@@ -4484,11 +4489,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://api.bem.ai/v3/structured-memory/buckets/$BUCKET_KEY/kinds/$KIND_NAME/entries/$ENTRY_KEY \\\n    -X DELETE \\\n    -H "x-api-key: $BEM_API_KEY"',
-      },
-      cli: {
-        method: 'entries delete',
-        example:
-          "bem structured-memory:entries delete \\\n  --api-key 'My API Key' \\\n  --bucket-key bucketKey \\\n  --kind-name kindName \\\n  --entry-key entryKey",
       },
     },
   },
@@ -4506,14 +4506,14 @@ const EMBEDDED_READMES: { language: string; content: string }[] = [
       '# Bem C# API Library\n\nThe Bem C# SDK provides convenient access to the [Bem REST API](docs.bem.ai) from applications written in   C#.\n\n## Installation\n\nInstall the package from [NuGet](https://www.nuget.org/packages/Bem):\n\n```bash\ndotnet add package Bem\n```\n\n## Requirements\n\nThis library requires .NET Standard 2.0 or later.\n\n## Usage\n\nSee the [`examples`](examples) directory for complete and runnable examples.\n\n```csharp\nBemClient client = new();\n\nFunctionCreateParams parameters = new()\n{\n    CreateFunction = new Extract("functionName")\n};\n\nvar functionResponse = await client.Functions.Create(parameters);\n\nConsole.WriteLine(functionResponse);\n```',
   },
   {
+    language: 'cli',
+    content:
+      "# Bem CLI\n\nThe official CLI for the [Bem REST API](docs.bem.ai).\n\nIt is generated with [Stainless](https://www.stainless.com/).\n\n<!-- x-release-please-start-version -->\n\n## Installation\n\n### Installing with Homebrew\n\n~~~sh\nbrew install bem-team/tools/bem\n~~~\n\n### Installing with Go\n\nTo test or install the CLI locally, you need [Go](https://go.dev/doc/install) version 1.22 or later installed.\n\n~~~sh\ngo install 'github.com/bem-team/bem-cli/cmd/bem@latest'\n~~~\n\nOnce you have run `go install`, the binary is placed in your Go bin directory:\n\n- **Default location**: `$HOME/go/bin` (or `$GOPATH/bin` if GOPATH is set)\n- **Check your path**: Run `go env GOPATH` to see the base directory\n\nIf commands aren't found after installation, add the Go bin directory to your PATH:\n\n~~~sh\n# Add to your shell profile (.zshrc, .bashrc, etc.)\nexport PATH=\"$PATH:$(go env GOPATH)/bin\"\n~~~\n\n<!-- x-release-please-end -->\n\n### Running Locally\n\nAfter cloning the git repository for this project, you can use the\n`scripts/run` script to run the tool locally:\n\n~~~sh\n./scripts/run args...\n~~~\n\n## Usage\n\nThe CLI follows a resource-based command structure:\n\n~~~sh\nbem [resource] <command> [flags...]\n~~~\n\n~~~sh\nbem functions create \\\n  --api-key 'My API Key' \\\n  --function-name functionName \\\n  --type extract\n~~~\n\nFor details about specific commands, use the `--help` flag.\n\n### Environment variables\n\n| Environment variable | Description                                  | Required |\n| -------------------- | -------------------------------------------- | -------- |\n| `BEM_API_KEY`        | Authenticate using API Key in request header | yes      |\n\n### Global flags\n\n- `--api-key` - Authenticate using API Key in request header (can also be set with `BEM_API_KEY` env var)\n- `--help` - Show command line usage\n- `--debug` - Enable debug logging (includes HTTP request/response details)\n- `--version`, `-v` - Show the CLI version\n- `--base-url` - Use a custom API backend URL\n- `--format` - Change the output format (`auto`, `explore`, `json`, `jsonl`, `pretty`, `raw`, `yaml`)\n- `--format-error` - Change the output format for errors (`auto`, `explore`, `json`, `jsonl`, `pretty`, `raw`, `yaml`)\n- `--transform` - Transform the data output using [GJSON syntax](https://github.com/tidwall/gjson/blob/master/SYNTAX.md)\n- `--transform-error` - Transform the error output using [GJSON syntax](https://github.com/tidwall/gjson/blob/master/SYNTAX.md)\n\n### Passing files as arguments\n\nTo pass files to your API, you can use the `@myfile.ext` syntax:\n\n~~~bash\nbem <command> --arg @abe.jpg\n~~~\n\nFiles can also be passed inside JSON or YAML blobs:\n\n~~~bash\nbem <command> --arg '{image: \"@abe.jpg\"}'\n# Equivalent:\nbem <command> <<YAML\narg:\n  image: \"@abe.jpg\"\nYAML\n~~~\n\nIf you need to pass a string literal that begins with an `@` sign, you can\nescape the `@` sign to avoid accidentally passing a file.\n\n~~~bash\nbem <command> --username '\\@abe'\n~~~\n\n#### Explicit encoding\n\nFor JSON endpoints, the CLI tool does filetype sniffing to determine whether the\nfile contents should be sent as a string literal (for plain text files) or as a\nbase64-encoded string literal (for binary files). If you need to explicitly send\nthe file as either plain text or base64-encoded data, you can use\n`@file://myfile.txt` (for string encoding) or `@data://myfile.dat` (for\nbase64-encoding). Note that absolute paths will begin with `@file://` or\n`@data://`, followed by a third `/` (for example, `@file:///tmp/file.txt`).\n\n~~~bash\nbem <command> --arg @data://file.txt\n~~~\n\n## Linking different Go SDK versions\n\nYou can link the CLI against a different version of the Bem Go SDK\nfor development purposes using the `./scripts/link` script.\n\nTo link to a specific version from a repository (version can be a branch,\ngit tag, or commit hash):\n\n~~~bash\n./scripts/link github.com/org/repo@version\n~~~\n\nTo link to a local copy of the SDK:\n\n~~~bash\n./scripts/link ../path/to/bem-go\n~~~\n\nIf you run the link script without any arguments, it will default to `../bem-go`.\n",
+  },
+  {
     language: 'python',
     content:
       '# Bem Python API library\n\n<!-- prettier-ignore -->\n[![PyPI version](https://img.shields.io/pypi/v/bem-sdk.svg?label=pypi%20(stable))](https://pypi.org/project/bem-sdk/)\n\nThe Bem Python library provides convenient access to the Bem REST API from any Python 3.9+\napplication. The library includes type definitions for all request params and response fields,\nand offers both synchronous and asynchronous clients powered by [httpx](https://github.com/encode/httpx).\n\n\n\nIt is generated with [Stainless](https://www.stainless.com/).\n\n## MCP Server\n\nUse the Bem MCP Server to enable AI assistants to interact with this API, allowing them to explore endpoints, make test requests, and use documentation to help integrate this SDK into your application.\n\n[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=bem-ai-sdk-mcp&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImJlbS1haS1zZGstbWNwIl0sImVudiI6eyJCRU1fQVBJX0tFWSI6Ik15IEFQSSBLZXkifX0)\n[![Install in VS Code](https://img.shields.io/badge/_-Add_to_VS_Code-blue?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI0VFRSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAuMjM1IDM5Ljg4NGEyLjQ5MSAyLjQ5MSAwIDAgMS0xLjc4MS0uNzNMMTIuNyAyNC43OGwtMy40NiAyLjYyNC0zLjQwNiAyLjU4MmExLjY2NSAxLjY2NSAwIDAgMS0xLjA4Mi4zMzggMS42NjQgMS42NjQgMCAwIDEtMS4wNDYtLjQzMWwtMi4yLTJhMS42NjYgMS42NjYgMCAwIDEgMC0yLjQ2M0w3LjQ1OCAyMCA0LjY3IDE3LjQ1MyAxLjUwNyAxNC41N2ExLjY2NSAxLjY2NSAwIDAgMSAwLTIuNDYzbDIuMi0yYTEuNjY1IDEuNjY1IDAgMCAxIDIuMTMtLjA5N2w2Ljg2MyA1LjIwOUwyOC40NTIuODQ0YTIuNDg4IDIuNDg4IDAgMCAxIDEuODQxLS43MjljLjM1MS4wMDkuNjk5LjA5MSAxLjAxOS4yNDVsOC4yMzYgMy45NjFhMi41IDIuNSAwIDAgMSAxLjQxNSAyLjI1M3YuMDk5LS4wNDVWMzMuMzd2LS4wNDUuMDk1YTIuNTAxIDIuNTAxIDAgMCAxLTEuNDE2IDIuMjU3bC04LjIzNSAzLjk2MWEyLjQ5MiAyLjQ5MiAwIDAgMS0xLjA3Ny4yNDZabS43MTYtMjguOTQ3LTExLjk0OCA5LjA2MiAxMS45NTIgOS4wNjUtLjAwNC0xOC4xMjdaIi8+PC9zdmc+)](https://vscode.stainless.com/mcp/%7B%22name%22%3A%22bem-ai-sdk-mcp%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22bem-ai-sdk-mcp%22%5D%2C%22env%22%3A%7B%22BEM_API_KEY%22%3A%22My%20API%20Key%22%7D%7D)\n\n> Note: You may need to set environment variables in your MCP client.\n\n## Documentation\n\n The full API of this library can be found in [api.md](api.md).\n\n## Installation\n\n```sh\n# install from PyPI\npip install bem-sdk\n```\n\n## Usage\n\nThe full API of this library can be found in [api.md](api.md).\n\n```python\nimport os\nfrom bem import Bem\n\nclient = Bem(\n    api_key=os.environ.get("BEM_API_KEY"),  # This is the default and can be omitted\n)\n\nfunction_response = client.functions.create(\n    function_name="functionName",\n    type="extract",\n)\nprint(function_response.function)\n```\n\nWhile you can provide an `api_key` keyword argument,\nwe recommend using [python-dotenv](https://pypi.org/project/python-dotenv/)\nto add `BEM_API_KEY="My API Key"` to your `.env` file\nso that your API Key is not stored in source control.\n\n## Async usage\n\nSimply import `AsyncBem` instead of `Bem` and use `await` with each API call:\n\n```python\nimport os\nimport asyncio\nfrom bem import AsyncBem\n\nclient = AsyncBem(\n    api_key=os.environ.get("BEM_API_KEY"),  # This is the default and can be omitted\n)\n\nasync def main() -> None:\n  function_response = await client.functions.create(\n      function_name="functionName",\n      type="extract",\n  )\n  print(function_response.function)\n\nasyncio.run(main())\n```\n\nFunctionality between the synchronous and asynchronous clients is otherwise identical.\n\n### With aiohttp\n\nBy default, the async client uses `httpx` for HTTP requests. However, for improved concurrency performance you may also use `aiohttp` as the HTTP backend.\n\nYou can enable this by installing `aiohttp`:\n\n```sh\n# install from PyPI\npip install bem-sdk[aiohttp]\n```\n\nThen you can enable it by instantiating the client with `http_client=DefaultAioHttpClient()`:\n\n```python\nimport os\nimport asyncio\nfrom bem import DefaultAioHttpClient\nfrom bem import AsyncBem\n\nasync def main() -> None:\n  async with AsyncBem(\n    api_key=os.environ.get("BEM_API_KEY"),  # This is the default and can be omitted\n    http_client=DefaultAioHttpClient(),\n) as client:\n    function_response = await client.functions.create(\n        function_name="functionName",\n        type="extract",\n    )\n    print(function_response.function)\n\nasyncio.run(main())\n```\n\n\n\n## Using types\n\nNested request parameters are [TypedDicts](https://docs.python.org/3/library/typing.html#typing.TypedDict). Responses are [Pydantic models](https://docs.pydantic.dev) which also provide helper methods for things like:\n\n- Serializing back into JSON, `model.to_json()`\n- Converting to a dictionary, `model.to_dict()`\n\nTyped requests and responses provide autocomplete and documentation within your editor. If you would like to see type errors in VS Code to help catch bugs earlier, set `python.analysis.typeCheckingMode` to `basic`.\n\n## Pagination\n\nList methods in the Bem API are paginated.\n\nThis library provides auto-paginating iterators with each list response, so you do not have to request successive pages manually:\n\n```python\nfrom bem import Bem\n\nclient = Bem()\n\nall_functions = []\n# Automatically fetches more pages as needed.\nfor function in client.functions.list():\n    # Do something with function here\n    all_functions.append(function)\nprint(all_functions)\n```\n\nOr, asynchronously:\n\n```python\nimport asyncio\nfrom bem import AsyncBem\n\nclient = AsyncBem()\n\nasync def main() -> None:\n    all_functions = []\n    # Iterate through items across all pages, issuing requests as needed.\n    async for function in client.functions.list():\n        all_functions.append(function)\n    print(all_functions)\n\nasyncio.run(main())\n```\n\nAlternatively, you can use the `.has_next_page()`, `.next_page_info()`, or  `.get_next_page()` methods for more granular control working with pages:\n\n```python\nfirst_page = await client.functions.list()\nif first_page.has_next_page():\n    print(f"will fetch next page using these details: {first_page.next_page_info()}")\n    next_page = await first_page.get_next_page()\n    print(f"number of items we just fetched: {len(next_page.functions)}")\n\n# Remove `await` for non-async usage.\n```\n\nOr just work directly with the returned data:\n\n```python\nfirst_page = await client.functions.list()\n\nprint(f"next page cursor: {first_page.starting_after}") # => "next page cursor: ..."\nfor function in first_page.functions:\n    print(function)\n\n# Remove `await` for non-async usage.\n```\n\n## Nested params\n\nNested parameters are dictionaries, typed using `TypedDict`, for example:\n\n```python\nfrom bem import Bem\n\nclient = Bem()\n\nfunction_response = client.functions.create(\n    function_name="functionName",\n    type="split",\n    print_page_split_config={},\n)\nprint(function_response.print_page_split_config)\n```\n\n\n\n## Handling errors\n\nWhen the library is unable to connect to the API (for example, due to network connection problems or a timeout), a subclass of `bem.APIConnectionError` is raised.\n\nWhen the API returns a non-success status code (that is, 4xx or 5xx\nresponse), a subclass of `bem.APIStatusError` is raised, containing `status_code` and `response` properties.\n\nAll errors inherit from `bem.APIError`.\n\n```python\nimport bem\nfrom bem import Bem\n\nclient = Bem()\n\ntry:\n    client.functions.create(\n        function_name="functionName",\n        type="extract",\n    )\nexcept bem.APIConnectionError as e:\n    print("The server could not be reached")\n    print(e.__cause__) # an underlying Exception, likely raised within httpx.\nexcept bem.RateLimitError as e:\n    print("A 429 status code was received; we should back off a bit.")\nexcept bem.APIStatusError as e:\n    print("Another non-200-range status code was received")\n    print(e.status_code)\n    print(e.response)\n```\n\nError codes are as follows:\n\n| Status Code | Error Type                 |\n| ----------- | -------------------------- |\n| 400         | `BadRequestError`          |\n| 401         | `AuthenticationError`      |\n| 403         | `PermissionDeniedError`    |\n| 404         | `NotFoundError`            |\n| 422         | `UnprocessableEntityError` |\n| 429         | `RateLimitError`           |\n| >=500       | `InternalServerError`      |\n| N/A         | `APIConnectionError`       |\n\n### Retries\n\nCertain errors are automatically retried 2 times by default, with a short exponential backoff.\nConnection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,\n429 Rate Limit, and >=500 Internal errors are all retried by default.\n\nYou can use the `max_retries` option to configure or disable retry settings:\n\n```python\nfrom bem import Bem\n\n# Configure the default for all requests:\nclient = Bem(\n    # default is 2\n    max_retries=0,\n)\n\n# Or, configure per-request:\nclient.with_options(max_retries = 5).functions.create(\n    function_name="functionName",\n    type="extract",\n)\n```\n\n### Timeouts\n\nBy default requests time out after 1 minute. You can configure this with a `timeout` option,\nwhich accepts a float or an [`httpx.Timeout`](https://www.python-httpx.org/advanced/timeouts/#fine-tuning-the-configuration) object:\n\n```python\nfrom bem import Bem\n\n# Configure the default for all requests:\nclient = Bem(\n    # 20 seconds (default is 1 minute)\n    timeout=20.0,\n)\n\n# More granular control:\nclient = Bem(\n    timeout=httpx.Timeout(60.0, read=5.0, write=10.0, connect=2.0),\n)\n\n# Override per-request:\nclient.with_options(timeout = 5.0).functions.create(\n    function_name="functionName",\n    type="extract",\n)\n```\n\nOn timeout, an `APITimeoutError` is thrown.\n\nNote that requests that time out are [retried twice by default](#retries).\n\n\n\n## Advanced\n\n### Logging\n\nWe use the standard library [`logging`](https://docs.python.org/3/library/logging.html) module.\n\nYou can enable logging by setting the environment variable `BEM_LOG` to `info`.\n\n```shell\n$ export BEM_LOG=info\n```\n\nOr to `debug` for more verbose logging.\n\n### How to tell whether `None` means `null` or missing\n\nIn an API response, a field may be explicitly `null`, or missing entirely; in either case, its value is `None` in this library. You can differentiate the two cases with `.model_fields_set`:\n\n```py\nif response.my_field is None:\n  if \'my_field\' not in response.model_fields_set:\n    print(\'Got json like {}, without a "my_field" key present at all.\')\n  else:\n    print(\'Got json like {"my_field": null}.\')\n```\n\n### Accessing raw response data (e.g. headers)\n\nThe "raw" Response object can be accessed by prefixing `.with_raw_response.` to any HTTP method call, e.g.,\n\n```py\nfrom bem import Bem\n\nclient = Bem()\nresponse = client.functions.with_raw_response.create(\n    function_name="functionName",\n    type="extract",\n)\nprint(response.headers.get(\'X-My-Header\'))\n\nfunction = response.parse()  # get the object that `functions.create()` would have returned\nprint(function.function)\n```\n\nThese methods return an [`APIResponse`](https://github.com/bem-team/bem-python-sdk/tree/main/src/bem/_response.py) object.\n\nThe async client returns an [`AsyncAPIResponse`](https://github.com/bem-team/bem-python-sdk/tree/main/src/bem/_response.py) with the same structure, the only difference being `await`able methods for reading the response content.\n\n#### `.with_streaming_response`\n\nThe above interface eagerly reads the full response body when you make the request, which may not always be what you want.\n\nTo stream the response body, use `.with_streaming_response` instead, which requires a context manager and only reads the response body once you call `.read()`, `.text()`, `.json()`, `.iter_bytes()`, `.iter_text()`, `.iter_lines()` or `.parse()`. In the async client, these are async methods.\n\n```python\nwith client.functions.with_streaming_response.create(\n    function_name="functionName",\n    type="extract",\n) as response :\n    print(response.headers.get(\'X-My-Header\'))\n\n    for line in response.iter_lines():\n      print(line)\n```\n\nThe context manager is required so that the response will reliably be closed.\n\n### Making custom/undocumented requests\n\nThis library is typed for convenient access to the documented API.\n\nIf you need to access undocumented endpoints, params, or response properties, the library can still be used.\n\n#### Undocumented endpoints\n\nTo make requests to undocumented endpoints, you can make requests using `client.get`, `client.post`, and other\nhttp verbs. Options on the client will be respected (such as retries) when making this request.\n\n```py\nimport httpx\n\nresponse = client.post(\n    "/foo",\n    cast_to=httpx.Response,\n    body={"my_param": True},\n)\n\nprint(response.headers.get("x-foo"))\n```\n\n#### Undocumented request params\n\nIf you want to explicitly send an extra param, you can do so with the `extra_query`, `extra_body`, and `extra_headers` request\noptions.\n\n#### Undocumented response properties\n\nTo access undocumented response properties, you can access the extra fields like `response.unknown_prop`. You\ncan also get all the extra fields on the Pydantic model as a dict with\n[`response.model_extra`](https://docs.pydantic.dev/latest/api/base_model/#pydantic.BaseModel.model_extra).\n\n### Configuring the HTTP client\n\nYou can directly override the [httpx client](https://www.python-httpx.org/api/#client) to customize it for your use case, including:\n\n- Support for [proxies](https://www.python-httpx.org/advanced/proxies/)\n- Custom [transports](https://www.python-httpx.org/advanced/transports/)\n- Additional [advanced](https://www.python-httpx.org/advanced/clients/) functionality\n\n```python\nimport httpx\nfrom bem import Bem, DefaultHttpxClient\n\nclient = Bem(\n    # Or use the `BEM_BASE_URL` env var\n    base_url="http://my.test.server.example.com:8083",\n    http_client=DefaultHttpxClient(proxy="http://my.test.proxy.example.com", transport=httpx.HTTPTransport(local_address="0.0.0.0")),\n)\n```\n\nYou can also customize the client on a per-request basis by using `with_options()`:\n\n```python\nclient.with_options(http_client=DefaultHttpxClient(...))\n```\n\n### Managing HTTP resources\n\nBy default the library closes underlying HTTP connections whenever the client is [garbage collected](https://docs.python.org/3/reference/datamodel.html#object.__del__). You can manually close the client using the `.close()` method if desired, or with a context manager that closes when exiting.\n\n```py\nfrom bem import Bem\n\nwith Bem() as client:\n  # make requests here\n  ...\n\n# HTTP client is now closed\n```\n\n## Versioning\n\nThis package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:\n\n1. Changes that only affect static types, without breaking runtime behavior.\n2. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_\n3. Changes that we do not expect to impact the vast majority of users in practice.\n\nWe take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.\n\nWe are keen for your feedback; please open an [issue](https://www.github.com/bem-team/bem-python-sdk/issues) with questions, bugs, or suggestions.\n\n### Determining the installed version\n\nIf you\'ve upgraded to the latest version but aren\'t seeing any new features you were expecting then your python environment is likely still using an older version.\n\nYou can determine the version that is being used at runtime with:\n\n```py\nimport bem\nprint(bem.__version__)\n```\n\n## Requirements\n\nPython 3.9 or higher.\n\n## Contributing\n\nSee [the contributing documentation](./CONTRIBUTING.md).\n',
-  },
-  {
-    language: 'typescript',
-    content:
-      "# Bem TypeScript API Library\n\n[![NPM version](https://img.shields.io/npm/v/bem-ai-sdk.svg?label=npm%20(stable))](https://npmjs.org/package/bem-ai-sdk) ![npm bundle size](https://img.shields.io/bundlephobia/minzip/bem-ai-sdk)\n\nThis library provides convenient access to the Bem REST API from server-side TypeScript or JavaScript.\n\n\n\nThe full API of this library can be found in [api.md](api.md).\n\nIt is generated with [Stainless](https://www.stainless.com/).\n\n## MCP Server\n\nUse the Bem MCP Server to enable AI assistants to interact with this API, allowing them to explore endpoints, make test requests, and use documentation to help integrate this SDK into your application.\n\n[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=bem-ai-sdk-mcp&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImJlbS1haS1zZGstbWNwIl0sImVudiI6eyJCRU1fQVBJX0tFWSI6Ik15IEFQSSBLZXkifX0)\n[![Install in VS Code](https://img.shields.io/badge/_-Add_to_VS_Code-blue?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI0VFRSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAuMjM1IDM5Ljg4NGEyLjQ5MSAyLjQ5MSAwIDAgMS0xLjc4MS0uNzNMMTIuNyAyNC43OGwtMy40NiAyLjYyNC0zLjQwNiAyLjU4MmExLjY2NSAxLjY2NSAwIDAgMS0xLjA4Mi4zMzggMS42NjQgMS42NjQgMCAwIDEtMS4wNDYtLjQzMWwtMi4yLTJhMS42NjYgMS42NjYgMCAwIDEgMC0yLjQ2M0w3LjQ1OCAyMCA0LjY3IDE3LjQ1MyAxLjUwNyAxNC41N2ExLjY2NSAxLjY2NSAwIDAgMSAwLTIuNDYzbDIuMi0yYTEuNjY1IDEuNjY1IDAgMCAxIDIuMTMtLjA5N2w2Ljg2MyA1LjIwOUwyOC40NTIuODQ0YTIuNDg4IDIuNDg4IDAgMCAxIDEuODQxLS43MjljLjM1MS4wMDkuNjk5LjA5MSAxLjAxOS4yNDVsOC4yMzYgMy45NjFhMi41IDIuNSAwIDAgMSAxLjQxNSAyLjI1M3YuMDk5LS4wNDVWMzMuMzd2LS4wNDUuMDk1YTIuNTAxIDIuNTAxIDAgMCAxLTEuNDE2IDIuMjU3bC04LjIzNSAzLjk2MWEyLjQ5MiAyLjQ5MiAwIDAgMS0xLjA3Ny4yNDZabS43MTYtMjguOTQ3LTExLjk0OCA5LjA2MiAxMS45NTIgOS4wNjUtLjAwNC0xOC4xMjdaIi8+PC9zdmc+)](https://vscode.stainless.com/mcp/%7B%22name%22%3A%22bem-ai-sdk-mcp%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22bem-ai-sdk-mcp%22%5D%2C%22env%22%3A%7B%22BEM_API_KEY%22%3A%22My%20API%20Key%22%7D%7D)\n\n> Note: You may need to set environment variables in your MCP client.\n\n## Installation\n\n```sh\nnpm install bem-ai-sdk\n```\n\n\n\n## Usage\n\nThe full API of this library can be found in [api.md](api.md).\n\n<!-- prettier-ignore -->\n```js\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  apiKey: process.env['BEM_API_KEY'], // This is the default and can be omitted\n});\n\nconst functionResponse = await client.functions.create({\n  functionName: 'functionName',\n  type: 'extract',\n});\n\nconsole.log(functionResponse['function']);\n```\n\n\n\n### Request & Response types\n\nThis library includes TypeScript definitions for all request params and response fields. You may import and use them like so:\n\n<!-- prettier-ignore -->\n```ts\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  apiKey: process.env['BEM_API_KEY'], // This is the default and can be omitted\n});\n\nconst params: Bem.FunctionCreateParams = { functionName: 'functionName', type: 'extract' };\nconst functionResponse: Bem.FunctionResponse = await client.functions.create(params);\n```\n\nDocumentation for each method, request param, and response field are available in docstrings and will appear on hover in most modern editors.\n\n\n\n\n\n## Handling errors\n\nWhen the library is unable to connect to the API,\nor if the API returns a non-success status code (i.e., 4xx or 5xx response),\na subclass of `APIError` will be thrown:\n\n<!-- prettier-ignore -->\n```ts\nconst functionResponse = await client.functions\n  .create({ functionName: 'functionName', type: 'extract' })\n  .catch(async (err) => {\n    if (err instanceof Bem.APIError) {\n      console.log(err.status); // 400\n      console.log(err.name); // BadRequestError\n      console.log(err.headers); // {server: 'nginx', ...}\n    } else {\n      throw err;\n    }\n  });\n```\n\nError codes are as follows:\n\n| Status Code | Error Type                 |\n| ----------- | -------------------------- |\n| 400         | `BadRequestError`          |\n| 401         | `AuthenticationError`      |\n| 403         | `PermissionDeniedError`    |\n| 404         | `NotFoundError`            |\n| 422         | `UnprocessableEntityError` |\n| 429         | `RateLimitError`           |\n| >=500       | `InternalServerError`      |\n| N/A         | `APIConnectionError`       |\n\n### Retries\n\nCertain errors will be automatically retried 2 times by default, with a short exponential backoff.\nConnection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,\n429 Rate Limit, and >=500 Internal errors will all be retried by default.\n\nYou can use the `maxRetries` option to configure or disable this:\n\n<!-- prettier-ignore -->\n```js\n// Configure the default for all requests:\nconst client = new Bem({\n  maxRetries: 0, // default is 2\n});\n\n// Or, configure per-request:\nawait client.functions.create({ functionName: 'functionName', type: 'extract' }, {\n  maxRetries: 5,\n});\n```\n\n### Timeouts\n\nRequests time out after 1 minute by default. You can configure this with a `timeout` option:\n\n<!-- prettier-ignore -->\n```ts\n// Configure the default for all requests:\nconst client = new Bem({\n  timeout: 20 * 1000, // 20 seconds (default is 1 minute)\n});\n\n// Override per-request:\nawait client.functions.create({ functionName: 'functionName', type: 'extract' }, {\n  timeout: 5 * 1000,\n});\n```\n\nOn timeout, an `APIConnectionTimeoutError` is thrown.\n\nNote that requests which time out will be [retried twice by default](#retries).\n\n## Auto-pagination\n\nList methods in the Bem API are paginated.\nYou can use the `for await … of` syntax to iterate through items across all pages:\n\n```ts\nasync function fetchAllFunctions(params) {\n  const allFunctions = [];\n  // Automatically fetches more pages as needed.\n  for await (const _function of client.functions.list()) {\n    allFunctions.push(_function);\n  }\n  return allFunctions;\n}\n```\n\nAlternatively, you can request a single page at a time:\n\n```ts\nlet page = await client.functions.list();\nfor (const _function of page.functions) {\n  console.log(_function);\n}\n\n// Convenience methods are provided for manually paginating:\nwhile (page.hasNextPage()) {\n  page = await page.getNextPage();\n  // ...\n}\n```\n\n\n\n## Advanced Usage\n\n### Accessing raw Response data (e.g., headers)\n\nThe \"raw\" `Response` returned by `fetch()` can be accessed through the `.asResponse()` method on the `APIPromise` type that all methods return.\nThis method returns as soon as the headers for a successful response are received and does not consume the response body, so you are free to write custom parsing or streaming logic.\n\nYou can also use the `.withResponse()` method to get the raw `Response` along with the parsed data.\nUnlike `.asResponse()` this method consumes the body, returning once it is parsed.\n\n<!-- prettier-ignore -->\n```ts\nconst client = new Bem();\n\nconst response = await client.functions\n  .create({ functionName: 'functionName', type: 'extract' })\n  .asResponse();\nconsole.log(response.headers.get('X-My-Header'));\nconsole.log(response.statusText); // access the underlying Response object\n\nconst { data: functionResponse, response: raw } = await client.functions\n  .create({ functionName: 'functionName', type: 'extract' })\n  .withResponse();\nconsole.log(raw.headers.get('X-My-Header'));\nconsole.log(functionResponse['function']);\n```\n\n### Logging\n\n> [!IMPORTANT]\n> All log messages are intended for debugging only. The format and content of log messages\n> may change between releases.\n\n#### Log levels\n\nThe log level can be configured in two ways:\n\n1. Via the `BEM_LOG` environment variable\n2. Using the `logLevel` client option (overrides the environment variable if set)\n\n```ts\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  logLevel: 'debug', // Show all log messages\n});\n```\n\nAvailable log levels, from most to least verbose:\n\n- `'debug'` - Show debug messages, info, warnings, and errors\n- `'info'` - Show info messages, warnings, and errors\n- `'warn'` - Show warnings and errors (default)\n- `'error'` - Show only errors\n- `'off'` - Disable all logging\n\nAt the `'debug'` level, all HTTP requests and responses are logged, including headers and bodies.\nSome authentication-related headers are redacted, but sensitive data in request and response bodies\nmay still be visible.\n\n#### Custom logger\n\nBy default, this library logs to `globalThis.console`. You can also provide a custom logger.\nMost logging libraries are supported, including [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), and [@std/log](https://jsr.io/@std/log). If your logger doesn't work, please open an issue.\n\nWhen providing a custom logger, the `logLevel` option still controls which messages are emitted, messages\nbelow the configured level will not be sent to your logger.\n\n```ts\nimport Bem from 'bem-ai-sdk';\nimport pino from 'pino';\n\nconst logger = pino();\n\nconst client = new Bem({\n  logger: logger.child({ name: 'Bem' }),\n  logLevel: 'debug', // Send all messages to pino, allowing it to filter\n});\n```\n\n### Making custom/undocumented requests\n\nThis library is typed for convenient access to the documented API. If you need to access undocumented\nendpoints, params, or response properties, the library can still be used.\n\n#### Undocumented endpoints\n\nTo make requests to undocumented endpoints, you can use `client.get`, `client.post`, and other HTTP verbs.\nOptions on the client, such as retries, will be respected when making these requests.\n\n```ts\nawait client.post('/some/path', {\n  body: { some_prop: 'foo' },\n  query: { some_query_arg: 'bar' },\n});\n```\n\n#### Undocumented request params\n\nTo make requests using undocumented parameters, you may use `// @ts-expect-error` on the undocumented\nparameter. This library doesn't validate at runtime that the request matches the type, so any extra values you\nsend will be sent as-is.\n\n```ts\nclient.functions.create({\n  // ...\n  // @ts-expect-error baz is not yet public\n  baz: 'undocumented option',\n});\n```\n\nFor requests with the `GET` verb, any extra params will be in the query, all other requests will send the\nextra param in the body.\n\nIf you want to explicitly send an extra argument, you can do so with the `query`, `body`, and `headers` request\noptions.\n\n#### Undocumented response properties\n\nTo access undocumented response properties, you may access the response object with `// @ts-expect-error` on\nthe response object, or cast the response object to the requisite type. Like the request params, we do not\nvalidate or strip extra properties from the response from the API.\n\n### Customizing the fetch client\n\nBy default, this library expects a global `fetch` function is defined.\n\nIf you want to use a different `fetch` function, you can either polyfill the global:\n\n```ts\nimport fetch from 'my-fetch';\n\nglobalThis.fetch = fetch;\n```\n\nOr pass it to the client:\n\n```ts\nimport Bem from 'bem-ai-sdk';\nimport fetch from 'my-fetch';\n\nconst client = new Bem({ fetch });\n```\n\n### Fetch options\n\nIf you want to set custom `fetch` options without overriding the `fetch` function, you can provide a `fetchOptions` object when instantiating the client or making a request. (Request-specific options override client options.)\n\n```ts\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  fetchOptions: {\n    // `RequestInit` options\n  },\n});\n```\n\n#### Configuring proxies\n\nTo modify proxy behavior, you can provide custom `fetchOptions` that add runtime-specific proxy\noptions to requests:\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/node.svg\" align=\"top\" width=\"18\" height=\"21\"> **Node** <sup>[[docs](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md#example---proxyagent-with-fetch)]</sup>\n\n```ts\nimport Bem from 'bem-ai-sdk';\nimport * as undici from 'undici';\n\nconst proxyAgent = new undici.ProxyAgent('http://localhost:8888');\nconst client = new Bem({\n  fetchOptions: {\n    dispatcher: proxyAgent,\n  },\n});\n```\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/bun.svg\" align=\"top\" width=\"18\" height=\"21\"> **Bun** <sup>[[docs](https://bun.sh/guides/http/proxy)]</sup>\n\n```ts\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  fetchOptions: {\n    proxy: 'http://localhost:8888',\n  },\n});\n```\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/deno.svg\" align=\"top\" width=\"18\" height=\"21\"> **Deno** <sup>[[docs](https://docs.deno.com/api/deno/~/Deno.createHttpClient)]</sup>\n\n```ts\nimport Bem from 'npm:bem-ai-sdk';\n\nconst httpClient = Deno.createHttpClient({ proxy: { url: 'http://localhost:8888' } });\nconst client = new Bem({\n  fetchOptions: {\n    client: httpClient,\n  },\n});\n```\n\n## Frequently Asked Questions\n\n## Semantic versioning\n\nThis package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:\n\n1. Changes that only affect static types, without breaking runtime behavior.\n2. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_\n3. Changes that we do not expect to impact the vast majority of users in practice.\n\nWe take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.\n\nWe are keen for your feedback; please open an [issue](https://www.github.com/bem-team/bem-typescript-sdk/issues) with questions, bugs, or suggestions.\n\n## Requirements\n\nTypeScript >= 4.9 is supported.\n\nThe following runtimes are supported:\n\n- Web browsers (Up-to-date Chrome, Firefox, Safari, Edge, and more)\n- Node.js 20 LTS or later ([non-EOL](https://endoflife.date/nodejs)) versions.\n- Deno v1.28.0 or higher.\n- Bun 1.0 or later.\n- Cloudflare Workers.\n- Vercel Edge Runtime.\n- Jest 28 or greater with the `\"node\"` environment (`\"jsdom\"` is not supported at this time).\n- Nitro v2.6 or greater.\n\nNote that React Native is not supported at this time.\n\nIf you are interested in other runtime environments, please open or upvote an issue on GitHub.\n\n## Contributing\n\nSee [the contributing documentation](./CONTRIBUTING.md).\n",
   },
   {
     language: 'terraform',
@@ -4521,9 +4521,9 @@ const EMBEDDED_READMES: { language: string; content: string }[] = [
       '# Bem Terraform Provider\n\nThe [Bem Terraform provider](https://registry.terraform.io/providers/bem-team/bem/latest/docs) provides convenient access to\nthe [Bem REST API](docs.bem.ai) from Terraform.\n\nIt is generated with [Stainless](https://www.stainless.com/).\n\n## Requirements\n\nThis provider requires Terraform CLI 1.0 or later. You can [install it for your system](https://developer.hashicorp.com/terraform/install)\non Hashicorp\'s website.\n\n## Usage\n\nAdd the following to your `main.tf` file:\n\n<!-- x-release-please-start-version -->\n\n```hcl\n# Declare the provider and version\nterraform {\n  required_providers {\n    SDK_ProviderTypeName = {\n      source  = "bem-team/bem"\n      version = "~> 0.16.0"\n    }\n  }\n}\n\n# Initialize the provider\nprovider "bem" {\n  # Authenticate using API Key in request header\n  api_key = "My API Key" # or set BEM_API_KEY env variable\n}\n\n# Configure a resource\nresource "bem_function" "example_function" {\n  path_function_name = "functionName"\n  type = "extract"\n  display_name = "displayName"\n  enable_bounding_boxes = true\n  output_schema = {\n\n  }\n  output_schema_name = "outputSchemaName"\n  super_extract = true\n  tabular_chunking_enabled = true\n  tags = ["string"]\n}\n```\n\n<!-- x-release-please-end -->\n\nInitialize your project by running `terraform init` in the directory.\n\nAdditional examples can be found in the [./examples](./examples) folder within this repository, and you can\nrefer to the full documentation on [the Terraform Registry](https://registry.terraform.io/providers/bem-team/bem/latest/docs).\n\n### Provider Options\nWhen you initialize the provider, the following options are supported. It is recommended to use environment variables for sensitive values like access tokens.\nIf an environment variable is provided, then the option does not need to be set in the terraform source.\n\n| Property | Environment variable | Required | Default value |\n| -------- | -------------------- | -------- | ------------- |\n| api_key  | `BEM_API_KEY`        | true     | —             |\n\n\n## Semantic versioning\n\nThis package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:\n\n1. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_\n2. Changes that we do not expect to impact the vast majority of users in practice.\n\nWe take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.\n\nWe are keen for your feedback; please open an [issue](https://www.github.com/bem-team/terraform-provider-bem/issues) with questions, bugs, or suggestions.\n\n## Contributing\n\nSee [the contributing documentation](./CONTRIBUTING.md).\n',
   },
   {
-    language: 'cli',
+    language: 'typescript',
     content:
-      "# Bem CLI\n\nThe official CLI for the [Bem REST API](docs.bem.ai).\n\nIt is generated with [Stainless](https://www.stainless.com/).\n\n<!-- x-release-please-start-version -->\n\n## Installation\n\n### Installing with Homebrew\n\n~~~sh\nbrew install bem-team/tools/bem\n~~~\n\n### Installing with Go\n\nTo test or install the CLI locally, you need [Go](https://go.dev/doc/install) version 1.22 or later installed.\n\n~~~sh\ngo install 'github.com/bem-team/bem-cli/cmd/bem@latest'\n~~~\n\nOnce you have run `go install`, the binary is placed in your Go bin directory:\n\n- **Default location**: `$HOME/go/bin` (or `$GOPATH/bin` if GOPATH is set)\n- **Check your path**: Run `go env GOPATH` to see the base directory\n\nIf commands aren't found after installation, add the Go bin directory to your PATH:\n\n~~~sh\n# Add to your shell profile (.zshrc, .bashrc, etc.)\nexport PATH=\"$PATH:$(go env GOPATH)/bin\"\n~~~\n\n<!-- x-release-please-end -->\n\n### Running Locally\n\nAfter cloning the git repository for this project, you can use the\n`scripts/run` script to run the tool locally:\n\n~~~sh\n./scripts/run args...\n~~~\n\n## Usage\n\nThe CLI follows a resource-based command structure:\n\n~~~sh\nbem [resource] <command> [flags...]\n~~~\n\n~~~sh\nbem functions create \\\n  --api-key 'My API Key' \\\n  --function-name functionName \\\n  --type extract\n~~~\n\nFor details about specific commands, use the `--help` flag.\n\n### Environment variables\n\n| Environment variable | Description                                  | Required |\n| -------------------- | -------------------------------------------- | -------- |\n| `BEM_API_KEY`        | Authenticate using API Key in request header | yes      |\n\n### Global flags\n\n- `--api-key` - Authenticate using API Key in request header (can also be set with `BEM_API_KEY` env var)\n- `--help` - Show command line usage\n- `--debug` - Enable debug logging (includes HTTP request/response details)\n- `--version`, `-v` - Show the CLI version\n- `--base-url` - Use a custom API backend URL\n- `--format` - Change the output format (`auto`, `explore`, `json`, `jsonl`, `pretty`, `raw`, `yaml`)\n- `--format-error` - Change the output format for errors (`auto`, `explore`, `json`, `jsonl`, `pretty`, `raw`, `yaml`)\n- `--transform` - Transform the data output using [GJSON syntax](https://github.com/tidwall/gjson/blob/master/SYNTAX.md)\n- `--transform-error` - Transform the error output using [GJSON syntax](https://github.com/tidwall/gjson/blob/master/SYNTAX.md)\n\n### Passing files as arguments\n\nTo pass files to your API, you can use the `@myfile.ext` syntax:\n\n~~~bash\nbem <command> --arg @abe.jpg\n~~~\n\nFiles can also be passed inside JSON or YAML blobs:\n\n~~~bash\nbem <command> --arg '{image: \"@abe.jpg\"}'\n# Equivalent:\nbem <command> <<YAML\narg:\n  image: \"@abe.jpg\"\nYAML\n~~~\n\nIf you need to pass a string literal that begins with an `@` sign, you can\nescape the `@` sign to avoid accidentally passing a file.\n\n~~~bash\nbem <command> --username '\\@abe'\n~~~\n\n#### Explicit encoding\n\nFor JSON endpoints, the CLI tool does filetype sniffing to determine whether the\nfile contents should be sent as a string literal (for plain text files) or as a\nbase64-encoded string literal (for binary files). If you need to explicitly send\nthe file as either plain text or base64-encoded data, you can use\n`@file://myfile.txt` (for string encoding) or `@data://myfile.dat` (for\nbase64-encoding). Note that absolute paths will begin with `@file://` or\n`@data://`, followed by a third `/` (for example, `@file:///tmp/file.txt`).\n\n~~~bash\nbem <command> --arg @data://file.txt\n~~~\n\n## Linking different Go SDK versions\n\nYou can link the CLI against a different version of the Bem Go SDK\nfor development purposes using the `./scripts/link` script.\n\nTo link to a specific version from a repository (version can be a branch,\ngit tag, or commit hash):\n\n~~~bash\n./scripts/link github.com/org/repo@version\n~~~\n\nTo link to a local copy of the SDK:\n\n~~~bash\n./scripts/link ../path/to/bem-go\n~~~\n\nIf you run the link script without any arguments, it will default to `../bem-go`.\n",
+      "# Bem TypeScript API Library\n\n[![NPM version](https://img.shields.io/npm/v/bem-ai-sdk.svg?label=npm%20(stable))](https://npmjs.org/package/bem-ai-sdk) ![npm bundle size](https://img.shields.io/bundlephobia/minzip/bem-ai-sdk)\n\nThis library provides convenient access to the Bem REST API from server-side TypeScript or JavaScript.\n\n\n\nThe full API of this library can be found in [api.md](api.md).\n\nIt is generated with [Stainless](https://www.stainless.com/).\n\n## MCP Server\n\nUse the Bem MCP Server to enable AI assistants to interact with this API, allowing them to explore endpoints, make test requests, and use documentation to help integrate this SDK into your application.\n\n[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=bem-ai-sdk-mcp&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImJlbS1haS1zZGstbWNwIl0sImVudiI6eyJCRU1fQVBJX0tFWSI6Ik15IEFQSSBLZXkifX0)\n[![Install in VS Code](https://img.shields.io/badge/_-Add_to_VS_Code-blue?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI0VFRSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAuMjM1IDM5Ljg4NGEyLjQ5MSAyLjQ5MSAwIDAgMS0xLjc4MS0uNzNMMTIuNyAyNC43OGwtMy40NiAyLjYyNC0zLjQwNiAyLjU4MmExLjY2NSAxLjY2NSAwIDAgMS0xLjA4Mi4zMzggMS42NjQgMS42NjQgMCAwIDEtMS4wNDYtLjQzMWwtMi4yLTJhMS42NjYgMS42NjYgMCAwIDEgMC0yLjQ2M0w3LjQ1OCAyMCA0LjY3IDE3LjQ1MyAxLjUwNyAxNC41N2ExLjY2NSAxLjY2NSAwIDAgMSAwLTIuNDYzbDIuMi0yYTEuNjY1IDEuNjY1IDAgMCAxIDIuMTMtLjA5N2w2Ljg2MyA1LjIwOUwyOC40NTIuODQ0YTIuNDg4IDIuNDg4IDAgMCAxIDEuODQxLS43MjljLjM1MS4wMDkuNjk5LjA5MSAxLjAxOS4yNDVsOC4yMzYgMy45NjFhMi41IDIuNSAwIDAgMSAxLjQxNSAyLjI1M3YuMDk5LS4wNDVWMzMuMzd2LS4wNDUuMDk1YTIuNTAxIDIuNTAxIDAgMCAxLTEuNDE2IDIuMjU3bC04LjIzNSAzLjk2MWEyLjQ5MiAyLjQ5MiAwIDAgMS0xLjA3Ny4yNDZabS43MTYtMjguOTQ3LTExLjk0OCA5LjA2MiAxMS45NTIgOS4wNjUtLjAwNC0xOC4xMjdaIi8+PC9zdmc+)](https://vscode.stainless.com/mcp/%7B%22name%22%3A%22bem-ai-sdk-mcp%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22bem-ai-sdk-mcp%22%5D%2C%22env%22%3A%7B%22BEM_API_KEY%22%3A%22My%20API%20Key%22%7D%7D)\n\n> Note: You may need to set environment variables in your MCP client.\n\n## Installation\n\n```sh\nnpm install bem-ai-sdk\n```\n\n\n\n## Usage\n\nThe full API of this library can be found in [api.md](api.md).\n\n<!-- prettier-ignore -->\n```js\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  apiKey: process.env['BEM_API_KEY'], // This is the default and can be omitted\n});\n\nconst functionResponse = await client.functions.create({\n  functionName: 'functionName',\n  type: 'extract',\n});\n\nconsole.log(functionResponse['function']);\n```\n\n\n\n### Request & Response types\n\nThis library includes TypeScript definitions for all request params and response fields. You may import and use them like so:\n\n<!-- prettier-ignore -->\n```ts\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  apiKey: process.env['BEM_API_KEY'], // This is the default and can be omitted\n});\n\nconst params: Bem.FunctionCreateParams = { functionName: 'functionName', type: 'extract' };\nconst functionResponse: Bem.FunctionResponse = await client.functions.create(params);\n```\n\nDocumentation for each method, request param, and response field are available in docstrings and will appear on hover in most modern editors.\n\n\n\n\n\n## Handling errors\n\nWhen the library is unable to connect to the API,\nor if the API returns a non-success status code (i.e., 4xx or 5xx response),\na subclass of `APIError` will be thrown:\n\n<!-- prettier-ignore -->\n```ts\nconst functionResponse = await client.functions\n  .create({ functionName: 'functionName', type: 'extract' })\n  .catch(async (err) => {\n    if (err instanceof Bem.APIError) {\n      console.log(err.status); // 400\n      console.log(err.name); // BadRequestError\n      console.log(err.headers); // {server: 'nginx', ...}\n    } else {\n      throw err;\n    }\n  });\n```\n\nError codes are as follows:\n\n| Status Code | Error Type                 |\n| ----------- | -------------------------- |\n| 400         | `BadRequestError`          |\n| 401         | `AuthenticationError`      |\n| 403         | `PermissionDeniedError`    |\n| 404         | `NotFoundError`            |\n| 422         | `UnprocessableEntityError` |\n| 429         | `RateLimitError`           |\n| >=500       | `InternalServerError`      |\n| N/A         | `APIConnectionError`       |\n\n### Retries\n\nCertain errors will be automatically retried 2 times by default, with a short exponential backoff.\nConnection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,\n429 Rate Limit, and >=500 Internal errors will all be retried by default.\n\nYou can use the `maxRetries` option to configure or disable this:\n\n<!-- prettier-ignore -->\n```js\n// Configure the default for all requests:\nconst client = new Bem({\n  maxRetries: 0, // default is 2\n});\n\n// Or, configure per-request:\nawait client.functions.create({ functionName: 'functionName', type: 'extract' }, {\n  maxRetries: 5,\n});\n```\n\n### Timeouts\n\nRequests time out after 1 minute by default. You can configure this with a `timeout` option:\n\n<!-- prettier-ignore -->\n```ts\n// Configure the default for all requests:\nconst client = new Bem({\n  timeout: 20 * 1000, // 20 seconds (default is 1 minute)\n});\n\n// Override per-request:\nawait client.functions.create({ functionName: 'functionName', type: 'extract' }, {\n  timeout: 5 * 1000,\n});\n```\n\nOn timeout, an `APIConnectionTimeoutError` is thrown.\n\nNote that requests which time out will be [retried twice by default](#retries).\n\n## Auto-pagination\n\nList methods in the Bem API are paginated.\nYou can use the `for await … of` syntax to iterate through items across all pages:\n\n```ts\nasync function fetchAllFunctions(params) {\n  const allFunctions = [];\n  // Automatically fetches more pages as needed.\n  for await (const _function of client.functions.list()) {\n    allFunctions.push(_function);\n  }\n  return allFunctions;\n}\n```\n\nAlternatively, you can request a single page at a time:\n\n```ts\nlet page = await client.functions.list();\nfor (const _function of page.functions) {\n  console.log(_function);\n}\n\n// Convenience methods are provided for manually paginating:\nwhile (page.hasNextPage()) {\n  page = await page.getNextPage();\n  // ...\n}\n```\n\n\n\n## Advanced Usage\n\n### Accessing raw Response data (e.g., headers)\n\nThe \"raw\" `Response` returned by `fetch()` can be accessed through the `.asResponse()` method on the `APIPromise` type that all methods return.\nThis method returns as soon as the headers for a successful response are received and does not consume the response body, so you are free to write custom parsing or streaming logic.\n\nYou can also use the `.withResponse()` method to get the raw `Response` along with the parsed data.\nUnlike `.asResponse()` this method consumes the body, returning once it is parsed.\n\n<!-- prettier-ignore -->\n```ts\nconst client = new Bem();\n\nconst response = await client.functions\n  .create({ functionName: 'functionName', type: 'extract' })\n  .asResponse();\nconsole.log(response.headers.get('X-My-Header'));\nconsole.log(response.statusText); // access the underlying Response object\n\nconst { data: functionResponse, response: raw } = await client.functions\n  .create({ functionName: 'functionName', type: 'extract' })\n  .withResponse();\nconsole.log(raw.headers.get('X-My-Header'));\nconsole.log(functionResponse['function']);\n```\n\n### Logging\n\n> [!IMPORTANT]\n> All log messages are intended for debugging only. The format and content of log messages\n> may change between releases.\n\n#### Log levels\n\nThe log level can be configured in two ways:\n\n1. Via the `BEM_LOG` environment variable\n2. Using the `logLevel` client option (overrides the environment variable if set)\n\n```ts\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  logLevel: 'debug', // Show all log messages\n});\n```\n\nAvailable log levels, from most to least verbose:\n\n- `'debug'` - Show debug messages, info, warnings, and errors\n- `'info'` - Show info messages, warnings, and errors\n- `'warn'` - Show warnings and errors (default)\n- `'error'` - Show only errors\n- `'off'` - Disable all logging\n\nAt the `'debug'` level, all HTTP requests and responses are logged, including headers and bodies.\nSome authentication-related headers are redacted, but sensitive data in request and response bodies\nmay still be visible.\n\n#### Custom logger\n\nBy default, this library logs to `globalThis.console`. You can also provide a custom logger.\nMost logging libraries are supported, including [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), and [@std/log](https://jsr.io/@std/log). If your logger doesn't work, please open an issue.\n\nWhen providing a custom logger, the `logLevel` option still controls which messages are emitted, messages\nbelow the configured level will not be sent to your logger.\n\n```ts\nimport Bem from 'bem-ai-sdk';\nimport pino from 'pino';\n\nconst logger = pino();\n\nconst client = new Bem({\n  logger: logger.child({ name: 'Bem' }),\n  logLevel: 'debug', // Send all messages to pino, allowing it to filter\n});\n```\n\n### Making custom/undocumented requests\n\nThis library is typed for convenient access to the documented API. If you need to access undocumented\nendpoints, params, or response properties, the library can still be used.\n\n#### Undocumented endpoints\n\nTo make requests to undocumented endpoints, you can use `client.get`, `client.post`, and other HTTP verbs.\nOptions on the client, such as retries, will be respected when making these requests.\n\n```ts\nawait client.post('/some/path', {\n  body: { some_prop: 'foo' },\n  query: { some_query_arg: 'bar' },\n});\n```\n\n#### Undocumented request params\n\nTo make requests using undocumented parameters, you may use `// @ts-expect-error` on the undocumented\nparameter. This library doesn't validate at runtime that the request matches the type, so any extra values you\nsend will be sent as-is.\n\n```ts\nclient.functions.create({\n  // ...\n  // @ts-expect-error baz is not yet public\n  baz: 'undocumented option',\n});\n```\n\nFor requests with the `GET` verb, any extra params will be in the query, all other requests will send the\nextra param in the body.\n\nIf you want to explicitly send an extra argument, you can do so with the `query`, `body`, and `headers` request\noptions.\n\n#### Undocumented response properties\n\nTo access undocumented response properties, you may access the response object with `// @ts-expect-error` on\nthe response object, or cast the response object to the requisite type. Like the request params, we do not\nvalidate or strip extra properties from the response from the API.\n\n### Customizing the fetch client\n\nBy default, this library expects a global `fetch` function is defined.\n\nIf you want to use a different `fetch` function, you can either polyfill the global:\n\n```ts\nimport fetch from 'my-fetch';\n\nglobalThis.fetch = fetch;\n```\n\nOr pass it to the client:\n\n```ts\nimport Bem from 'bem-ai-sdk';\nimport fetch from 'my-fetch';\n\nconst client = new Bem({ fetch });\n```\n\n### Fetch options\n\nIf you want to set custom `fetch` options without overriding the `fetch` function, you can provide a `fetchOptions` object when instantiating the client or making a request. (Request-specific options override client options.)\n\n```ts\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  fetchOptions: {\n    // `RequestInit` options\n  },\n});\n```\n\n#### Configuring proxies\n\nTo modify proxy behavior, you can provide custom `fetchOptions` that add runtime-specific proxy\noptions to requests:\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/node.svg\" align=\"top\" width=\"18\" height=\"21\"> **Node** <sup>[[docs](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md#example---proxyagent-with-fetch)]</sup>\n\n```ts\nimport Bem from 'bem-ai-sdk';\nimport * as undici from 'undici';\n\nconst proxyAgent = new undici.ProxyAgent('http://localhost:8888');\nconst client = new Bem({\n  fetchOptions: {\n    dispatcher: proxyAgent,\n  },\n});\n```\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/bun.svg\" align=\"top\" width=\"18\" height=\"21\"> **Bun** <sup>[[docs](https://bun.sh/guides/http/proxy)]</sup>\n\n```ts\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem({\n  fetchOptions: {\n    proxy: 'http://localhost:8888',\n  },\n});\n```\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/deno.svg\" align=\"top\" width=\"18\" height=\"21\"> **Deno** <sup>[[docs](https://docs.deno.com/api/deno/~/Deno.createHttpClient)]</sup>\n\n```ts\nimport Bem from 'npm:bem-ai-sdk';\n\nconst httpClient = Deno.createHttpClient({ proxy: { url: 'http://localhost:8888' } });\nconst client = new Bem({\n  fetchOptions: {\n    client: httpClient,\n  },\n});\n```\n\n## Frequently Asked Questions\n\n## Semantic versioning\n\nThis package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:\n\n1. Changes that only affect static types, without breaking runtime behavior.\n2. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_\n3. Changes that we do not expect to impact the vast majority of users in practice.\n\nWe take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.\n\nWe are keen for your feedback; please open an [issue](https://www.github.com/bem-team/bem-typescript-sdk/issues) with questions, bugs, or suggestions.\n\n## Requirements\n\nTypeScript >= 4.9 is supported.\n\nThe following runtimes are supported:\n\n- Web browsers (Up-to-date Chrome, Firefox, Safari, Edge, and more)\n- Node.js 20 LTS or later ([non-EOL](https://endoflife.date/nodejs)) versions.\n- Deno v1.28.0 or higher.\n- Bun 1.0 or later.\n- Cloudflare Workers.\n- Vercel Edge Runtime.\n- Jest 28 or greater with the `\"node\"` environment (`\"jsdom\"` is not supported at this time).\n- Nitro v2.6 or greater.\n\nNote that React Native is not supported at this time.\n\nIf you are interested in other runtime environments, please open or upvote an issue on GitHub.\n\n## Contributing\n\nSee [the contributing documentation](./CONTRIBUTING.md).\n",
   },
 ];
 
