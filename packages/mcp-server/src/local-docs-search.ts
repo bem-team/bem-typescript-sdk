@@ -2004,12 +2004,12 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     httpMethod: 'get',
     summary: 'Get Webhook Secret',
     description:
-      '**Get the current webhook signing secret.**\n\nReturns the active secret used to sign outbound webhook deliveries via the `bem-signature`\nheader. Returns 404 if no secret has been generated for this environment yet.\n\nUse the secret to verify incoming webhook payloads:\n1. Parse `bem-signature: t={timestamp},v1={signature}`.\n2. Construct the signed string: `{timestamp}.{raw request body}`.\n3. Compute HMAC-SHA256 of that string using the secret.\n4. Compare the hex digest against `v1`.\n5. Reject requests where the timestamp is more than a few minutes old.',
+      '**Get the current webhook signing secret.**\n\nReturns the active secret used to sign outbound webhook deliveries via the `bem-signature`\nheader. Returns 404 if no secret has been generated for this environment yet.\n\nUse the secret to verify incoming webhook payloads:\n1. Parse `bem-signature: t={timestamp},v1={signature}`.\n2. Construct the signed string: `{timestamp}.{raw request body}`.\n3. Compute HMAC-SHA256 of that string using the secret.\n4. Compare the hex digest against `v1`.\n5. Reject requests where the timestamp is more than a few minutes old.\n\nRequires an API key with the `admin` role; other roles get `403 Forbidden`.',
     stainlessPath: '(resource) webhook_secret > (method) retrieve',
     qualified: 'client.webhookSecret.retrieve',
     response: '{ secret: string; }',
     markdown:
-      "## retrieve\n\n`client.webhookSecret.retrieve(): { secret: string; }`\n\n**get** `/v3/webhook-secret`\n\n**Get the current webhook signing secret.**\n\nReturns the active secret used to sign outbound webhook deliveries via the `bem-signature`\nheader. Returns 404 if no secret has been generated for this environment yet.\n\nUse the secret to verify incoming webhook payloads:\n1. Parse `bem-signature: t={timestamp},v1={signature}`.\n2. Construct the signed string: `{timestamp}.{raw request body}`.\n3. Compute HMAC-SHA256 of that string using the secret.\n4. Compare the hex digest against `v1`.\n5. Reject requests where the timestamp is more than a few minutes old.\n\n### Returns\n\n- `{ secret: string; }`\n  Webhook signing secret used to verify `bem-signature` headers on delivered webhooks.\n\n  - `secret: string`\n\n### Example\n\n```typescript\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem();\n\nconst webhookSecret = await client.webhookSecret.retrieve();\n\nconsole.log(webhookSecret);\n```",
+      "## retrieve\n\n`client.webhookSecret.retrieve(): { secret: string; }`\n\n**get** `/v3/webhook-secret`\n\n**Get the current webhook signing secret.**\n\nReturns the active secret used to sign outbound webhook deliveries via the `bem-signature`\nheader. Returns 404 if no secret has been generated for this environment yet.\n\nUse the secret to verify incoming webhook payloads:\n1. Parse `bem-signature: t={timestamp},v1={signature}`.\n2. Construct the signed string: `{timestamp}.{raw request body}`.\n3. Compute HMAC-SHA256 of that string using the secret.\n4. Compare the hex digest against `v1`.\n5. Reject requests where the timestamp is more than a few minutes old.\n\nRequires an API key with the `admin` role; other roles get `403 Forbidden`.\n\n### Returns\n\n- `{ secret: string; }`\n  Webhook signing secret used to verify `bem-signature` headers on delivered webhooks.\n\n  - `secret: string`\n\n### Example\n\n```typescript\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem();\n\nconst webhookSecret = await client.webhookSecret.retrieve();\n\nconsole.log(webhookSecret);\n```",
     perLanguage: {
       go: {
         method: 'client.WebhookSecret.Get',
@@ -2046,12 +2046,12 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     httpMethod: 'post',
     summary: 'Generate Webhook Secret',
     description:
-      '**Generate a new webhook signing secret.**\n\nCreates a new signing secret for this environment (or replaces the existing one).\nThe new secret is returned in full exactly once — store it securely.\n\nAfter rotation all newly delivered webhooks will be signed with the new secret.\nUpdate your verification logic before calling this endpoint if you need zero-downtime rotation.',
+      '**Generate a new webhook signing secret.**\n\nCreates a new signing secret for this environment (or replaces the existing one).\nThe new secret is returned in full exactly once — store it securely.\n\nAfter rotation all newly delivered webhooks will be signed with the new secret.\nUpdate your verification logic before calling this endpoint if you need zero-downtime rotation.\n\nRequires an API key with the `admin` role; other roles get `403 Forbidden`.',
     stainlessPath: '(resource) webhook_secret > (method) create',
     qualified: 'client.webhookSecret.create',
     response: '{ secret: string; }',
     markdown:
-      "## create\n\n`client.webhookSecret.create(): { secret: string; }`\n\n**post** `/v3/webhook-secret`\n\n**Generate a new webhook signing secret.**\n\nCreates a new signing secret for this environment (or replaces the existing one).\nThe new secret is returned in full exactly once — store it securely.\n\nAfter rotation all newly delivered webhooks will be signed with the new secret.\nUpdate your verification logic before calling this endpoint if you need zero-downtime rotation.\n\n### Returns\n\n- `{ secret: string; }`\n  Webhook signing secret used to verify `bem-signature` headers on delivered webhooks.\n\n  - `secret: string`\n\n### Example\n\n```typescript\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem();\n\nconst webhookSecret = await client.webhookSecret.create();\n\nconsole.log(webhookSecret);\n```",
+      "## create\n\n`client.webhookSecret.create(): { secret: string; }`\n\n**post** `/v3/webhook-secret`\n\n**Generate a new webhook signing secret.**\n\nCreates a new signing secret for this environment (or replaces the existing one).\nThe new secret is returned in full exactly once — store it securely.\n\nAfter rotation all newly delivered webhooks will be signed with the new secret.\nUpdate your verification logic before calling this endpoint if you need zero-downtime rotation.\n\nRequires an API key with the `admin` role; other roles get `403 Forbidden`.\n\n### Returns\n\n- `{ secret: string; }`\n  Webhook signing secret used to verify `bem-signature` headers on delivered webhooks.\n\n  - `secret: string`\n\n### Example\n\n```typescript\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem();\n\nconst webhookSecret = await client.webhookSecret.create();\n\nconsole.log(webhookSecret);\n```",
     perLanguage: {
       go: {
         method: 'client.WebhookSecret.New',
@@ -2089,11 +2089,11 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     httpMethod: 'delete',
     summary: 'Revoke Webhook Secret',
     description:
-      '**Revoke the current webhook signing secret.**\n\nDeletes the active signing secret. Webhook deliveries will continue but will no longer\ninclude a `bem-signature` header until a new secret is generated.',
+      '**Revoke the current webhook signing secret.**\n\nDeletes the active signing secret. Webhook deliveries will continue but will no longer\ninclude a `bem-signature` header until a new secret is generated.\n\nRequires an API key with the `admin` role; other roles get `403 Forbidden`.',
     stainlessPath: '(resource) webhook_secret > (method) revoke',
     qualified: 'client.webhookSecret.revoke',
     markdown:
-      "## revoke\n\n`client.webhookSecret.revoke(): void`\n\n**delete** `/v3/webhook-secret`\n\n**Revoke the current webhook signing secret.**\n\nDeletes the active signing secret. Webhook deliveries will continue but will no longer\ninclude a `bem-signature` header until a new secret is generated.\n\n### Example\n\n```typescript\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem();\n\nawait client.webhookSecret.revoke()\n```",
+      "## revoke\n\n`client.webhookSecret.revoke(): void`\n\n**delete** `/v3/webhook-secret`\n\n**Revoke the current webhook signing secret.**\n\nDeletes the active signing secret. Webhook deliveries will continue but will no longer\ninclude a `bem-signature` header until a new secret is generated.\n\nRequires an API key with the `admin` role; other roles get `403 Forbidden`.\n\n### Example\n\n```typescript\nimport Bem from 'bem-ai-sdk';\n\nconst client = new Bem();\n\nawait client.webhookSecret.revoke()\n```",
     perLanguage: {
       go: {
         method: 'client.WebhookSecret.Revoke',

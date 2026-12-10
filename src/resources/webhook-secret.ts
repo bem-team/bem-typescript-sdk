@@ -61,6 +61,8 @@ export class WebhookSecretResource extends APIResource {
    * After rotation all newly delivered webhooks will be signed with the new secret.
    * Update your verification logic before calling this endpoint if you need
    * zero-downtime rotation.
+   *
+   * Requires an API key with the `admin` role; other roles get `403 Forbidden`.
    */
   create(options?: RequestOptions): APIPromise<WebhookSecret> {
     return this._client.post('/v3/webhook-secret', options);
@@ -80,6 +82,8 @@ export class WebhookSecretResource extends APIResource {
    * 3. Compute HMAC-SHA256 of that string using the secret.
    * 4. Compare the hex digest against `v1`.
    * 5. Reject requests where the timestamp is more than a few minutes old.
+   *
+   * Requires an API key with the `admin` role; other roles get `403 Forbidden`.
    */
   retrieve(options?: RequestOptions): APIPromise<WebhookSecret> {
     return this._client.get('/v3/webhook-secret', options);
@@ -90,6 +94,8 @@ export class WebhookSecretResource extends APIResource {
    *
    * Deletes the active signing secret. Webhook deliveries will continue but will no
    * longer include a `bem-signature` header until a new secret is generated.
+   *
+   * Requires an API key with the `admin` role; other roles get `403 Forbidden`.
    */
   revoke(options?: RequestOptions): APIPromise<void> {
     return this._client.delete('/v3/webhook-secret', {
