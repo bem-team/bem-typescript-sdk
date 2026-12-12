@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.36.0](https://github.com/bem-team/bem-typescript-sdk/compare/v0.35.0...v0.36.0) (2026-12-12)
+
+
+### Features
+
+* **memory:** limit the entry files of one call to 100 MB ([6dd0e00](https://github.com/bem-team/bem-typescript-sdk/commit/6dd0e00d52f8b34040633a900792987d7d90c7bc))
+* multiple API key management and permission enforcement ([05e0b68](https://github.com/bem-team/bem-typescript-sdk/commit/05e0b6872e34ac3300a4c33e39ce8bfaceebf190))
+
 ## [0.35.0](https://github.com/bem-team/bem-typescript-sdk/compare/v0.34.0...v0.35.0) (2026-12-04)
 
 
