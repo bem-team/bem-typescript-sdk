@@ -33,7 +33,6 @@ jobs:
     if: github.repository == 'bem-team/bem-typescript-sdk-staging'
     env:
       PRODUCTION_REPO: bem-team/bem-typescript-sdk
-      PRODUCTION_REPO_TOKEN: ${{ secrets.PRODUCTION_REPO_TOKEN }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v6
@@ -43,13 +42,8 @@ jobs:
       - name: Evaluate sync state and post status to open main PRs
         run: |
           set -euo pipefail
-          # Public production reads with no credential; a private production
-          # repo needs PRODUCTION_REPO_TOKEN.
-          if [ -n "${PRODUCTION_REPO_TOKEN:-}" ]; then
-            git remote add production "https://x-access-token:${PRODUCTION_REPO_TOKEN}@github.com/${PRODUCTION_REPO}.git"
-          else
-            git remote add production "https://github.com/${PRODUCTION_REPO}.git"
-          fi
+          # The production repo is public, so this fetch sends no credential.
+          git remote add production "https://github.com/${PRODUCTION_REPO}.git"
           git fetch --no-tags production main
           if git merge-base --is-ancestor production/main HEAD; then
             state=success; desc="staging main is in sync with production"

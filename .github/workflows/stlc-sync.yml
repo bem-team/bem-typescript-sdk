@@ -57,18 +57,11 @@ jobs:
           token: ${{ steps.release-token.outputs.token }}
 
       - name: Fetch production main
-        env:
-          PRODUCTION_REPO_TOKEN: ${{ secrets.PRODUCTION_REPO_TOKEN }}
         run: |
-          # Public production reads with no credential; a private production
-          # repo needs PRODUCTION_REPO_TOKEN.
-          if [ -n "${PRODUCTION_REPO_TOKEN:-}" ]; then
-            git remote add production "https://x-access-token:${PRODUCTION_REPO_TOKEN}@github.com/${PRODUCTION_REPO}.git"
-          else
-            git remote add production "https://github.com/${PRODUCTION_REPO}.git"
-          fi
-          # actions/checkout persists this repo's token as an auth header, which
-          # outranks the remote URL credential; blank it for this fetch only.
+          # The production repo is public, so this fetch sends no credential.
+          git remote add production "https://github.com/${PRODUCTION_REPO}.git"
+          # actions/checkout persists this repo's token as an auth header;
+          # blank it for this fetch only.
           git -c "http.https://github.com/.extraheader=" fetch production main
 
       - name: Check whether production has content staging lacks
