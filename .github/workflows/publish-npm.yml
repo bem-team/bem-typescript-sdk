@@ -16,6 +16,9 @@ jobs:
   publish:
     name: publish
     runs-on: ubuntu-latest
+    # sdk-publish admits runs on a v* tag only. Its name is in the job's OIDC token, so
+    # the registry can require it.
+    environment: sdk-publish
     permissions:
       contents: write
       id-token: write
